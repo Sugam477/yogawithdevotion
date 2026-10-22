@@ -1,0 +1,121 @@
+# YogaWithDevotion — Cursor Rules
+# Mirrors CLAUDE.md. If the two ever disagree, CLAUDE.md wins.
+
+## Project
+Yoga and sound-healing platform. Video courses bought once and kept for life,
+plus live classes, 1:1 sessions, sound healing and workshops.
+Roles: visitor (public), student (purchased), admin (the teacher).
+
+## Stack — fixed, do not substitute
+- Next.js App Router + TypeScript (frontend AND backend in one app)
+- Tailwind CSS with design tokens
+- PostgreSQL + Prisma (Neon)
+- Auth.js v5, role stored in the database
+- Bunny Stream for video (signed URLs)
+- Resend for email, Razorpay + Stripe for payments, Cal.com for bookings
+- Cloudflare R2 for files, deployed on Vercel
+
+There is NO separate Express or Nest server. Route Handlers and Server Actions
+are the backend. Never scaffold one.
+
+## Standing principles — apply to every decision
+- SCALABLE: paginate every list, index every foreign key, no N+1 queries,
+  keep the server stateless. Write it so it still works at 10,000 students.
+- LIGHT: every KB is paid for by a student on mobile data. Server Components by
+  default, next/image always, a real reason before any client library.
+- SEO ALWAYS: metadata, server-rendered HTML and a canonical URL on every public
+  page, written as the page is built — never retrofitted.
+- GOOD, NOT CHEAP: pick the reliable, maintained, widely-used option. Reliable
+  first, cost second, novelty never.
+- READABLE: whole words, descriptive names. If a name needs a comment to explain
+  what it holds, rename it.
+- BORING TECH: proven and documented over new and clever. It must still build in
+  three years.
+
+## Naming — whole words, no abbreviations
+Bad:  const d = ...; function calc(a,b); const [x,setX] = useState()
+Good: const publishedCourses = ...; function calculateDiscountedPrice(originalPaise, discountPercent);
+      const [isVideoPlaying, setIsVideoPlaying] = useState(false)
+- Booleans: is/has/can/should prefix
+- Arrays: plural nouns (lessons, not lessonArr or data)
+- Functions: verb first (createPurchase, getCourseBySlug, formatInr)
+- Handlers: handle + what (handleLessonComplete)
+- Money: unit in the name (priceInPaise, amountInCents)
+- Short names allowed ONLY for: loop i/j, id, db, one-line callback params
+- A function needing "and" to describe it must be split
+- Comments explain WHY, never WHAT. Magic numbers get named constants.
+
+## Libraries — add one only if it earns its place
+Approved: Zod, React Hook Form, Prisma, Auth.js v5, Intl (then date-fns),
+Lucide, TanStack Table, next-themes, React Email.
+Never add: MUI/Chakra/Ant (fights the design system), moment, whole lodash,
+axios, a state library for server data, anything unreleased for over a year.
+Check bundlephobia before any client-side dependency.
+
+## Performance budgets (mid-range Android on 4G)
+LCP < 2.5s · CLS < 0.1 · INP < 200ms
+Client JS on a marketing page < 150KB gzipped
+Lighthouse 90+ performance, 100 accessibility on public pages
+Hero video is never in the critical path — poster image first.
+
+## Hard rules
+1. Server Components by default. "use client" only for state, effects, browser
+   APIs or event handlers — and push it as far down the tree as possible.
+2. Authorisation is always server-side, re-checked on every request.
+3. No hardcoded colours. Use design tokens only. A raw hex in a component is a bug.
+4. Light and dark mode are built together, never "dark later".
+5. No useEffect + fetch for initial data. Fetch in a Server Component.
+6. Money is stored as integers in the smallest unit (paise/cents). Never floats.
+7. Prices and page content come from the database so the admin can edit them
+   without a deploy. Do not hardcode them.
+8. Validate every input with Zod at the server boundary.
+9. No secrets in client code. Only NEXT_PUBLIC_* is public.
+10. Mobile first — most traffic arrives on a phone.
+
+## Security — do not break these
+- Entitlement rule: isAdmin || lesson.isPreview || userOwnsCourse(lesson.courseId)
+- Never send a video URL to a user who failed that check (props, JSON or HTML)
+- Video URLs are signed and short-lived, generated server-side per request
+- Purchases are written by the payment WEBHOOK, never by a browser redirect
+- Verify webhook signatures before trusting any payload
+- Role is read from the DB per request, never from a cookie or JWT claim
+- Middleware is for redirects only; real checks happen in the page/route handler
+- ALL access logic lives in lib/entitlements.ts and nowhere else
+
+## Structure
+app/(marketing)  public, static/ISR, SEO
+app/(student)    requires session
+app/(admin)      requires role === 'admin'
+app/api/webhooks razorpay, stripe
+components/ui | marketing | student | admin
+One component per file, named export, file name = component name. No barrel files.
+Route-only components go in app/<route>/_components/. Reuse components/ui first.
+lib/ auth.ts db.ts entitlements.ts queries/ video.ts validations/ fonts.ts theme.ts class-names.ts
+prisma/schema.prisma
+
+## Naming
+Components PascalCase · functions camelCase · DB snake_case
+Prisma models PascalCase singular · routes kebab-case · env SCREAMING_SNAKE
+Booleans prefixed is/has
+
+## Styling
+Use token classes only: bg-surface, text-ink, text-muted, border-line,
+bg-saffron, text-on-saffron, bg-green, bg-sand.
+Never: bg-[#E8862B], text-white, bg-gray-100, dark:bg-gray-900.
+Tokens already handle dark mode — do not add dark: variants for colour.
+Display font = Instrument Serif (headings 26px+). Body = Figtree.
+
+## Definition of done
+- npm run build passes, no TypeScript errors, no `any`
+- Works in light and dark mode
+- Works at 390px width
+- No hardcoded colours, prices or secrets
+- Access checks added to lib/entitlements.ts
+
+## Never
+- Add a separate backend service
+- Self-host course video on R2/S3
+- Store money as float or string
+- Use `any` to silence TypeScript
+- Mark roadmap items done before they are deployed and working
+- Copy design, copy or assets from another yoga studio's site
