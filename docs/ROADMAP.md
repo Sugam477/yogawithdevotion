@@ -58,9 +58,16 @@ These block or reshape later phases. Settle them first.
 
 *Goal: the marketing site, reading real data, indexable.*
 
+*The public service site can go live on its own before courses exist — courses,
+student area and payments (Phases 4+) are added later without reworking it.*
+
 - [ ] `components/ui`: Button, Input, Card, Badge, Dialog, Tabs
 - [ ] Shared layout: header (with theme toggle), footer, mobile nav
-- [ ] Landing page — hero with video background, all sections from the mockup
+- [ ] Landing page — hero with video background, then (her structure, agreed 2026-10-22):
+      services (Yoga, Mat Pilates, Sound healing, Workshops & retreats) → about her →
+      approach → workshops & retreats → testimonials (genuine only) → FAQ → contact (WhatsApp first)
+- [ ] Menu: About me · Yoga · Mat Pilates · Sound healing · Workshops & retreats · Contact + "Book a session"
+- [ ] Her real content: hero video + poster, portrait, bio, qualifications, testimonials, WhatsApp/email/Instagram/YouTube
 - [ ] Course library — grid, filters, cards from the database
 - [ ] Course detail — curriculum with preview/locked states, purchase card
 - [ ] PDF programs + studio essentials (with affiliate disclosure)

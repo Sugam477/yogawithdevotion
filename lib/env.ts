@@ -33,7 +33,7 @@ const environmentSchema = z
     STRIPE_WEBHOOK_SECRET: z.string().min(1).optional(),
     RESEND_API_KEY: z.string().min(1).optional(),
 
-    // Phase 6
+    // Phase 2 — optional: without it, "Book a session" falls back to the contact section
     NEXT_PUBLIC_CAL_USERNAME: z.string().min(1).optional(),
   })
   .refine(

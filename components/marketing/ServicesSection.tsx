@@ -1,0 +1,66 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import type { NavigationLink, Service } from "@/lib/content/home";
+
+type ServicesSectionProps = {
+  services: Service[];
+  enquiryLink: NavigationLink;
+};
+
+export function ServicesSection({ services, enquiryLink }: ServicesSectionProps) {
+  return (
+    <section id="services" className="py-24 md:py-30">
+      <Container>
+        <SectionHeading
+          eyebrow="Services"
+          title={
+            <>
+              Four ways to <em className="italic">practise</em>
+            </>
+          }
+          description="Begin wherever feels right. Each path leads back to the same steady, attentive practice."
+        />
+
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {services.map((service) => (
+            <li key={service.id} id={service.id}>
+              <ServiceCard service={service} enquiryHref={enquiryLink.href} />
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+}
+
+function ServiceCard({
+  service,
+  enquiryHref,
+}: {
+  service: Service;
+  enquiryHref: string;
+}) {
+  const ServiceIcon = service.icon;
+
+  return (
+    <Card className="flex h-full flex-col p-7 transition-colors hover:border-saffron-line">
+      <span className="grid size-12 place-items-center rounded-full bg-saffron-soft text-saffron-ink">
+        <ServiceIcon size={22} strokeWidth={1.75} aria-hidden />
+      </span>
+      <h3 className="mt-8 text-xl font-semibold tracking-tight text-ink">
+        {service.title}
+      </h3>
+      <p className="mt-3 flex-1 leading-relaxed text-muted">{service.description}</p>
+      <Link
+        href={enquiryHref}
+        className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-saffron-ink hover:gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
+      >
+        Enquire now <ArrowRight size={16} aria-hidden />
+        <span className="sr-only">about {service.title}</span>
+      </Link>
+    </Card>
+  );
+}

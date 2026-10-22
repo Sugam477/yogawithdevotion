@@ -146,7 +146,6 @@
 /* Motion — slow and calm, to match the practice. */
 @theme {
   --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-breathe: breathe 8s ease-in-out infinite;
 
   @keyframes rise {
     from {
@@ -159,15 +158,6 @@
     }
   }
 
-  @keyframes breathe {
-    0%,
-    100% {
-      transform: scale(0.96);
-    }
-    50% {
-      transform: scale(1.04);
-    }
-  }
 }
 
 html {

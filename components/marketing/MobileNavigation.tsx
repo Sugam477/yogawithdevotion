@@ -19,7 +19,7 @@ export function MobileNavigation({ links, callToAction }: MobileNavigationProps)
   }
 
   return (
-    <div className="md:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}

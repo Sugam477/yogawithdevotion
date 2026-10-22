@@ -145,6 +145,7 @@ lib/
   fonts.ts          next/font definitions
   theme.ts          theme type, storage key, pre-paint script
   class-names.ts    joinClassNames helper
+  booking.ts        Cal.com booking URLs and the "Book a session" link
 prisma/
   schema.prisma
   migrations/
