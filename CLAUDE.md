@@ -50,6 +50,14 @@ not building in the obvious ceilings: paginate every list, index every foreign
 key, never write an N+1 query, keep the server stateless so it can run on more
 than one instance.
 
+### System design checklist — apply to every feature
+- **Database:** pooled connections (Neon pooler), indexes on every foreign key and filtered column, paginate every list, select only needed fields, no N+1.
+- **Caching:** static/ISR for public pages, `revalidatePath`/`revalidateTag` on edits, never cache per-user data publicly.
+- **Load:** stateless servers, heavy work (emails, video processing) off the request path, timeouts on every external call.
+- **Abuse:** rate-limit sign-in, sign-up, password reset, checkout and webhooks.
+- **Correctness:** webhooks idempotent, payments in DB transactions, unique constraints instead of "check then insert".
+- **Security:** least privilege, Zod on every input, security headers, no stack traces or secrets in responses, log errors server-side.
+
 ### Light
 Every kilobyte shipped to the browser is a cost paid by a student on mobile data
 in a small town. Server Components by default, `next/image` always, and a real
