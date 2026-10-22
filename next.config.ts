@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
+// Validates every environment variable when dev or build starts.
+import "./lib/env";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

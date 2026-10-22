@@ -114,6 +114,7 @@ app/
   (student)/        requires a session
   (admin)/          requires role === 'admin'
   api/
+    auth/           Auth.js route handler
     webhooks/       razorpay, stripe
   layout.tsx        root layout: fonts, theme script, global metadata
 components/
@@ -122,7 +123,11 @@ components/
   student/          player, progress, dashboard
   admin/            tables, forms, uploaders
 lib/
-  auth.ts           Auth.js config
+  auth.ts           Auth.js config (providers, DB callbacks)
+  auth.config.ts    the DB-free part, shared with proxy.ts
+  auth-actions.ts   sign-in / create-account / sign-out Server Actions
+  env.ts            Zod-validated environment variables
+  password.ts       scrypt hashing (Node built-in)
   db.ts             Prisma client singleton
   entitlements.ts   ← all access checks live here, nowhere else
   queries/          all Prisma reads, one file per model
@@ -134,6 +139,10 @@ lib/
   class-names.ts    joinClassNames helper
 prisma/
   schema.prisma
+  migrations/
+generated/          Prisma client — generated, not committed
+proxy.ts            redirects signed-out visitors (Next 16's name for middleware)
+compose.yaml        local Postgres for development
 docs/
 ```
 

@@ -37,17 +37,18 @@ These block or reshape later phases. Settle them first.
 - [x] `create-next-app` — App Router, TypeScript, Tailwind
 - [x] Add `CLAUDE.md`, `.cursorrules`, `/docs` to the repo
 - [x] Git repo pushed to GitHub (private)
-- [ ] Design tokens in `globals.css`, `next-themes` wired up
-- [ ] Fonts via `next/font` (Instrument Serif + Figtree)
-- [ ] Neon dev database (or local Postgres), `DATABASE_URL` in `.env.local`
-- [ ] `.env.example` listing every variable, no real values
-- [ ] Prisma schema: `User`, `Course`, `Lesson`, `Purchase`, `LessonProgress`, `ContentBlock`
-- [ ] First migration run
-- [ ] Auth.js v5 — credentials + Google, `role` on the user
-- [ ] `lib/entitlements.ts` with `getCurrentUser`, `requireAdmin`, `ownsCourse`, `canWatchLesson`
-- [ ] Middleware redirecting `(student)` and `(admin)`
-- [ ] `lib/env.ts` validating env vars with Zod
-- [ ] Light/dark toggle working end to end
+- [x] Design tokens in `globals.css`, theme via inline script (no `next-themes` — see `CONVENTIONS.md` §11)
+- [x] Fonts via `next/font` (Instrument Serif + Figtree)
+- [x] Local Postgres via `compose.yaml` (`npm run db:up`), `DATABASE_URL` in `.env.local`
+- [x] `.env.example` listing every variable, no real values
+- [x] Prisma schema: `User`, `Course`, `Lesson`, `Purchase`, `LessonProgress`, `ContentBlock`
+- [x] First migration run (`prisma/migrations/…_init`)
+- [x] Auth.js v5 — credentials sign-up / sign-in / sign-out, `role` on the user, read from the DB per request
+- [ ] Auth.js v5 — Google sign-in *(code is in; needs `AUTH_GOOGLE_ID`/`AUTH_GOOGLE_SECRET` to test)*
+- [x] `lib/entitlements.ts` with `getCurrentUser`, `requireAdmin`, `ownsCourse`, `canWatchLesson` *(`canWatchLesson` gets its real test in Phase 5, once lessons exist)*
+- [x] `proxy.ts` (Next 16's name for middleware) redirecting signed-out visitors from `/my-practice` and `/admin`
+- [x] `lib/env.ts` validating env vars with Zod — a bad value fails `dev` and `build`
+- [x] Light/dark toggle working end to end
 
 **Done when:** on `localhost`, you can sign up, sign in, and an admin sees `/admin` while a student is redirected away.
 
@@ -177,7 +178,7 @@ At this point the whole app is complete on your machine.
 | Phase | Status | Notes |
 |---|---|---|
 | 0 — Decisions | ⬜ Not started | |
-| 1 — Foundation | 🟡 In progress | Next.js + docs + GitHub done |
+| 1 — Foundation | 🟡 In progress | All done except Google sign-in (needs OAuth keys) |
 | 2 — Public site | ⬜ Not started | |
 | 3 — Admin | ⬜ Not started | |
 | 4 — Payments | ⬜ Not started | |

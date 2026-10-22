@@ -8,7 +8,7 @@ import { navigationLinks, type NavigationLink } from "@/lib/content/home";
 
 const headerCallToAction: NavigationLink = {
   label: "Start your practice",
-  href: "#offerings",
+  href: "/#offerings",
 };
 
 export function SiteHeader() {

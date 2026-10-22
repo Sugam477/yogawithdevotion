@@ -47,7 +47,7 @@ Good: const publishedCourses = ...; function calculateDiscountedPrice(originalPa
 
 ## Libraries — add one only if it earns its place
 Approved: Zod, React Hook Form, Prisma, Auth.js v5, Intl (then date-fns),
-Lucide, TanStack Table, next-themes, React Email.
+Lucide, TanStack Table, React Email. No theme library — inline script.
 Never add: MUI/Chakra/Ant (fights the design system), moment, whole lodash,
 axios, a state library for server data, anything unreleased for over a year.
 Check bundlephobia before any client-side dependency.

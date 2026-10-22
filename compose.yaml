@@ -1,0 +1,23 @@
+# Local development database only. Production uses Neon (Phase 6).
+# Start it with `docker compose up -d`; data survives restarts in the named volume.
+services:
+  postgres:
+    image: postgres:17
+    container_name: yogawithdevotion_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: yoga
+      POSTGRES_PASSWORD: yoga_local_only
+      POSTGRES_DB: yogawithdevotion
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yoga -d yogawithdevotion"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:

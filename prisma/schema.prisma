@@ -1,0 +1,150 @@
+// Models are PascalCase singular; tables and columns are snake_case via @@map/@map.
+// Money is always an integer in the smallest unit (paise, cents) — never a float.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum CourseStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum Currency {
+  INR
+  USD
+}
+
+enum PaymentProvider {
+  RAZORPAY
+  STRIPE
+}
+
+enum PurchaseStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  // Null for accounts that only ever signed in with Google.
+  passwordHash String?  @map("password_hash")
+  // Read from here on every request — never trusted from the session token.
+  role         Role     @default(STUDENT)
+  whatsapp     String?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  purchases      Purchase[]
+  lessonProgress LessonProgress[]
+
+  @@map("users")
+}
+
+model Course {
+  id               String       @id @default(cuid())
+  slug             String       @unique
+  title            String
+  description      String
+  priceInPaise     Int          @map("price_in_paise")
+  priceInCents     Int          @map("price_in_cents")
+  compareAtInPaise Int?         @map("compare_at_in_paise")
+  compareAtInCents Int?         @map("compare_at_in_cents")
+  thumbnailUrl     String?      @map("thumbnail_url")
+  status           CourseStatus @default(DRAFT)
+  sortOrder        Int          @default(0) @map("sort_order")
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  lessons   Lesson[]
+  purchases Purchase[]
+
+  // The course library lists published courses in admin-chosen order.
+  @@index([status, sortOrder])
+  @@map("courses")
+}
+
+model Lesson {
+  id              String   @id @default(cuid())
+  courseId        String   @map("course_id")
+  title           String
+  description     String?
+  // Bunny Stream video ID. Never select this on a public page — see lib/queries.
+  videoId         String?  @map("video_id")
+  durationSeconds Int      @default(0) @map("duration_seconds")
+  position        Int
+  isPreview       Boolean  @default(false) @map("is_preview")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  course   Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  progress LessonProgress[]
+
+  @@index([courseId, position])
+  @@map("lessons")
+}
+
+model Purchase {
+  id                   String          @id @default(cuid())
+  userId               String          @map("user_id")
+  courseId             String          @map("course_id")
+  // Paise when currency is INR, cents when USD.
+  amountInSmallestUnit Int             @map("amount_in_smallest_unit")
+  currency             Currency
+  provider             PaymentProvider
+  // Unique so a retried webhook upserts instead of granting access twice.
+  providerPaymentId    String          @unique @map("provider_payment_id")
+  status               PurchaseStatus  @default(PENDING)
+  createdAt            DateTime        @default(now()) @map("created_at")
+  updatedAt            DateTime        @updatedAt @map("updated_at")
+
+  // Restrict: a purchase is a financial record and must outlive edits.
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+
+  // Serves ownsCourse(), the check behind every paid lesson.
+  @@index([userId, courseId, status])
+  @@index([courseId])
+  @@map("purchases")
+}
+
+model LessonProgress {
+  userId         String    @map("user_id")
+  lessonId       String    @map("lesson_id")
+  secondsWatched Int       @default(0) @map("seconds_watched")
+  completedAt    DateTime? @map("completed_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  // The fastest-growing table: one row per student per lesson. The composite
+  // key doubles as the (user_id, lesson_id) index.
+  @@id([userId, lessonId])
+  @@index([lessonId])
+  @@map("lesson_progress")
+}
+
+// Admin-editable page copy (hero, FAQs, testimonials), keyed by a stable name
+// such as "home.hero". Replaces lib/content/ in Phase 2.
+model ContentBlock {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("content_blocks")
+}

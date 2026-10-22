@@ -25,9 +25,10 @@ export type Principle = { title: string; description: string };
 export type Step = { title: string; description: string };
 
 export const navigationLinks: NavigationLink[] = [
-  { label: "Ways to practise", href: "#offerings" },
-  { label: "Our approach", href: "#approach" },
-  { label: "How it begins", href: "#how-it-begins" },
+  { label: "Ways to practise", href: "/#offerings" },
+  { label: "Our approach", href: "/#approach" },
+  { label: "How it begins", href: "/#how-it-begins" },
+  { label: "Sign in", href: "/sign-in" },
 ];
 
 export const heroAssurances = [

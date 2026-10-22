@@ -1,0 +1,87 @@
+import { redirect } from "next/navigation";
+import { cache } from "react";
+import { auth } from "@/lib/auth";
+import { getLessonAccessFields } from "@/lib/queries/lessons";
+import { hasCompletedPurchase } from "@/lib/queries/purchases";
+import { getUserById } from "@/lib/queries/users";
+
+/*
+ * Every access decision in the app lives in this file. If an access check
+ * appears anywhere else, it is a bug.
+ *
+ * The session cookie only says who the user is. What they may do — their role,
+ * what they own — is read from the database on every request.
+ */
+
+export const SIGN_IN_PATH = "/sign-in";
+export const STUDENT_HOME_PATH = "/my-practice";
+export const ADMIN_HOME_PATH = "/admin";
+
+export type CurrentUser = NonNullable<Awaited<ReturnType<typeof getUserById>>>;
+
+/**
+ * The signed-in user, fresh from the database, or null. Wrapped in React's
+ * cache so a layout and page in the same request share one lookup.
+ */
+export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) return null;
+  // A deleted user's cookie stays valid until it expires; this returns null for them.
+  return getUserById(userId);
+});
+
+export function isAdmin(user: CurrentUser): boolean {
+  return user.role === "ADMIN";
+}
+
+/** For Server Actions and Route Handlers: throws, because there is no page to redirect. */
+export async function requireAdmin(): Promise<CurrentUser> {
+  const user = await getCurrentUser();
+  if (!user || !isAdmin(user)) throw new Error("UNAUTHORIZED");
+  return user;
+}
+
+/** For student pages and layouts: sends signed-out visitors to sign in. */
+export async function requireSignedInUserOrRedirect(): Promise<CurrentUser> {
+  const user = await getCurrentUser();
+  if (!user) redirect(SIGN_IN_PATH);
+  return user;
+}
+
+/** For admin pages and layouts: signed-out visitors sign in, students go to their own area. */
+export async function requireAdminOrRedirect(): Promise<CurrentUser> {
+  const user = await requireSignedInUserOrRedirect();
+  if (!isAdmin(user)) redirect(STUDENT_HOME_PATH);
+  return user;
+}
+
+/** Where a user lands after signing in when nothing more specific was asked for. */
+export function getHomePathFor(user: CurrentUser): string {
+  return isAdmin(user) ? ADMIN_HOME_PATH : STUDENT_HOME_PATH;
+}
+
+export async function ownsCourse(userId: string, courseId: string): Promise<boolean> {
+  return hasCompletedPurchase(userId, courseId);
+}
+
+/**
+ * The single rule that gates every paid lesson:
+ * isAdmin || lesson.isPreview || ownsCourse(lesson.courseId).
+ * Generate a signed video URL only after this returns allowed.
+ */
+export async function canWatchLesson(lessonId: string) {
+  const lesson = await getLessonAccessFields(lessonId);
+  if (!lesson) return { isAllowed: false as const };
+
+  if (lesson.isPreview) return { isAllowed: true as const, lesson };
+
+  const user = await getCurrentUser();
+  if (!user) return { isAllowed: false as const };
+  if (isAdmin(user)) return { isAllowed: true as const, lesson };
+
+  const isOwner = await ownsCourse(user.id, lesson.courseId);
+  return isOwner
+    ? { isAllowed: true as const, lesson }
+    : { isAllowed: false as const };
+}
