@@ -181,7 +181,7 @@ named exports, file name = component name. Before writing markup, check
 - Add a separate Express/Nest backend
 - Put course videos on R2/S3 and stream them yourself
 - Store money as a float or a string
-- Mark something complete in `ROADMAP.md` that is not deployed and working
+- Mark something complete in `ROADMAP.md` that is not working and verified locally (Phase 6: in production)
 - Use `any` to silence TypeScript
 - Hardcode `[Instructor Name]`, prices, or dates that the admin should control
 - Copy any design, copy or asset from another yoga studio's website

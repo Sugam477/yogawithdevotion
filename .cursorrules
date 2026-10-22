@@ -117,5 +117,5 @@ Display font = Instrument Serif (headings 26px+). Body = Figtree.
 - Self-host course video on R2/S3
 - Store money as float or string
 - Use `any` to silence TypeScript
-- Mark roadmap items done before they are deployed and working
+- Mark roadmap items done before they are working and verified locally (Phase 6: in production)
 - Copy design, copy or assets from another yoga studio's site

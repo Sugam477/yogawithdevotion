@@ -3,11 +3,15 @@
 **Update this file as work completes.** It is how anyone picking up the project
 knows where things stand.
 
-**Rule: only tick a box when it is deployed and working.** Not "written", not
-"works locally". Deployed and working.
+**Build locally first, deploy last.** Phases 1–5 are built and checked on
+`localhost`. Nothing goes to production until Phase 6.
 
-**Status:** Phase 0 — not started
-**Last updated:** [date]
+**Rule: only tick a box when it works locally and is verified.** Not just
+"written". Verified means: `npm run build` passes, it works in the browser,
+checked in light and dark mode, and at 390px width.
+
+**Status:** Phase 1 — in progress
+**Last updated:** 2026-10-22
 
 ---
 
@@ -16,35 +20,36 @@ knows where things stand.
 These block or reshape later phases. Settle them first.
 
 - [ ] **Admin panel: Payload CMS or hand-built?** (±2–3 weeks) — see `ARCHITECTURE_PLAN.md` §4
-- [ ] **Hosting: Vercel ($20/mo) or Lightsail ($7/mo + setup)?**
+- [ ] **Hosting: Vercel ($20/mo) or Lightsail ($7/mo + setup)?** *(needed only by Phase 6)*
 - [ ] Instructor name, bio, credentials, photos
 - [ ] The first 3 course titles, their lesson lists, and prices
 - [ ] Refund policy (needed for FAQ and terms before payments go live)
 - [ ] WhatsApp business number and contact email
-- [ ] Domain name, registered
+- [ ] Domain name, registered *(needed only by Phase 6)*
 - [ ] Do international payments launch in Phase 4, or later?
 
 ---
 
 ## Phase 1 — Foundation
 
-*Goal: an empty but deployed app with working auth and roles.*
+*Goal: an empty app running locally with working auth and roles.*
 
-- [ ] `create-next-app` — App Router, TypeScript, Tailwind
-- [ ] Add `CLAUDE.md`, `.cursorrules`, `/docs` to the repo
+- [x] `create-next-app` — App Router, TypeScript, Tailwind
+- [x] Add `CLAUDE.md`, `.cursorrules`, `/docs` to the repo
+- [x] Git repo pushed to GitHub (private)
 - [ ] Design tokens in `globals.css`, `next-themes` wired up
 - [ ] Fonts via `next/font` (Instrument Serif + Figtree)
-- [ ] Neon project, `DATABASE_URL` set
+- [ ] Neon dev database (or local Postgres), `DATABASE_URL` in `.env.local`
+- [ ] `.env.example` listing every variable, no real values
 - [ ] Prisma schema: `User`, `Course`, `Lesson`, `Purchase`, `LessonProgress`, `ContentBlock`
 - [ ] First migration run
 - [ ] Auth.js v5 — credentials + Google, `role` on the user
 - [ ] `lib/entitlements.ts` with `getCurrentUser`, `requireAdmin`, `ownsCourse`, `canWatchLesson`
 - [ ] Middleware redirecting `(student)` and `(admin)`
 - [ ] `lib/env.ts` validating env vars with Zod
-- [ ] Deployed to Vercel, custom domain, HTTPS
 - [ ] Light/dark toggle working end to end
 
-**Done when:** you can sign up, sign in, and an admin sees `/admin` while a student is redirected away.
+**Done when:** on `localhost`, you can sign up, sign in, and an admin sees `/admin` while a student is redirected away.
 
 ---
 
@@ -65,7 +70,7 @@ These block or reshape later phases. Settle them first.
 - [ ] `loading.tsx` and `error.tsx` per route group
 - [ ] Checked at 390px and in both themes
 
-**Done when:** the full public site works on real data and scores well on Lighthouse.
+**Done when:** the full public site works locally on real database data, and a Lighthouse run against `npm run build && npm start` scores well.
 
 ---
 
@@ -86,11 +91,14 @@ placeholder text hides.*
 - [ ] Students list with purchase history
 - [ ] `revalidatePath` after every edit so public pages update
 
-**Done when:** the teacher can add a complete course, with video, and see it live without a developer.
+**Done when:** locally, a complete course can be added with video and appears on the public pages without touching code.
 
 ---
 
 ## Phase 4 — Payments
+
+*Use test-mode keys only. Webhooks reach `localhost` through the Stripe CLI
+(`stripe listen`) and a tunnel (ngrok / cloudflared) for Razorpay.*
 
 - [ ] Razorpay checkout (India)
 - [ ] Stripe checkout (international)
@@ -103,7 +111,7 @@ placeholder text hides.*
 - [ ] Coupon codes *(optional — cut if time is short)*
 - [ ] Tested with real test-mode payments end to end
 
-**Done when:** a real payment grants real access, and a failed payment grants nothing.
+**Done when:** locally, a successful test payment grants access, and a failed payment grants nothing.
 
 ---
 
@@ -118,12 +126,24 @@ placeholder text hides.*
 - [ ] Account page — change password, purchase history
 - [ ] Password reset via Resend
 
-**Done when:** a buyer can watch everything they bought, and nothing they didn't.
+**Done when:** locally, a buyer can watch everything they bought, and nothing they didn't.
+At this point the whole app is complete on your machine.
 
 ---
 
-## Phase 6 — Launch
+## Phase 6 — Deploy & launch
 
+*The first time anything goes to production.*
+
+**Deploy**
+- [ ] Production database (Neon), migrations run
+- [ ] Deployed to Vercel, env vars set there (never committed)
+- [ ] Custom domain, HTTPS
+- [ ] Live Razorpay / Stripe keys, webhooks pointed at the production URL
+- [ ] Resend domain verified, Bunny + R2 production settings
+- [ ] Repeat the Phase 4 and 5 checks against production
+
+**Launch**
 - [ ] Cal.com embedded for 1:1 and sound healing
 - [ ] Real photography replacing every placeholder
 - [ ] Real copy replacing every `[bracket]`
@@ -136,7 +156,7 @@ placeholder text hides.*
 - [ ] Database backups verified
 - [ ] Test on real iOS and Android devices
 
-**Done when:** a stranger can find the site on Google, buy a course and watch it.
+**Done when:** deployed, a stranger can find the site on Google, buy a course and watch it.
 
 ---
 
@@ -157,11 +177,11 @@ placeholder text hides.*
 | Phase | Status | Notes |
 |---|---|---|
 | 0 — Decisions | ⬜ Not started | |
-| 1 — Foundation | ⬜ Not started | |
+| 1 — Foundation | 🟡 In progress | Next.js + docs + GitHub done |
 | 2 — Public site | ⬜ Not started | |
 | 3 — Admin | ⬜ Not started | |
 | 4 — Payments | ⬜ Not started | |
 | 5 — Student area | ⬜ Not started | |
-| 6 — Launch | ⬜ Not started | |
+| 6 — Deploy & launch | ⬜ Not started | First production deploy |
 
-Legend: ⬜ not started · 🟡 in progress · ✅ done
+Legend: ⬜ not started · 🟡 in progress · ✅ done (verified locally; Phase 6 = verified in production)
