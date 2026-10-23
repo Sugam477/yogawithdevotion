@@ -1,4 +1,4 @@
-import type { NavigationLink } from "@/lib/content/home";
+import type { NavigationLink } from "@/lib/content/navigation";
 import { env } from "@/lib/env";
 
 const CAL_BASE_URL = "https://cal.com";

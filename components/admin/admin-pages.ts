@@ -1,0 +1,55 @@
+export type AdminPage = {
+  label: string;
+  href: string;
+  description: string;
+};
+
+/** Every content editor, in the order the sections appear on the home page. */
+export const contentEditorPages: AdminPage[] = [
+  {
+    label: "Hero",
+    href: "/admin/content/hero",
+    description: "Headline, introduction and background video at the top of the home page.",
+  },
+  {
+    label: "Services",
+    href: "/admin/content/services",
+    description: "The service cards: yoga, Pilates, sound healing and more.",
+  },
+  {
+    label: "About",
+    href: "/admin/content/about",
+    description: "Your introduction, what you teach and your portrait.",
+  },
+  {
+    label: "Approach",
+    href: "/admin/content/approach",
+    description: "The quote and the principles behind your teaching.",
+  },
+  {
+    label: "Workshops",
+    href: "/admin/content/workshops",
+    description: "The workshops and retreats invitation.",
+  },
+  {
+    label: "Testimonials",
+    href: "/admin/content/testimonials",
+    description: "What students say. Hidden until there is at least one.",
+  },
+  {
+    label: "FAQ",
+    href: "/admin/content/faq",
+    description: "Questions and answers near the bottom of the home page.",
+  },
+  {
+    label: "Contact details",
+    href: "/admin/content/contact",
+    description: "WhatsApp, email, Instagram, YouTube and location — used across the site.",
+  },
+];
+
+export const adminOverviewPage: AdminPage = {
+  label: "Overview",
+  href: "/admin",
+  description: "Everything you can manage.",
+};

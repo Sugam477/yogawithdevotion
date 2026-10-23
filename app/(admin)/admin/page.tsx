@@ -1,6 +1,7 @@
-import { Card } from "@/components/ui/Card";
-import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { contentEditorPages } from "@/components/admin/admin-pages";
+import { AdminPageHeading } from "@/components/admin/AdminPageHeading";
 import { requireAdminOrRedirect } from "@/lib/entitlements";
 
 export default async function AdminHomePage() {
@@ -9,17 +10,32 @@ export default async function AdminHomePage() {
   const admin = await requireAdminOrRedirect();
 
   return (
-    <Container className="py-12 md:py-16">
-      <Eyebrow className="mb-3">Admin</Eyebrow>
-      <h1 className="font-display text-4xl text-ink md:text-5xl">
-        Hello{admin.name ? `, ${admin.name}` : ""}
-      </h1>
-      <Card className="mt-10 max-w-xl">
-        <h2 className="text-lg font-bold text-ink">Nothing to manage yet</h2>
-        <p className="mt-2 text-muted">
-          Courses, lessons, pricing and page content will be managed from here.
-        </p>
-      </Card>
-    </Container>
+    <>
+      <AdminPageHeading
+        title={admin.name ? `Hello, ${admin.name}` : "Hello"}
+        description="Change what the website says. Edits go live as soon as you save."
+        viewOnSiteHref="/"
+      />
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {contentEditorPages.map((page) => (
+          <li key={page.href}>
+            <Link
+              href={page.href}
+              className="group flex h-full flex-col rounded-xl border border-line bg-surface p-6 transition-colors hover:border-saffron-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
+            >
+              <span className="flex items-center justify-between gap-3 text-lg font-semibold text-ink">
+                {page.label}
+                <ArrowRight
+                  size={18}
+                  className="text-saffron-ink transition-transform group-hover:translate-x-1"
+                  aria-hidden
+                />
+              </span>
+              <span className="mt-2 text-sm leading-relaxed text-muted">{page.description}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

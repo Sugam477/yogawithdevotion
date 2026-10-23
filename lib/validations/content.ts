@@ -1,0 +1,149 @@
+import { z } from "zod";
+
+/*
+ * The shape of every admin-editable content block. The same schema validates
+ * what the admin saves and what the page reads back, so a malformed row can
+ * never reach a component.
+ *
+ * In headlines, wrapping a word in *stars* sets it in italics.
+ */
+
+function requiredText(maximumLength: number) {
+  return z.string().trim().min(1, "This can't be empty.").max(maximumLength);
+}
+
+function optionalText(maximumLength: number) {
+  return z.string().trim().max(maximumLength);
+}
+
+/** A file in /public ("/hero.mp4") or a full https:// URL, or empty for none. */
+const mediaSourceSchema = z
+  .string()
+  .trim()
+  .max(500)
+  .refine(
+    (source) => source === "" || source.startsWith("/") || source.startsWith("https://"),
+    "Use a path starting with / or a full https:// link.",
+  );
+
+const optionalHttpsUrlSchema = z
+  .string()
+  .trim()
+  .max(500)
+  .refine(
+    (url) => url === "" || z.url({ protocol: /^https$/ }).safeParse(url).success,
+    "Use a full https:// link.",
+  );
+
+export const SERVICE_ICON_NAMES = [
+  "flower",
+  "person-standing",
+  "audio-waveform",
+  "tent",
+  "sunrise",
+  "heart-handshake",
+  "users",
+] as const;
+
+export const heroContentSchema = z.object({
+  eyebrow: requiredText(80),
+  headline: requiredText(90),
+  description: requiredText(300),
+  assurances: z.array(requiredText(50)).max(4),
+  videoSource: mediaSourceSchema,
+  posterSource: mediaSourceSchema,
+  posterAlternativeText: optionalText(200),
+});
+
+export const servicesContentSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        // Also the in-page anchor the menu links to (/#yoga), so it stays stable.
+        slug: z
+          .string()
+          .trim()
+          .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Lowercase letters, numbers and hyphens only."),
+        title: requiredText(60),
+        description: requiredText(240),
+        iconName: z.enum(SERVICE_ICON_NAMES),
+      }),
+    )
+    .min(1)
+    .max(8)
+    .superRefine((items, context) => {
+      const seenSlugs = new Set<string>();
+      items.forEach((item, index) => {
+        if (seenSlugs.has(item.slug)) {
+          context.addIssue({
+            code: "custom",
+            path: [index, "slug"],
+            message: "Two services can't share a link name.",
+          });
+        }
+        seenSlugs.add(item.slug);
+      });
+    }),
+});
+
+export const aboutContentSchema = z.object({
+  headline: requiredText(90),
+  biography: z.array(requiredText(1200)).min(1).max(6),
+  disciplines: z.array(requiredText(50)).max(10),
+  photoSource: mediaSourceSchema,
+  photoAlternativeText: optionalText(200),
+});
+
+export const approachContentSchema = z.object({
+  quote: requiredText(200),
+  principles: z
+    .array(z.object({ title: requiredText(60), description: requiredText(240) }))
+    .max(6),
+});
+
+export const workshopsContentSchema = z.object({
+  headline: requiredText(90),
+  description: requiredText(300),
+  formats: z.array(requiredText(60)).max(8),
+});
+
+export const testimonialsContentSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        quote: requiredText(600),
+        studentName: requiredText(80),
+        context: optionalText(80),
+      }),
+    )
+    .max(24),
+});
+
+export const faqContentSchema = z.object({
+  items: z
+    .array(z.object({ question: requiredText(160), answer: requiredText(1000) }))
+    .max(20),
+});
+
+export const contactContentSchema = z.object({
+  // Digits only, with country code — the format wa.me expects (91XXXXXXXXXX).
+  whatsappNumber: z
+    .string()
+    .trim()
+    .regex(/^(\d{8,15})?$/, "Digits only, with the country code, e.g. 919812345678."),
+  email: z.union([z.literal(""), z.email("Enter a valid email address.").trim()]),
+  instagramUrl: optionalHttpsUrlSchema,
+  youtubeUrl: optionalHttpsUrlSchema,
+  location: optionalText(120),
+});
+
+export type ServiceIconName = (typeof SERVICE_ICON_NAMES)[number];
+export type HeroContent = z.infer<typeof heroContentSchema>;
+export type ServicesContent = z.infer<typeof servicesContentSchema>;
+export type Service = ServicesContent["items"][number];
+export type AboutContent = z.infer<typeof aboutContentSchema>;
+export type ApproachContent = z.infer<typeof approachContentSchema>;
+export type WorkshopsContent = z.infer<typeof workshopsContentSchema>;
+export type TestimonialsContent = z.infer<typeof testimonialsContentSchema>;
+export type FaqContent = z.infer<typeof faqContentSchema>;
+export type ContactContent = z.infer<typeof contactContentSchema>;

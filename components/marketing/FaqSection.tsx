@@ -1,14 +1,16 @@
 import { Plus } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { FrequentQuestion } from "@/lib/content/home";
+import type { FaqContent } from "@/lib/validations/content";
 
 type FaqSectionProps = {
-  questions: FrequentQuestion[];
+  content: FaqContent;
 };
 
-/** Native <details> — opens and closes with no JavaScript. */
-export function FaqSection({ questions }: FaqSectionProps) {
+/** Native <details> — opens and closes with no JavaScript. Hidden when there are no questions. */
+export function FaqSection({ content }: FaqSectionProps) {
+  if (content.items.length === 0) return null;
+
   return (
     <section id="faq" className="py-24 md:py-30">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
@@ -22,7 +24,7 @@ export function FaqSection({ questions }: FaqSectionProps) {
         />
 
         <div className="divide-y divide-line border-y border-line">
-          {questions.map((item) => (
+          {content.items.map((item) => (
             <details key={item.question} className="group py-2">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron [&::-webkit-details-marker]:hidden">
                 {item.question}

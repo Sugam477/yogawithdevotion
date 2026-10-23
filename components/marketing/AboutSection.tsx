@@ -1,16 +1,19 @@
 import { Flower2 } from "lucide-react";
-import { PhotoFrame, type Photo } from "@/components/marketing/PhotoFrame";
+import { PhotoFrame } from "@/components/marketing/PhotoFrame";
 import { Container } from "@/components/ui/Container";
+import { EmphasisText } from "@/components/ui/EmphasisText";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import type { AboutContent } from "@/lib/validations/content";
 
 type AboutSectionProps = {
-  name: string;
-  biography: string[];
-  disciplines: string[];
-  photo?: Photo;
+  content: AboutContent;
 };
 
-export function AboutSection({ name, biography, disciplines, photo }: AboutSectionProps) {
+export function AboutSection({ content }: AboutSectionProps) {
+  const photo = content.photoSource
+    ? { src: content.photoSource, alt: content.photoAlternativeText }
+    : undefined;
+
   return (
     <section id="about" className="py-24 md:py-30">
       <Container className="grid items-center gap-14 md:grid-cols-[1fr_1.15fr] md:gap-10 lg:gap-20">
@@ -28,16 +31,16 @@ export function AboutSection({ name, biography, disciplines, photo }: AboutSecti
         <div>
           <Eyebrow className="mb-4">About me</Eyebrow>
           <h2 className="font-display text-4xl leading-[1.05] text-ink md:text-5xl">
-            Hello, I&rsquo;m <em className="italic text-saffron-ink">{name}</em>
+            <EmphasisText text={content.headline} emphasisClassName="text-saffron-ink" />
           </h2>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
-            {biography.map((paragraph) => (
+            {content.biography.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
 
           <ul className="mt-8 flex flex-wrap gap-2">
-            {disciplines.map((discipline) => (
+            {content.disciplines.map((discipline) => (
               <li
                 key={discipline}
                 className="rounded-full border border-saffron-line bg-saffron-soft px-4 py-2 text-sm font-semibold text-saffron-ink"

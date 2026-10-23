@@ -126,10 +126,11 @@ app/
     webhooks/       razorpay, stripe
   layout.tsx        root layout: fonts, theme script, global metadata
 components/
-  ui/               primitives: Button, Card, Container, Eyebrow, SectionHeading, ThemeToggle
+  ui/               primitives: Button, Card, Container, Eyebrow, SectionHeading, ThemeToggle,
+                    TextField, TextAreaField, SelectField, EmphasisText, ErrorState
   marketing/        hero, course cards, pricing
   student/          player, progress, dashboard
-  admin/            tables, forms, uploaders
+  admin/            shell, ListEditor, content editor forms (admin/content/)
 lib/
   auth.ts           Auth.js config (providers, DB callbacks)
   auth.config.ts    the DB-free part, shared with proxy.ts
@@ -139,7 +140,7 @@ lib/
   db.ts             Prisma client singleton
   entitlements.ts   ← all access checks live here, nowhere else
   queries/          all Prisma reads, one file per model
-  content/          interim page copy — moves to ContentBlock in Phase 2
+  content/          blocks.ts (editable-content registry), defaults.ts, navigation.ts
   video.ts          Bunny signing
   validations/      Zod schemas
   fonts.ts          next/font definitions

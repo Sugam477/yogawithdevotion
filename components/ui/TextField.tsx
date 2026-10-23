@@ -1,45 +1,46 @@
 import type { ComponentProps } from "react";
+import {
+  FieldShell,
+  getFieldControlClassName,
+  getFieldDescriptionIds,
+} from "@/components/ui/FieldShell";
 import { joinClassNames } from "@/lib/class-names";
 
 type TextFieldProps = ComponentProps<"input"> & {
   label: string;
   name: string;
+  hint?: string;
   errorMessages?: string[];
 };
 
-/** A labelled input with its validation messages. The label is always visible — never a placeholder-only field. */
+/** A labelled input with its hint and validation messages. */
 export function TextField({
   label,
   name,
+  hint,
   errorMessages,
   className,
   ...inputProps
 }: TextFieldProps) {
   const inputId = inputProps.id ?? name;
-  const errorId = `${inputId}-error`;
   const hasError = Boolean(errorMessages?.length);
 
   return (
-    <div className={joinClassNames("flex flex-col gap-2", className)}>
-      <label htmlFor={inputId} className="text-sm font-semibold text-ink">
-        {label}
-      </label>
+    <FieldShell
+      inputId={inputId}
+      label={label}
+      hint={hint}
+      errorMessages={errorMessages}
+      className={className}
+    >
       <input
         id={inputId}
         name={name}
         aria-invalid={hasError || undefined}
-        aria-describedby={hasError ? errorId : undefined}
-        className={joinClassNames(
-          "min-h-12 rounded-lg border bg-surface px-4 text-base text-ink placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron",
-          hasError ? "border-danger" : "border-line",
-        )}
+        aria-describedby={getFieldDescriptionIds(inputId, Boolean(hint), hasError)}
+        className={joinClassNames("min-h-12", getFieldControlClassName(hasError))}
         {...inputProps}
       />
-      {hasError && (
-        <p id={errorId} className="text-sm text-danger">
-          {errorMessages?.join(" ")}
-        </p>
-      )}
-    </div>
+    </FieldShell>
   );
 }

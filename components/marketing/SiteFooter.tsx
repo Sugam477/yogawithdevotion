@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/marketing/Wordmark";
 import { Container } from "@/components/ui/Container";
-import { contactDetails, navigationLinks } from "@/lib/content/home";
+import { navigationLinks } from "@/lib/content/navigation";
+import { getContentBlock } from "@/lib/queries/content-blocks";
 
 const footerLinkClassName = "text-muted transition-colors hover:text-ink";
 
-export function SiteFooter() {
-  const { email, instagramUrl, youtubeUrl } = contactDetails;
+export async function SiteFooter() {
+  const { email, instagramUrl, youtubeUrl } = await getContentBlock("site.contact");
 
   return (
     <footer className="border-t border-line bg-bg">

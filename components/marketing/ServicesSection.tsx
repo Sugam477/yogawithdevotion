@@ -1,9 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { ServiceIcon } from "@/components/marketing/ServiceIcon";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { NavigationLink, Service } from "@/lib/content/home";
+import type { NavigationLink } from "@/lib/content/navigation";
+import type { Service } from "@/lib/validations/content";
 
 type ServicesSectionProps = {
   services: Service[];
@@ -26,7 +28,7 @@ export function ServicesSection({ services, enquiryLink }: ServicesSectionProps)
 
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((service) => (
-            <li key={service.id} id={service.id}>
+            <li key={service.slug} id={service.slug}>
               <ServiceCard service={service} enquiryHref={enquiryLink.href} />
             </li>
           ))}
@@ -43,12 +45,10 @@ function ServiceCard({
   service: Service;
   enquiryHref: string;
 }) {
-  const ServiceIcon = service.icon;
-
   return (
     <Card className="flex h-full flex-col p-7 transition-colors hover:border-saffron-line">
       <span className="grid size-12 place-items-center rounded-full bg-saffron-soft text-saffron-ink">
-        <ServiceIcon size={22} strokeWidth={1.75} aria-hidden />
+        <ServiceIcon iconName={service.iconName} />
       </span>
       <h3 className="mt-8 text-xl font-semibold tracking-tight text-ink">
         {service.title}

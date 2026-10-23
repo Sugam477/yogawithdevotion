@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 import { auth } from "@/lib/auth";
 import { getLessonAccessFields } from "@/lib/queries/lessons";
@@ -24,6 +25,9 @@ export type CurrentUser = NonNullable<Awaited<ReturnType<typeof getUserById>>>;
  * cache so a layout and page in the same request share one lookup.
  */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
+  // auth() may re-encrypt the session cookie, which draws random bytes; Cache
+  // Components rejects that during prerendering, so mark this request-time first.
+  await connection();
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) return null;

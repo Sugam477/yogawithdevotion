@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { bookSessionLink } from "@/lib/booking";
-import { navigationLinks } from "@/lib/content/home";
+import { navigationLinks } from "@/lib/content/navigation";
 
 export function SiteHeader() {
   return (

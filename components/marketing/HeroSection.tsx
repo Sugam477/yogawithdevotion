@@ -3,24 +3,23 @@ import Image from "next/image";
 import { SoundRings } from "@/components/marketing/SoundRings";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import type { NavigationLink } from "@/lib/content/home";
-
-type HeroMedia = { videoSrc: string; posterSrc: string; posterAlt: string };
+import { EmphasisText } from "@/components/ui/EmphasisText";
+import type { NavigationLink } from "@/lib/content/navigation";
+import type { HeroContent } from "@/lib/validations/content";
 
 type HeroSectionProps = {
-  assurances: string[];
+  content: HeroContent;
   bookSessionLink: NavigationLink;
-  media: HeroMedia;
 };
 
 /**
  * Full-bleed video hero on the cinema surface — dark in both themes, as video is.
  * The poster is the LCP image, so the video never blocks the first paint.
  */
-export function HeroSection({ assurances, bookSessionLink, media }: HeroSectionProps) {
+export function HeroSection({ content, bookSessionLink }: HeroSectionProps) {
   return (
     <section className="relative isolate flex min-h-[min(calc(100svh-4.5rem),60rem)] items-end overflow-hidden bg-cinema">
-      <HeroBackground media={media} />
+      <HeroBackground content={content} />
 
       {/* Darkens the lower half so the copy stays readable over any footage. */}
       <div
@@ -30,15 +29,13 @@ export function HeroSection({ assurances, bookSessionLink, media }: HeroSectionP
 
       <Container className="animate-rise pb-16 pt-32 md:pb-24">
         <p className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-on-cinema-2">
-          Yoga · Pilates · Breathwork · Sound healing
+          {content.eyebrow}
         </p>
         <h1 className="max-w-4xl font-display text-5xl leading-[1.02] text-on-cinema sm:text-6xl lg:text-8xl">
-          Yoga, movement &amp; holistic{" "}
-          <em className="italic text-saffron">wellness</em>
+          <EmphasisText text={content.headline} emphasisClassName="text-saffron" />
         </h1>
         <p className="mt-7 max-w-xl text-lg leading-relaxed text-on-cinema-2 md:text-xl">
-          Build strength, cultivate awareness and reconnect with yourself through
-          yoga, Pilates, breathwork and sound healing.
+          {content.description}
         </p>
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -49,7 +46,7 @@ export function HeroSection({ assurances, bookSessionLink, media }: HeroSectionP
         </div>
 
         <ul className="mt-12 flex flex-col gap-3 text-sm text-on-cinema-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
-          {assurances.map((assurance) => (
+          {content.assurances.map((assurance) => (
             <li key={assurance} className="flex items-center gap-2">
               <Check size={16} className="text-saffron" aria-hidden />
               {assurance}
@@ -61,8 +58,8 @@ export function HeroSection({ assurances, bookSessionLink, media }: HeroSectionP
   );
 }
 
-function HeroBackground({ media }: { media: HeroMedia }) {
-  if (!media.videoSrc && !media.posterSrc) {
+function HeroBackground({ content }: { content: HeroContent }) {
+  if (!content.videoSource && !content.posterSource) {
     return (
       <div
         aria-hidden="true"
@@ -75,17 +72,17 @@ function HeroBackground({ media }: { media: HeroMedia }) {
 
   return (
     <div className="absolute inset-0 -z-20">
-      {media.posterSrc && (
+      {content.posterSource && (
         <Image
-          src={media.posterSrc}
-          alt={media.posterAlt}
+          src={content.posterSource}
+          alt={content.posterAlternativeText}
           fill
           priority
           sizes="100vw"
           className="object-cover"
         />
       )}
-      {media.videoSrc && (
+      {content.videoSource && (
         // Muted + playsInline is what lets mobile browsers autoplay.
         // Hidden for reduced-motion users, who see the still poster instead.
         <video
@@ -95,10 +92,10 @@ function HeroBackground({ media }: { media: HeroMedia }) {
           loop
           playsInline
           preload="metadata"
-          poster={media.posterSrc || undefined}
+          poster={content.posterSource || undefined}
           aria-hidden="true"
         >
-          <source src={media.videoSrc} type="video/mp4" />
+          <source src={content.videoSource} type="video/mp4" />
         </video>
       )}
     </div>

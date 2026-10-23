@@ -1,14 +1,15 @@
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { Testimonial } from "@/lib/content/home";
+import type { TestimonialsContent } from "@/lib/validations/content";
 
 type TestimonialsSectionProps = {
-  testimonials: Testimonial[];
+  content: TestimonialsContent;
 };
 
 /** Renders nothing until there is genuine feedback to show. */
-export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) {
+export function TestimonialsSection({ content }: TestimonialsSectionProps) {
+  const testimonials = content.items;
   if (testimonials.length === 0) return null;
 
   return (

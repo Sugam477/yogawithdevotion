@@ -130,6 +130,23 @@ you cannot leak what you never loaded.
 
 ---
 
+### Editable page copy (content blocks)
+
+Admin-editable copy lives in the `content_blocks` table, one JSON row per block.
+To add a block:
+
+1. Add a Zod schema in `lib/validations/content.ts`
+2. Add a default in `lib/content/defaults.ts` — what shows until the admin first saves
+3. Register it in `lib/content/blocks.ts`
+4. Read it with `getContentBlock("key")` — cached with `"use cache"`, so pages stay static
+5. Add an editor form in `components/admin/content/` and a page under `app/(admin)/admin/content/`
+
+Saving goes through `saveContentBlockAction` (`lib/content-actions.ts`): admin
+check → schema validation → upsert → `updateTag`, so the site updates at once.
+In headlines, `*word*` renders in italics via `<EmphasisText>`.
+
+---
+
 ## 2. Entitlements — the most important file in the repo
 
 Every access decision lives in `lib/entitlements.ts`. Nowhere else.

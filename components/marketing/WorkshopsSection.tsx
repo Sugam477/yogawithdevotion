@@ -2,14 +2,16 @@ import { ArrowRight, Check } from "lucide-react";
 import { SoundRings } from "@/components/marketing/SoundRings";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import type { NavigationLink } from "@/lib/content/home";
+import { EmphasisText } from "@/components/ui/EmphasisText";
+import type { NavigationLink } from "@/lib/content/navigation";
+import type { WorkshopsContent } from "@/lib/validations/content";
 
 type WorkshopsSectionProps = {
-  formats: string[];
+  content: WorkshopsContent;
   enquiryLink: NavigationLink;
 };
 
-export function WorkshopsSection({ formats, enquiryLink }: WorkshopsSectionProps) {
+export function WorkshopsSection({ content, enquiryLink }: WorkshopsSectionProps) {
   return (
     <section id="workshops" className="px-5 py-24 md:px-10 md:py-30">
       <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[22px] bg-cinema">
@@ -26,11 +28,10 @@ export function WorkshopsSection({ formats, enquiryLink }: WorkshopsSectionProps
               Workshops &amp; retreats
             </p>
             <h2 className="mt-5 max-w-2xl font-display text-4xl leading-[1.05] text-on-cinema md:text-6xl">
-              Bring the practice to your <em className="italic">space</em>
+              <EmphasisText text={content.headline} />
             </h2>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-on-cinema-2">
-              Yoga, breathwork and sound healing sessions designed for your
-              venue, your team or your gathering.
+              {content.description}
             </p>
             <ButtonLink href={enquiryLink.href} className="mt-10">
               Host a workshop with me <ArrowRight size={18} aria-hidden />
@@ -38,7 +39,7 @@ export function WorkshopsSection({ formats, enquiryLink }: WorkshopsSectionProps
           </div>
 
           <ul className="space-y-4 border-t border-cinema-line pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-            {formats.map((format) => (
+            {content.formats.map((format) => (
               <li key={format} className="flex items-center gap-3 text-on-cinema">
                 <Check size={18} className="text-saffron" aria-hidden />
                 {format}

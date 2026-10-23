@@ -10,7 +10,7 @@ knows where things stand.
 "written". Verified means: `npm run build` passes, it works in the browser,
 checked in light and dark mode, and at 390px width.
 
-**Status:** Phase 1 — in progress
+**Status:** Phases 1–3 in progress (see Progress table)
 **Last updated:** 2026-10-22
 
 ---
@@ -19,7 +19,7 @@ checked in light and dark mode, and at 390px width.
 
 These block or reshape later phases. Settle them first.
 
-- [ ] **Admin panel: Payload CMS or hand-built?** (±2–3 weeks) — see `ARCHITECTURE_PLAN.md` §4
+- [x] **Admin panel: hand-built** (decided 2026-10-22). Payload would duplicate the Prisma models and Auth.js login already built in Phase 1.
 - [ ] **Hosting: Vercel ($20/mo) or Lightsail ($7/mo + setup)?** *(needed only by Phase 6)*
 - [ ] Instructor name, bio, credentials, photos
 - [ ] The first 3 course titles, their lesson lists, and prices
@@ -61,22 +61,23 @@ These block or reshape later phases. Settle them first.
 *The public service site can go live on its own before courses exist — courses,
 student area and payments (Phases 4+) are added later without reworking it.*
 
-- [ ] `components/ui`: Button, Input, Card, Badge, Dialog, Tabs
-- [ ] Shared layout: header (with theme toggle), footer, mobile nav
-- [ ] Landing page — hero with video background, then (her structure, agreed 2026-10-22):
+- [ ] `components/ui`: Button, Input, Card, Badge, Dialog, Tabs *(Button, Card, TextField/TextAreaField/SelectField done; Badge, Dialog, Tabs when first needed)*
+- [x] Shared layout: header (with theme toggle), footer, mobile nav
+- [x] Landing page — hero with video background, then (her structure, agreed 2026-10-22):
       services (Yoga, Mat Pilates, Sound healing, Workshops & retreats) → about her →
       approach → workshops & retreats → testimonials (genuine only) → FAQ → contact (WhatsApp first)
-- [ ] Menu: About me · Yoga · Mat Pilates · Sound healing · Workshops & retreats · Contact + "Book a session"
+- [x] Menu: About me · Yoga · Mat Pilates · Sound healing · Workshops & retreats · Contact + "Book a session"
 - [ ] Her real content: hero video + poster, portrait, bio, qualifications, testimonials, WhatsApp/email/Instagram/YouTube
 - [ ] Course library — grid, filters, cards from the database
 - [ ] Course detail — curriculum with preview/locked states, purchase card
 - [ ] PDF programs + studio essentials (with affiliate disclosure)
-- [ ] Sign in / create account screens
-- [ ] `ContentBlock` powering editable hero and FAQ copy
-- [ ] `generateMetadata` on every public page
-- [ ] `sitemap.ts`, `robots.ts`, JSON-LD on course pages
-- [ ] `loading.tsx` and `error.tsx` per route group
-- [ ] Checked at 390px and in both themes
+- [x] Sign in / create account screens
+- [x] `ContentBlock` powering all home page copy and contact details (`lib/content/blocks.ts`)
+- [ ] `generateMetadata` on every public page *(home page done; repeat for each new public page)*
+- [x] `sitemap.ts`, `robots.ts`
+- [ ] JSON-LD on course pages *(when course pages exist)*
+- [x] `loading.tsx` and `error.tsx` per route group, plus `not-found.tsx`
+- [x] Checked at 390px and in both themes *(every page built so far)*
 
 **Done when:** the full public site works locally on real database data, and a Lighthouse run against `npm run build && npm start` scores well.
 
@@ -88,16 +89,16 @@ student area and payments (Phases 4+) are added later without reworking it.*
 while you build the rest — and real content exposes design problems that
 placeholder text hides.*
 
-- [ ] Admin shell — sidebar, role-guarded layout
+- [x] Admin shell — sidebar, role-guarded layout
 - [ ] Courses: list, create, edit, publish/unpublish, reorder
 - [ ] Lessons: create, edit, reorder, mark as free preview
 - [ ] **Video upload to Bunny** with progress and replace
 - [ ] Pricing editor (INR + USD, compare-at price)
 - [ ] PDF upload to R2 and product management
-- [ ] Content blocks editor — hero copy, FAQs, testimonials
+- [x] Content blocks editor — hero, services, about, approach, workshops, testimonials, FAQ, contact details
 - [ ] Workshops and live class schedule
 - [ ] Students list with purchase history
-- [ ] `revalidatePath` after every edit so public pages update
+- [ ] Public pages update after every edit *(content blocks done via `updateTag`; repeat for courses, lessons, pricing)*
 
 **Done when:** locally, a complete course can be added with video and appears on the public pages without touching code.
 
@@ -184,10 +185,10 @@ At this point the whole app is complete on your machine.
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0 — Decisions | ⬜ Not started | |
+| 0 — Decisions | 🟡 In progress | Admin: hand-built. Hosting, domain, refund policy still open |
 | 1 — Foundation | 🟡 In progress | All done except Google sign-in (needs OAuth keys) |
-| 2 — Public site | ⬜ Not started | |
-| 3 — Admin | ⬜ Not started | |
+| 2 — Public site | 🟡 In progress | Service home page done on DB content; waiting on her photos/video/copy; course pages later |
+| 3 — Admin | 🟡 In progress | Content editors done; courses, lessons, uploads, pricing next |
 | 4 — Payments | ⬜ Not started | |
 | 5 — Student area | ⬜ Not started | |
 | 6 — Deploy & launch | ⬜ Not started | First production deploy |

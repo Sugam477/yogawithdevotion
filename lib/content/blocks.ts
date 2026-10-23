@@ -1,0 +1,76 @@
+import type { z } from "zod";
+import {
+  defaultAboutContent,
+  defaultApproachContent,
+  defaultContactContent,
+  defaultFaqContent,
+  defaultHeroContent,
+  defaultServicesContent,
+  defaultTestimonialsContent,
+  defaultWorkshopsContent,
+} from "@/lib/content/defaults";
+import {
+  aboutContentSchema,
+  type AboutContent,
+  type ApproachContent,
+  type ContactContent,
+  type FaqContent,
+  type HeroContent,
+  type ServicesContent,
+  type TestimonialsContent,
+  type WorkshopsContent,
+  approachContentSchema,
+  contactContentSchema,
+  faqContentSchema,
+  heroContentSchema,
+  servicesContentSchema,
+  testimonialsContentSchema,
+  workshopsContentSchema,
+} from "@/lib/validations/content";
+
+type ContentBlockValues = {
+  "home.hero": HeroContent;
+  "home.services": ServicesContent;
+  "home.about": AboutContent;
+  "home.approach": ApproachContent;
+  "home.workshops": WorkshopsContent;
+  "home.testimonials": TestimonialsContent;
+  "home.faq": FaqContent;
+  "site.contact": ContactContent;
+};
+
+export type ContentBlockKey = keyof ContentBlockValues;
+export type ContentBlockValue<Key extends ContentBlockKey> = ContentBlockValues[Key];
+
+type ContentBlockDefinition<Value> = {
+  schema: z.ZodType<Value>;
+  defaultValue: Value;
+};
+
+/**
+ * Every admin-editable block: its database key, its schema and what it shows
+ * before the admin first saves it. Adding a block means adding it here and to
+ * ContentBlockValues above.
+ */
+export const contentBlockDefinitions: {
+  [Key in ContentBlockKey]: ContentBlockDefinition<ContentBlockValues[Key]>;
+} = {
+  "home.hero": { schema: heroContentSchema, defaultValue: defaultHeroContent },
+  "home.services": { schema: servicesContentSchema, defaultValue: defaultServicesContent },
+  "home.about": { schema: aboutContentSchema, defaultValue: defaultAboutContent },
+  "home.approach": { schema: approachContentSchema, defaultValue: defaultApproachContent },
+  "home.workshops": { schema: workshopsContentSchema, defaultValue: defaultWorkshopsContent },
+  "home.testimonials": {
+    schema: testimonialsContentSchema,
+    defaultValue: defaultTestimonialsContent,
+  },
+  "home.faq": { schema: faqContentSchema, defaultValue: defaultFaqContent },
+  "site.contact": { schema: contactContentSchema, defaultValue: defaultContactContent },
+};
+
+/** The definition for one key, typed to that key's value. */
+export function getContentBlockDefinition<Key extends ContentBlockKey>(
+  key: Key,
+): ContentBlockDefinition<ContentBlockValue<Key>> {
+  return contentBlockDefinitions[key];
+}

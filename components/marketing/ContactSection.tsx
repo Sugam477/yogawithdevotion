@@ -3,15 +3,14 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { getWhatsappUrl } from "@/lib/contact";
-import type { ContactDetails } from "@/lib/content/home";
+import type { ContactContent } from "@/lib/validations/content";
 
 type ContactSectionProps = {
-  contactDetails: ContactDetails;
+  content: ContactContent;
 };
 
-export function ContactSection({ contactDetails }: ContactSectionProps) {
-  const { whatsappNumber, email, instagramUrl, youtubeUrl, location } =
-    contactDetails;
+export function ContactSection({ content }: ContactSectionProps) {
+  const { whatsappNumber, email, instagramUrl, youtubeUrl, location } = content;
   const hasAnyContactDetail = Boolean(
     whatsappNumber || email || instagramUrl || youtubeUrl || location,
   );

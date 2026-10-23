@@ -9,18 +9,8 @@ import { ServicesSection } from "@/components/marketing/ServicesSection";
 import { TestimonialsSection } from "@/components/marketing/TestimonialsSection";
 import { WorkshopsSection } from "@/components/marketing/WorkshopsSection";
 import { bookSessionLink, calUsername } from "@/lib/booking";
-import {
-  contactDetails,
-  contactLink,
-  frequentQuestions,
-  heroAssurances,
-  heroMedia,
-  instructor,
-  principles,
-  services,
-  testimonials,
-  workshopFormats,
-} from "@/lib/content/home";
+import { contactLink } from "@/lib/content/navigation";
+import { getContentBlock } from "@/lib/queries/content-blocks";
 
 export const metadata: Metadata = {
   title: { absolute: "YogaWithDevotion — Yoga, Pilates & sound healing" },
@@ -29,26 +19,31 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Each block is cached until the admin saves it, so this page stays static.
+  const [hero, services, about, approach, workshops, testimonials, faq, contact] =
+    await Promise.all([
+      getContentBlock("home.hero"),
+      getContentBlock("home.services"),
+      getContentBlock("home.about"),
+      getContentBlock("home.approach"),
+      getContentBlock("home.workshops"),
+      getContentBlock("home.testimonials"),
+      getContentBlock("home.faq"),
+      getContentBlock("site.contact"),
+    ]);
+
   return (
     <>
-      <HeroSection
-        assurances={heroAssurances}
-        bookSessionLink={bookSessionLink}
-        media={heroMedia}
-      />
-      <ServicesSection services={services} enquiryLink={contactLink} />
-      <AboutSection
-        name={instructor.name}
-        biography={instructor.biography}
-        disciplines={instructor.disciplines}
-      />
-      <ApproachSection principles={principles} />
-      <WorkshopsSection formats={workshopFormats} enquiryLink={contactLink} />
-      <TestimonialsSection testimonials={testimonials} />
+      <HeroSection content={hero} bookSessionLink={bookSessionLink} />
+      <ServicesSection services={services.items} enquiryLink={contactLink} />
+      <AboutSection content={about} />
+      <ApproachSection content={approach} />
+      <WorkshopsSection content={workshops} enquiryLink={contactLink} />
+      <TestimonialsSection content={testimonials} />
       {calUsername && <BookingSection calUsername={calUsername} />}
-      <FaqSection questions={frequentQuestions} />
-      <ContactSection contactDetails={contactDetails} />
+      <FaqSection content={faq} />
+      <ContactSection content={contact} />
     </>
   );
 }
