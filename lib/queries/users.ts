@@ -66,6 +66,31 @@ export async function findOrCreateUserFromGoogle(input: {
   });
 }
 
+/** What the account page shows and edits. `hasPassword` is false for Google-only accounts. */
+export async function getAccountDetails(userId: string) {
+  const user = await db.user.findUnique({
+    where: { id: userId },
+    select: { name: true, email: true, whatsapp: true, passwordHash: true },
+  });
+  if (!user) return null;
+  const { passwordHash, ...details } = user;
+  return { ...details, hasPassword: passwordHash !== null };
+}
+
+/** For checking the current password only. Do not pass the result to a component. */
+export async function getUserPasswordHash(userId: string) {
+  const user = await db.user.findUnique({ where: { id: userId }, select: { passwordHash: true } });
+  return user?.passwordHash ?? null;
+}
+
+export async function updateUserProfile(userId: string, profile: { name: string; whatsapp: string | null }) {
+  await db.user.update({ where: { id: userId }, data: profile });
+}
+
+export async function updateUserPasswordHash(userId: string, passwordHash: string) {
+  await db.user.update({ where: { id: userId }, data: { passwordHash } });
+}
+
 /** Newest first. `searchText` matches part of the name or email, ignoring case. */
 export async function getStudentsForAdmin(pageNumber: number, searchText: string) {
   const where: Prisma.UserWhereInput = searchText

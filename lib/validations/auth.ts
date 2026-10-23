@@ -15,13 +15,43 @@ export const signInSchema = z.object({
   password: z.string().min(1, "Enter your password.").max(MAXIMUM_PASSWORD_LENGTH),
 });
 
+/** The rules for any password a person chooses: at sign-up and when changing it. */
+export const newPasswordSchema = z
+  .string()
+  .min(MINIMUM_PASSWORD_LENGTH, `Use at least ${MINIMUM_PASSWORD_LENGTH} characters.`)
+  .max(MAXIMUM_PASSWORD_LENGTH, `Use at most ${MAXIMUM_PASSWORD_LENGTH} characters.`);
+
+export const personNameSchema = z.string().trim().min(1, "Enter your name.").max(100);
+
 export const createAccountSchema = z.object({
-  name: z.string().trim().min(1, "Enter your name.").max(100),
+  name: personNameSchema,
   email: emailSchema,
-  password: z
+  password: newPasswordSchema,
+});
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Enter your current password.").max(MAXIMUM_PASSWORD_LENGTH),
+    newPassword: newPasswordSchema,
+    confirmPassword: z.string().max(MAXIMUM_PASSWORD_LENGTH),
+  })
+  .refine((passwords) => passwords.confirmPassword === passwords.newPassword, {
+    path: ["confirmPassword"],
+    message: "This doesn't match the new password.",
+  })
+  .refine((passwords) => passwords.newPassword !== passwords.currentPassword, {
+    path: ["newPassword"],
+    message: "Choose a password different from your current one.",
+  });
+
+export const profileSchema = z.object({
+  name: personNameSchema,
+  // Digits only, with country code, so the teacher can message from WhatsApp directly.
+  whatsapp: z
     .string()
-    .min(MINIMUM_PASSWORD_LENGTH, `Use at least ${MINIMUM_PASSWORD_LENGTH} characters.`)
-    .max(MAXIMUM_PASSWORD_LENGTH, `Use at most ${MAXIMUM_PASSWORD_LENGTH} characters.`),
+    .trim()
+    .transform((number) => number.replace(/[\s()+-]/g, ""))
+    .refine((number) => /^(\d{8,15})?$/.test(number), "Digits only, with the country code, e.g. 919812345678."),
 });
 
 /**

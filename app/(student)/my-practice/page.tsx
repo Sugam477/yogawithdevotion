@@ -1,4 +1,6 @@
+import { UserRound } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
@@ -8,6 +10,8 @@ import {
   isAdmin,
   requireSignedInUserOrRedirect,
 } from "@/lib/entitlements";
+
+const ACCOUNT_PATH = "/my-practice/account";
 
 export const metadata: Metadata = {
   title: "My practice",
@@ -31,7 +35,7 @@ export default async function MyPracticePage() {
           Courses you join will appear here, with your progress through each one.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href="/#offerings">Explore ways to practise</ButtonLink>
+          <ButtonLink href="/#services">Explore ways to practise</ButtonLink>
           {isAdmin(user) && (
             <ButtonLink href={ADMIN_HOME_PATH} variant="outline">
               Go to admin
@@ -39,6 +43,13 @@ export default async function MyPracticePage() {
           )}
         </div>
       </Card>
+
+      <Link
+        href={ACCOUNT_PATH}
+        className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-saffron-ink hover:underline"
+      >
+        <UserRound size={18} aria-hidden /> Your details and password
+      </Link>
     </Container>
   );
 }

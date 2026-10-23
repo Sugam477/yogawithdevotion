@@ -133,7 +133,7 @@ placeholder text hides.*
 - [ ] Progress tracking and resume
 - [ ] Mark lesson complete
 - [ ] Downloads (purchased PDFs)
-- [ ] Account page — change password, purchase history
+- [ ] Account page — change password, purchase history *(built: `/my-practice/account` — name, WhatsApp, change password (rate-limited); purchase history waits for Phase 4)*
 - [ ] Password reset via Resend
 
 **Done when:** locally, a buyer can watch everything they bought, and nothing they didn't.

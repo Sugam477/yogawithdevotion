@@ -47,6 +47,13 @@ export async function requireAdmin(): Promise<CurrentUser> {
   return user;
 }
 
+/** For Server Actions a signed-in person takes on their own account: throws, as there is no page to redirect. */
+export async function requireSignedInUser(): Promise<CurrentUser> {
+  const user = await getCurrentUser();
+  if (!user) throw new Error("UNAUTHORIZED");
+  return user;
+}
+
 /** For student pages and layouts: sends signed-out visitors to sign in. */
 export async function requireSignedInUserOrRedirect(): Promise<CurrentUser> {
   const user = await getCurrentUser();

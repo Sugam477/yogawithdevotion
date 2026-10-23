@@ -26,6 +26,8 @@ export const rateLimitRules = {
   // Per address: stops one address trying many emails.
   signInPerIpAddress: { action: "sign-in:ip", maximumHits: 30, windowSeconds: FIFTEEN_MINUTES_IN_SECONDS },
   createAccountPerIpAddress: { action: "create-account:ip", maximumHits: 5, windowSeconds: ONE_HOUR_IN_SECONDS },
+  // Changing a password checks the current one, so it is a guessing target too.
+  changePasswordPerUser: { action: "change-password:user", maximumHits: 5, windowSeconds: FIFTEEN_MINUTES_IN_SECONDS },
 } satisfies Record<string, RateLimitRule>;
 
 export type RateLimitResult = { isAllowed: true } | { isAllowed: false; retryAfterSeconds: number };
