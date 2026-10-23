@@ -6,6 +6,7 @@ import { useId, useRef, useState, type ChangeEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { createMediaUploadAction } from "@/lib/media-actions";
+import { uploadFileWithProgress } from "@/lib/upload-file";
 import type { MediaKind } from "@/lib/validations/media";
 
 const acceptedFileTypes: Record<MediaKind, string> = {
@@ -31,29 +32,6 @@ type MediaFieldProps = {
   hint?: string;
   errorMessages?: string[];
 };
-
-/** XMLHttpRequest rather than fetch, because only it reports upload progress. */
-function uploadFileWithProgress(
-  uploadUrl: string,
-  file: File,
-  onProgress: (percentComplete: number) => void,
-): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const request = new XMLHttpRequest();
-    request.open("PUT", uploadUrl);
-    request.setRequestHeader("Content-Type", file.type);
-    request.setRequestHeader("Cache-Control", UPLOAD_CACHE_CONTROL);
-    request.upload.onprogress = (event) => {
-      if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
-    };
-    request.onload = () =>
-      request.status >= 200 && request.status < 300
-        ? resolve()
-        : reject(new Error(`Upload failed with status ${request.status}`));
-    request.onerror = () => reject(new Error("Upload failed: network error"));
-    request.send(file);
-  });
-}
 
 /**
  * Upload a photo or video straight to storage and keep its public URL. Without
@@ -103,8 +81,11 @@ export function MediaField({
     }
 
     try {
-      await uploadFileWithProgress(upload.uploadUrl, file, (percentComplete) =>
-        setUploadState({ status: "uploading", percentComplete }),
+      await uploadFileWithProgress(
+        upload.uploadUrl,
+        file,
+        { "Content-Type": file.type, "Cache-Control": UPLOAD_CACHE_CONTROL },
+        (percentComplete) => setUploadState({ status: "uploading", percentComplete }),
       );
       onChange(upload.publicUrl);
       setUploadState({ status: "idle" });

@@ -613,6 +613,19 @@ domain → `R2_PUBLIC_URL`), create an API token, and add this CORS rule:
    "AllowedHeaders": ["content-type", "cache-control"], "MaxAgeSeconds": 3600 }]
 ```
 
+### Private files (paid PDFs)
+
+PDFs go to a **second bucket with public access off** (`R2_PRIVATE_BUCKET_NAME`).
+`<PdfFileField>` uploads straight to it, and the database keeps only the storage
+key — never a URL. Saving checks the file really exists in storage before
+accepting it. A download goes through `/api/pdf-programs/[id]/download`, which
+asks `canDownloadPdfProgram` in `lib/entitlements.ts` and only then redirects to
+a five-minute signed link. Public queries never select `fileStorageKey`.
+
+Locally, `docker/seaweedfs/s3.json` lets anonymous visitors read only the
+`media` bucket. In production, simply never enable public access on the
+private bucket; give it the same CORS rule (PUT only is enough).
+
 Replaced or removed files are not deleted from the bucket yet; a cleanup job
 can come later — storage at this scale costs almost nothing.
 

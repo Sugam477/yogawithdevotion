@@ -27,6 +27,8 @@ const environmentSchema = z
     R2_ACCESS_KEY_ID: z.string().min(1).optional(),
     R2_SECRET_ACCESS_KEY: z.string().min(1).optional(),
     R2_BUCKET_NAME: z.string().min(1).optional(),
+    // A second bucket with public access OFF, for paid PDFs. Optional like the rest.
+    R2_PRIVATE_BUCKET_NAME: z.string().min(1).optional(),
     // Where uploaded files are publicly served: the bucket's r2.dev URL or custom domain.
     R2_PUBLIC_URL: z.url().optional(),
     // Local development only: the S3-compatible server from compose.yaml.
@@ -90,4 +92,9 @@ export const isGoogleSignInEnabled = Boolean(
 
 export const isMediaUploadEnabled = Boolean(
   env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY && env.R2_BUCKET_NAME && env.R2_PUBLIC_URL,
+);
+
+/** Paid PDFs need the storage credentials and a bucket that is never public. */
+export const isPrivateFileStorageEnabled = Boolean(
+  env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY && env.R2_PRIVATE_BUCKET_NAME,
 );

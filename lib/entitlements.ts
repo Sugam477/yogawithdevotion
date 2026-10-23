@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { cache } from "react";
 import { auth } from "@/lib/auth";
 import { getLessonAccessFields } from "@/lib/queries/lessons";
+import { getPdfProgramFileFields } from "@/lib/queries/pdf-programs";
 import { hasCompletedPurchase } from "@/lib/queries/purchases";
 import { getUserById } from "@/lib/queries/users";
 
@@ -88,4 +89,22 @@ export async function canWatchLesson(lessonId: string) {
   return isOwner
     ? { isAllowed: true as const, lesson }
     : { isAllowed: false as const };
+}
+
+/**
+ * Who may download a PDF program's file. Admin only until Phase 4 links
+ * purchases to PDF programs; then: isAdmin || ownsPdfProgram(userId, id).
+ * Generate a signed download URL only after this returns allowed.
+ */
+export async function canDownloadPdfProgram(pdfProgramId: string) {
+  const pdfProgram = await getPdfProgramFileFields(pdfProgramId);
+  if (!pdfProgram?.fileStorageKey) return { isAllowed: false as const };
+
+  const user = await getCurrentUser();
+  if (!user || !isAdmin(user)) return { isAllowed: false as const };
+
+  return {
+    isAllowed: true as const,
+    pdfProgram: { slug: pdfProgram.slug, fileStorageKey: pdfProgram.fileStorageKey },
+  };
 }

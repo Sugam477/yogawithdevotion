@@ -60,3 +60,28 @@ export function formatInr(amountInPaise: number): string {
 export function formatUsd(amountInCents: number): string {
   return formatMinorUnits(amountInCents, usdFormatters);
 }
+
+/** 49900 and 900 → "₹499 · $9": the same price in both currencies, for listings. */
+export function formatInrAndUsd(amountInPaise: number, amountInCents: number): string {
+  return `${formatInr(amountInPaise)} · ${formatUsd(amountInCents)}`;
+}
+
+type ProductPrices = {
+  priceInPaise: number;
+  priceInCents: number;
+  compareAtInPaise: number | null;
+  compareAtInCents: number | null;
+};
+
+/** The price and the crossed-out original, ready to show. Shared by courses and PDF programs. */
+export function formatProductPriceLabels(prices: ProductPrices) {
+  const compareAtParts = [
+    prices.compareAtInPaise === null ? null : formatInr(prices.compareAtInPaise),
+    prices.compareAtInCents === null ? null : formatUsd(prices.compareAtInCents),
+  ].filter((part) => part !== null);
+
+  return {
+    priceLabel: formatInrAndUsd(prices.priceInPaise, prices.priceInCents),
+    compareAtLabel: compareAtParts.length > 0 ? compareAtParts.join(" · ") : null,
+  };
+}

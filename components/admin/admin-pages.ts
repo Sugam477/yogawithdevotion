@@ -65,6 +65,12 @@ export const schedulePage: AdminPage = {
   description: "Workshops, retreats and live classes, with dates, venue and price.",
 };
 
+export const pdfProgramsPage: AdminPage = {
+  label: "PDF programs",
+  href: "/admin/pdf-programs",
+  description: "Downloadable guides: the PDF, its cover and price.",
+};
+
 export const adminOverviewPage: AdminPage = {
   label: "Overview",
   href: "/admin",

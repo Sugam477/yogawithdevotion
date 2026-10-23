@@ -6,6 +6,7 @@ import {
   adminOverviewPage,
   contentEditorPages,
   coursesPage,
+  pdfProgramsPage,
   schedulePage,
   type AdminPage,
 } from "@/components/admin/admin-pages";
@@ -43,6 +44,7 @@ export function AdminNavigation() {
       <ul className="flex gap-1 lg:flex-col">
         {renderLink(adminOverviewPage)}
         {renderLink(schedulePage)}
+        {renderLink(pdfProgramsPage)}
         {renderLink(coursesPage)}
         <li className="hidden px-4 pb-1 pt-5 text-xs font-bold uppercase tracking-[0.18em] text-faint lg:block">
           Home page

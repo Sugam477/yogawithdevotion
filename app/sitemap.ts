@@ -1,13 +1,23 @@
 import type { MetadataRoute } from "next";
 import { env } from "@/lib/env";
+import { getPublishedPdfProgramSlugs } from "@/lib/queries/pdf-programs";
+
+function toAbsoluteUrl(path: string): string {
+  return new URL(path, env.NEXT_PUBLIC_SITE_URL).toString();
+}
 
 /** Public, indexable pages only. Add each new public route here as it is built. */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const pdfPrograms = await getPublishedPdfProgramSlugs();
+
   return [
-    {
-      url: new URL("/", env.NEXT_PUBLIC_SITE_URL).toString(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
+    { url: toAbsoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
+    { url: toAbsoluteUrl("/pdf-programs"), changeFrequency: "weekly", priority: 0.8 },
+    ...pdfPrograms.map((pdfProgram) => ({
+      url: toAbsoluteUrl(`/pdf-programs/${pdfProgram.slug}`),
+      lastModified: pdfProgram.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
   ];
 }

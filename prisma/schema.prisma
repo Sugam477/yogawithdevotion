@@ -145,6 +145,31 @@ model LessonProgress {
   @@map("lesson_progress")
 }
 
+// A downloadable PDF program, bought once. Purchases link to it in Phase 4.
+model PdfProgram {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  description      String
+  priceInPaise     Int      @map("price_in_paise")
+  priceInCents     Int      @map("price_in_cents")
+  compareAtInPaise Int?     @map("compare_at_in_paise")
+  compareAtInCents Int?     @map("compare_at_in_cents")
+  coverImageUrl    String?  @map("cover_image_url")
+  // Key in the PRIVATE bucket. Never select this on a public page: files are
+  // reached only through a signed URL after lib/entitlements.ts says yes.
+  fileStorageKey   String?  @map("file_storage_key")
+  fileSizeInBytes  Int?     @map("file_size_in_bytes")
+  isPublished      Boolean  @default(false) @map("is_published")
+  sortOrder        Int      @default(0) @map("sort_order")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  // The public list shows published programs in admin-chosen order.
+  @@index([isPublished, sortOrder])
+  @@map("pdf_programs")
+}
+
 // A dated workshop, retreat or live class on the public schedule.
 model Event {
   id              String    @id @default(cuid())

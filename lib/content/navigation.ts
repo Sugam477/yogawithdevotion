@@ -17,3 +17,5 @@ export const navigationLinks: NavigationLink[] = [
 
 /** Where "Enquire now" and workshop enquiries go. Booking lives in lib/booking.ts. */
 export const contactLink: NavigationLink = { label: "Contact", href: "/#contact" };
+
+export const pdfProgramsLink: NavigationLink = { label: "PDF programs", href: "/pdf-programs" };

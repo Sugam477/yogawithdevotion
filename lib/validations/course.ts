@@ -9,7 +9,7 @@ import { mediaSourceSchema } from "@/lib/validations/media-source";
 
 const MAXIMUM_LESSON_MINUTES = 600;
 
-function requiredPrice(currencyName: string) {
+export function requiredPrice(currencyName: string) {
   return z.string().transform((priceInput, context) => {
     const amountInMinorUnits = parsePriceToMinorUnits(priceInput);
     if (amountInMinorUnits === null) {
@@ -24,7 +24,7 @@ function requiredPrice(currencyName: string) {
 }
 
 /** Empty means "no compare-at price"; anything else must be a valid amount. */
-function optionalPrice(currencyName: string) {
+export function optionalPrice(currencyName: string) {
   return z.string().transform((priceInput, context) => {
     if (priceInput.trim() === "") return null;
     const amountInMinorUnits = parsePriceToMinorUnits(priceInput);

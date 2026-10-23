@@ -1,5 +1,6 @@
 import { env } from "@/lib/env";
 import type { UpcomingEvent } from "@/lib/queries/events";
+import type { PublicPdfProgram } from "@/lib/queries/pdf-programs";
 import { SITE_NAME } from "@/lib/site-metadata";
 import type { ContactContent } from "@/lib/validations/content";
 
@@ -61,6 +62,23 @@ export function getOrganizationStructuredData(contact: ContactContent) {
     ...(contact.email ? { email: contact.email } : {}),
     ...(contact.whatsappNumber ? { telephone: `+${contact.whatsappNumber}` } : {}),
     ...(profileUrls.length > 0 ? { sameAs: profileUrls } : {}),
+  };
+}
+
+/** A PDF program as a Product with one offer per currency. */
+export function getPdfProgramStructuredData(pdfProgram: PublicPdfProgram) {
+  const url = toAbsoluteUrl(`/pdf-programs/${pdfProgram.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: pdfProgram.title,
+    description: pdfProgram.description,
+    url,
+    ...(pdfProgram.coverImageUrl ? { image: [toAbsoluteUrl(pdfProgram.coverImageUrl)] } : {}),
+    offers: [
+      { "@type": "Offer", price: (pdfProgram.priceInPaise / 100).toFixed(2), priceCurrency: "INR", url },
+      { "@type": "Offer", price: (pdfProgram.priceInCents / 100).toFixed(2), priceCurrency: "USD", url },
+    ].map((offer) => ({ ...offer, availability: "https://schema.org/InStock" })),
   };
 }
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/marketing/Wordmark";
 import { Container } from "@/components/ui/Container";
-import { navigationLinks } from "@/lib/content/navigation";
+import { navigationLinks, pdfProgramsLink } from "@/lib/content/navigation";
 import { getContentBlock } from "@/lib/queries/content-blocks";
 
 const footerLinkClassName = "text-muted transition-colors hover:text-ink";
@@ -23,7 +23,7 @@ export async function SiteFooter() {
         <nav aria-label="Footer">
           <p className="mb-4 text-sm font-semibold text-ink">Explore</p>
           <ul className="space-y-3">
-            {navigationLinks.map((link) => (
+            {[...navigationLinks, pdfProgramsLink].map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={footerLinkClassName}>
                   {link.label}

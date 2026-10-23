@@ -70,7 +70,7 @@ student area and payments (Phases 4+) are added later without reworking it.*
 - [ ] Her real content: hero video + poster, portrait, bio, qualifications, testimonials, WhatsApp/email/Instagram/YouTube
 - [ ] Course library — grid, filters, cards from the database
 - [ ] Course detail — curriculum with preview/locked states, purchase card
-- [ ] PDF programs + studio essentials (with affiliate disclosure)
+- [ ] PDF programs + studio essentials (with affiliate disclosure) *(PDF programs built: `/pdf-programs` + detail pages with Product JSON-LD, "Enquire to buy" until Phase 4; studio essentials not started)*
 - [x] Sign in / create account screens
 - [x] `ContentBlock` powering all home page copy and contact details (`lib/content/blocks.ts`)
 - [ ] `generateMetadata` on every public page *(home page done; repeat for each new public page)*
@@ -94,7 +94,7 @@ placeholder text hides.*
 - [x] Lessons: create, edit, reorder, mark as free preview, delete
 - [ ] **Video upload to Bunny** with progress and replace
 - [x] Pricing editor (INR + USD, compare-at price) — stored as paise/cents via `lib/money.ts`
-- [ ] PDF upload to R2 and product management *(image/video uploads to R2 done — `MediaField`; local R2 stand-in is SeaweedFS in `compose.yaml`)*
+- [ ] PDF upload to R2 and product management *(built: `/admin/pdf-programs`, private bucket, signed admin downloads; tick after a browser check)*
 - [x] Content blocks editor — hero, services, about, approach, workshops, testimonials, FAQ, contact details
 - [ ] Workshops and live class schedule *(built: dated events at `/admin/schedule` → "Upcoming"; weekly classes at `/admin/content/timetable` → "Weekly classes"; tick after a browser check)*
 - [ ] Students list with purchase history
