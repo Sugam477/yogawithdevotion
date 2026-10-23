@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { AuthFormMessage } from "@/app/(marketing)/(auth)/_components/AuthFormMessage";
 import { Button } from "@/components/ui/Button";
+import { PasswordField } from "@/components/ui/PasswordField";
 import { TextField } from "@/components/ui/TextField";
 import { createAccountWithPassword, type AuthFormState } from "@/lib/auth-actions";
 
@@ -34,10 +35,9 @@ export function CreateAccountForm() {
         defaultValue={formState.submittedValues?.email}
         errorMessages={formState.fieldErrors?.email}
       />
-      <TextField
+      <PasswordField
         label="Password"
         name="password"
-        type="password"
         autoComplete="new-password"
         minLength={8}
         required

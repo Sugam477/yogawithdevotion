@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { AuthFormMessage } from "@/app/(marketing)/(auth)/_components/AuthFormMessage";
 import { Button } from "@/components/ui/Button";
+import { PasswordField } from "@/components/ui/PasswordField";
 import { TextField } from "@/components/ui/TextField";
 import { signInWithPassword, type AuthFormState } from "@/lib/auth-actions";
 
@@ -31,10 +32,9 @@ export function SignInForm({ callbackUrl }: SignInFormProps) {
         defaultValue={formState.submittedValues?.email}
         errorMessages={formState.fieldErrors?.email}
       />
-      <TextField
+      <PasswordField
         label="Password"
         name="password"
-        type="password"
         autoComplete="current-password"
         required
         errorMessages={formState.fieldErrors?.password}

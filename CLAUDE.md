@@ -127,7 +127,7 @@ app/
   layout.tsx        root layout: fonts, theme script, global metadata
 components/
   ui/               primitives: Button, Card, Container, Eyebrow, SectionHeading, ThemeToggle,
-                    TextField, TextAreaField, SelectField, EmphasisText, ErrorState
+                    TextField, PasswordField, TextAreaField, SelectField, EmphasisText, ErrorState
   marketing/        hero, course cards, pricing
   student/          player, progress, dashboard
   admin/            shell, ListEditor, content editor forms (admin/content/)
