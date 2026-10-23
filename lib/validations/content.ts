@@ -92,11 +92,19 @@ export const workshopsContentSchema = z.object({
 export const testimonialsContentSchema = z.object({
   items: z
     .array(
-      z.object({
-        quote: requiredText(600),
-        studentName: requiredText(80),
-        context: optionalText(80),
-      }),
+      z
+        .object({
+          quote: optionalText(600),
+          studentName: requiredText(80),
+          context: optionalText(80),
+          // Defaults keep testimonials saved before screenshots existed valid.
+          screenshotSource: mediaSourceSchema.default(""),
+          screenshotAlternativeText: optionalText(300).default(""),
+        })
+        .refine((testimonial) => testimonial.quote !== "" || testimonial.screenshotSource !== "", {
+          path: ["quote"],
+          message: "Add what they said, a screenshot, or both.",
+        }),
     )
     .max(24),
 });
