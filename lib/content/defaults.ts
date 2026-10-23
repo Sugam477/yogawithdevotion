@@ -6,6 +6,7 @@ import type {
   HeroContent,
   ServicesContent,
   TestimonialsContent,
+  TimetableContent,
   WorkshopsContent,
 } from "@/lib/validations/content";
 
@@ -108,6 +109,9 @@ export const defaultWorkshopsContent: WorkshopsContent = {
 
 // Genuine student feedback only. The section stays hidden while this is empty.
 export const defaultTestimonialsContent: TestimonialsContent = { items: [] };
+
+// Empty, so no made-up class times show before she enters her real ones.
+export const defaultTimetableContent: TimetableContent = { classes: [] };
 
 export const defaultFaqContent: FaqContent = {
   items: [

@@ -96,7 +96,7 @@ placeholder text hides.*
 - [x] Pricing editor (INR + USD, compare-at price) — stored as paise/cents via `lib/money.ts`
 - [ ] PDF upload to R2 and product management *(image/video uploads to R2 done — `MediaField`; local R2 stand-in is SeaweedFS in `compose.yaml`)*
 - [x] Content blocks editor — hero, services, about, approach, workshops, testimonials, FAQ, contact details
-- [ ] Workshops and live class schedule *(built: `/admin/schedule` + "Upcoming" on the home page; tick after a browser check)*
+- [ ] Workshops and live class schedule *(built: dated events at `/admin/schedule` → "Upcoming"; weekly classes at `/admin/content/timetable` → "Weekly classes"; tick after a browser check)*
 - [ ] Students list with purchase history
 - [ ] Public pages update after every edit *(content blocks done via `updateTag`; repeat for courses, lessons, pricing)*
 

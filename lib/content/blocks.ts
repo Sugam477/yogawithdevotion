@@ -7,6 +7,7 @@ import {
   defaultHeroContent,
   defaultServicesContent,
   defaultTestimonialsContent,
+  defaultTimetableContent,
   defaultWorkshopsContent,
 } from "@/lib/content/defaults";
 import {
@@ -18,6 +19,7 @@ import {
   type HeroContent,
   type ServicesContent,
   type TestimonialsContent,
+  type TimetableContent,
   type WorkshopsContent,
   approachContentSchema,
   contactContentSchema,
@@ -25,6 +27,7 @@ import {
   heroContentSchema,
   servicesContentSchema,
   testimonialsContentSchema,
+  timetableContentSchema,
   workshopsContentSchema,
 } from "@/lib/validations/content";
 
@@ -33,6 +36,7 @@ type ContentBlockValues = {
   "home.services": ServicesContent;
   "home.about": AboutContent;
   "home.approach": ApproachContent;
+  "home.timetable": TimetableContent;
   "home.workshops": WorkshopsContent;
   "home.testimonials": TestimonialsContent;
   "home.faq": FaqContent;
@@ -59,6 +63,7 @@ export const contentBlockDefinitions: {
   "home.services": { schema: servicesContentSchema, defaultValue: defaultServicesContent },
   "home.about": { schema: aboutContentSchema, defaultValue: defaultAboutContent },
   "home.approach": { schema: approachContentSchema, defaultValue: defaultApproachContent },
+  "home.timetable": { schema: timetableContentSchema, defaultValue: defaultTimetableContent },
   "home.workshops": { schema: workshopsContentSchema, defaultValue: defaultWorkshopsContent },
   "home.testimonials": {
     schema: testimonialsContentSchema,

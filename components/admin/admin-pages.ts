@@ -27,6 +27,11 @@ export const contentEditorPages: AdminPage[] = [
     description: "The quote and the principles behind your teaching.",
   },
   {
+    label: "Weekly classes",
+    href: "/admin/content/timetable",
+    description: "Your regular classes: days, times and where. Hidden until there is at least one.",
+  },
+  {
     label: "Workshops",
     href: "/admin/content/workshops",
     description: "The workshops and retreats invitation.",

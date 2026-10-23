@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { SERVICE_ICON_NAMES } from "@/lib/content/service-icons";
+import { CLOCK_TIME_PATTERN, WEEKDAYS, endsBeforeMidnight } from "@/lib/timetable";
 import { mediaSourceSchema } from "@/lib/validations/media-source";
 
 /*
@@ -89,6 +90,32 @@ export const workshopsContentSchema = z.object({
   formats: z.array(requiredText(60)).max(8),
 });
 
+export const timetableContentSchema = z.object({
+  classes: z
+    .array(
+      z
+        .object({
+          title: requiredText(60),
+          days: z.array(z.enum(WEEKDAYS)).min(1, "Pick at least one day.").max(WEEKDAYS.length),
+          startTime: z.string().regex(CLOCK_TIME_PATTERN, "Choose a start time."),
+          durationMinutes: z
+            .number("Enter the length in minutes.")
+            .int("Enter the length in whole minutes.")
+            .min(15, "A class is at least 15 minutes.")
+            .max(240, "A class is at most 240 minutes."),
+          // e.g. "All levels", "Beginners".
+          level: optionalText(40),
+          isOnline: z.boolean(),
+          location: optionalText(120),
+        })
+        .refine((weeklyClass) => endsBeforeMidnight(weeklyClass.startTime, weeklyClass.durationMinutes), {
+          path: ["durationMinutes"],
+          message: "The class must finish by midnight.",
+        }),
+    )
+    .max(30),
+});
+
 export const testimonialsContentSchema = z.object({
   items: z
     .array(
@@ -133,6 +160,8 @@ export type Service = ServicesContent["items"][number];
 export type AboutContent = z.infer<typeof aboutContentSchema>;
 export type ApproachContent = z.infer<typeof approachContentSchema>;
 export type WorkshopsContent = z.infer<typeof workshopsContentSchema>;
+export type TimetableContent = z.infer<typeof timetableContentSchema>;
+export type WeeklyClass = TimetableContent["classes"][number];
 export type TestimonialsContent = z.infer<typeof testimonialsContentSchema>;
 export type FaqContent = z.infer<typeof faqContentSchema>;
 export type ContactContent = z.infer<typeof contactContentSchema>;

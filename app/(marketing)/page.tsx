@@ -11,6 +11,7 @@ import {
   UpcomingEventsSection,
   type UpcomingEventCard,
 } from "@/components/marketing/UpcomingEventsSection";
+import { WeeklyClassesSection } from "@/components/marketing/WeeklyClassesSection";
 import { WorkshopsSection } from "@/components/marketing/WorkshopsSection";
 import { bookSessionLink, calUsername } from "@/lib/booking";
 import { contactLink } from "@/lib/content/navigation";
@@ -52,18 +53,29 @@ function toUpcomingEventCard(event: UpcomingEvent): UpcomingEventCard {
 
 export default async function HomePage() {
   // Each block is cached until the admin saves it, so this page stays static.
-  const [hero, services, about, approach, workshops, testimonials, faq, contact, upcomingEvents] =
-    await Promise.all([
-      getContentBlock("home.hero"),
-      getContentBlock("home.services"),
-      getContentBlock("home.about"),
-      getContentBlock("home.approach"),
-      getContentBlock("home.workshops"),
-      getContentBlock("home.testimonials"),
-      getContentBlock("home.faq"),
-      getContentBlock("site.contact"),
-      getUpcomingEvents(),
-    ]);
+  const [
+    hero,
+    services,
+    about,
+    approach,
+    timetable,
+    workshops,
+    testimonials,
+    faq,
+    contact,
+    upcomingEvents,
+  ] = await Promise.all([
+    getContentBlock("home.hero"),
+    getContentBlock("home.services"),
+    getContentBlock("home.about"),
+    getContentBlock("home.approach"),
+    getContentBlock("home.timetable"),
+    getContentBlock("home.workshops"),
+    getContentBlock("home.testimonials"),
+    getContentBlock("home.faq"),
+    getContentBlock("site.contact"),
+    getUpcomingEvents(),
+  ]);
 
   return (
     <>
@@ -71,6 +83,7 @@ export default async function HomePage() {
       <ServicesSection services={services.items} enquiryLink={contactLink} />
       <AboutSection content={about} />
       <ApproachSection content={approach} />
+      <WeeklyClassesSection content={timetable} enquiryLink={contactLink} />
       <WorkshopsSection content={workshops} enquiryLink={contactLink} />
       <UpcomingEventsSection
         events={upcomingEvents.map(toUpcomingEventCard)}
