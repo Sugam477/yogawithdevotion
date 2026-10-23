@@ -69,14 +69,14 @@ student area and payments (Phases 4+) are added later without reworking it.*
       approach → workshops & retreats → testimonials (genuine only) → FAQ → contact (WhatsApp first)
 - [x] Menu: About me · Yoga · Mat Pilates · Sound healing · Workshops & retreats · Contact + "Book a session"
 - [ ] Her real content: hero video + poster, portrait, bio, qualifications, testimonials, WhatsApp/email/Instagram/YouTube
-- [ ] Course library — grid, filters, cards from the database
-- [ ] Course detail — curriculum with preview/locked states, purchase card
+- [ ] Course library — grid, filters, cards from the database *(built: `/courses`, paginated; filters wait until there are enough courses to need them)*
+- [ ] Course detail — curriculum with preview/locked states, purchase card *(built: `/courses/[slug]`; never loads videoId; "Enquire to join" until Phase 4)*
 - [ ] PDF programs + studio essentials (with affiliate disclosure) *(PDF programs built: `/pdf-programs` + detail pages with Product JSON-LD, "Enquire to buy" until Phase 4. Studio essentials built: `/admin/studio-essentials` → `/studio-essentials`, disclosure above links, `rel="sponsored"`)*
 - [x] Sign in / create account screens
 - [x] `ContentBlock` powering all home page copy and contact details (`lib/content/blocks.ts`)
 - [ ] `generateMetadata` on every public page *(home page done; repeat for each new public page)*
 - [x] `sitemap.ts`, `robots.ts`
-- [ ] JSON-LD on course pages *(when course pages exist)*
+- [ ] JSON-LD on course pages *(built: Course with offers + CourseInstance; tick after Google Rich Results Test in Phase 6)*
 - [x] `loading.tsx` and `error.tsx` per route group, plus `not-found.tsx`
 - [x] Checked at 390px and in both themes *(every page built so far)*
 

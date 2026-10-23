@@ -1,4 +1,6 @@
 import { env } from "@/lib/env";
+import { formatIsoDuration } from "@/lib/duration";
+import type { PublicCourse } from "@/lib/queries/courses";
 import type { UpcomingEvent } from "@/lib/queries/events";
 import type { PublicPdfProgram } from "@/lib/queries/pdf-programs";
 import { SITE_NAME } from "@/lib/site-metadata";
@@ -62,6 +64,29 @@ export function getOrganizationStructuredData(contact: ContactContent) {
     ...(contact.email ? { email: contact.email } : {}),
     ...(contact.whatsappNumber ? { telephone: `+${contact.whatsappNumber}` } : {}),
     ...(profileUrls.length > 0 ? { sameAs: profileUrls } : {}),
+  };
+}
+
+/** A video course, in the shape Google's course rich results expect. */
+export function getCourseStructuredData(course: PublicCourse, totalDurationSeconds: number) {
+  const url = toAbsoluteUrl(`/courses/${course.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: course.title,
+    description: course.description,
+    url,
+    provider: { "@type": "Organization", name: SITE_NAME, url: toAbsoluteUrl("/") },
+    ...(course.thumbnailUrl ? { image: [toAbsoluteUrl(course.thumbnailUrl)] } : {}),
+    offers: [
+      { "@type": "Offer", category: "Paid", price: (course.priceInPaise / 100).toFixed(2), priceCurrency: "INR", url },
+      { "@type": "Offer", category: "Paid", price: (course.priceInCents / 100).toFixed(2), priceCurrency: "USD", url },
+    ],
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "Online",
+      ...(totalDurationSeconds > 0 ? { courseWorkload: formatIsoDuration(totalDurationSeconds) } : {}),
+    },
   };
 }
 

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { env } from "@/lib/env";
+import { getPublishedCourseSlugs } from "@/lib/queries/courses";
 import { getPublishedPdfProgramSlugs } from "@/lib/queries/pdf-programs";
 
 function toAbsoluteUrl(path: string): string {
@@ -8,10 +9,20 @@ function toAbsoluteUrl(path: string): string {
 
 /** Public, indexable pages only. Add each new public route here as it is built. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pdfPrograms = await getPublishedPdfProgramSlugs();
+  const [courses, pdfPrograms] = await Promise.all([
+    getPublishedCourseSlugs(),
+    getPublishedPdfProgramSlugs(),
+  ]);
 
   return [
     { url: toAbsoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
+    { url: toAbsoluteUrl("/courses"), changeFrequency: "weekly", priority: 0.8 },
+    ...courses.map((course) => ({
+      url: toAbsoluteUrl(`/courses/${course.slug}`),
+      lastModified: course.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     { url: toAbsoluteUrl("/pdf-programs"), changeFrequency: "weekly", priority: 0.8 },
     { url: toAbsoluteUrl("/studio-essentials"), changeFrequency: "monthly", priority: 0.5 },
     ...pdfPrograms.map((pdfProgram) => ({
