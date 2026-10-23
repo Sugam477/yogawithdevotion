@@ -5,7 +5,8 @@ import { FormStatusMessage } from "@/components/admin/FormStatusMessage";
 import { Button } from "@/components/ui/Button";
 import { TextAreaField } from "@/components/ui/TextAreaField";
 import { TextField } from "@/components/ui/TextField";
-import { saveLessonAction, type AdminFormState } from "@/lib/course-actions";
+import type { AdminFormState } from "@/lib/admin-forms";
+import { saveLessonAction } from "@/lib/course-actions";
 
 export type LessonFormValues = {
   title: string;

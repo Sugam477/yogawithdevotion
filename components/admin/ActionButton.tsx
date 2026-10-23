@@ -2,7 +2,7 @@
 
 import { useActionState, type FormEvent, type ReactNode } from "react";
 import { Button, type ButtonVariant } from "@/components/ui/Button";
-import type { ActionResult } from "@/lib/course-actions";
+import type { ActionResult } from "@/lib/admin-forms";
 
 type ActionButtonProps = {
   /** A Server Action with its ids already bound. */

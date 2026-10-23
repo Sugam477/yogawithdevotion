@@ -37,6 +37,12 @@ enum PurchaseStatus {
   REFUNDED
 }
 
+enum EventKind {
+  WORKSHOP
+  RETREAT
+  LIVE_CLASS
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -137,6 +143,35 @@ model LessonProgress {
   @@id([userId, lessonId])
   @@index([lessonId])
   @@map("lesson_progress")
+}
+
+// A dated workshop, retreat or live class on the public schedule.
+model Event {
+  id              String    @id @default(cuid())
+  kind            EventKind
+  title           String
+  description     String
+  // Stored in UTC; entered and shown in the schedule time zone (lib/events.ts).
+  startsAt        DateTime  @map("starts_at")
+  endsAt          DateTime  @map("ends_at")
+  isOnline        Boolean   @default(false) @map("is_online")
+  // A venue address, or the platform for online events ("Zoom").
+  location        String
+  // Null when no price is shown (free, or "ask me").
+  priceInPaise    Int?      @map("price_in_paise")
+  priceInCents    Int?      @map("price_in_cents")
+  // Where "Register" leads; the contact section when null.
+  registrationUrl String?   @map("registration_url")
+  imageUrl        String?   @map("image_url")
+  isPublished     Boolean   @default(false) @map("is_published")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  // The home page lists published events that have not ended yet, soonest first.
+  @@index([isPublished, endsAt])
+  // The admin schedule lists all events by start time.
+  @@index([startsAt])
+  @@map("events")
 }
 
 // Admin-editable page copy (hero, FAQs, testimonials), keyed by a stable name

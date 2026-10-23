@@ -7,10 +7,18 @@ import { FaqSection } from "@/components/marketing/FaqSection";
 import { HeroSection } from "@/components/marketing/HeroSection";
 import { ServicesSection } from "@/components/marketing/ServicesSection";
 import { TestimonialsSection } from "@/components/marketing/TestimonialsSection";
+import {
+  UpcomingEventsSection,
+  type UpcomingEventCard,
+} from "@/components/marketing/UpcomingEventsSection";
 import { WorkshopsSection } from "@/components/marketing/WorkshopsSection";
 import { bookSessionLink, calUsername } from "@/lib/booking";
 import { contactLink } from "@/lib/content/navigation";
+import { eventKindLabels, formatEventDates } from "@/lib/events";
+import { formatInr, formatUsd } from "@/lib/money";
 import { getContentBlock } from "@/lib/queries/content-blocks";
+import { getUpcomingEvents, type UpcomingEvent } from "@/lib/queries/events";
+import { getEventsStructuredData, serializeStructuredData } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: { absolute: "YogaWithDevotion — Yoga, Pilates & sound healing" },
@@ -19,9 +27,32 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+function formatEventPrice(event: UpcomingEvent): string | null {
+  const prices = [
+    event.priceInPaise === null ? null : formatInr(event.priceInPaise),
+    event.priceInCents === null ? null : formatUsd(event.priceInCents),
+  ].filter((price) => price !== null);
+  return prices.length > 0 ? prices.join(" · ") : null;
+}
+
+function toUpcomingEventCard(event: UpcomingEvent): UpcomingEventCard {
+  return {
+    id: event.id,
+    kindLabel: eventKindLabels[event.kind],
+    title: event.title,
+    description: event.description,
+    datesLabel: formatEventDates(event.startsAt, event.endsAt),
+    isOnline: event.isOnline,
+    location: event.location,
+    priceLabel: formatEventPrice(event),
+    registrationUrl: event.registrationUrl,
+    imageUrl: event.imageUrl,
+  };
+}
+
 export default async function HomePage() {
   // Each block is cached until the admin saves it, so this page stays static.
-  const [hero, services, about, approach, workshops, testimonials, faq, contact] =
+  const [hero, services, about, approach, workshops, testimonials, faq, contact, upcomingEvents] =
     await Promise.all([
       getContentBlock("home.hero"),
       getContentBlock("home.services"),
@@ -31,6 +62,7 @@ export default async function HomePage() {
       getContentBlock("home.testimonials"),
       getContentBlock("home.faq"),
       getContentBlock("site.contact"),
+      getUpcomingEvents(),
     ]);
 
   return (
@@ -40,6 +72,13 @@ export default async function HomePage() {
       <AboutSection content={about} />
       <ApproachSection content={approach} />
       <WorkshopsSection content={workshops} enquiryLink={contactLink} />
+      <UpcomingEventsSection
+        events={upcomingEvents.map(toUpcomingEventCard)}
+        enquiryLink={contactLink}
+        structuredData={serializeStructuredData(
+          getEventsStructuredData(upcomingEvents, contactLink.href),
+        )}
+      />
       <TestimonialsSection content={testimonials} />
       {calUsername && <BookingSection calUsername={calUsername} />}
       <FaqSection content={faq} />

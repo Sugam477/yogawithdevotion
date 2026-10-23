@@ -54,6 +54,12 @@ export const coursesPage: AdminPage = {
   description: "Video courses, their lessons and prices. Drafts stay hidden until published.",
 };
 
+export const schedulePage: AdminPage = {
+  label: "Schedule",
+  href: "/admin/schedule",
+  description: "Workshops, retreats and live classes, with dates, venue and price.",
+};
+
 export const adminOverviewPage: AdminPage = {
   label: "Overview",
   href: "/admin",

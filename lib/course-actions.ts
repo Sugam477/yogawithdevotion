@@ -3,6 +3,12 @@
 import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import {
+  INVALID_FORM_MESSAGE,
+  readTextFields,
+  type ActionResult,
+  type AdminFormState,
+} from "@/lib/admin-forms";
 import { requireAdmin } from "@/lib/entitlements";
 import {
   COURSES_CACHE_TAG,
@@ -35,16 +41,6 @@ import {
  * authorise → validate → act → expire caches (CONVENTIONS.md §3).
  */
 
-export type AdminFormState = {
-  status?: "saved";
-  errorMessage?: string;
-  fieldErrors?: Record<string, string[] | undefined>;
-  // Echoed back so a failed submit does not clear what the admin typed.
-  submittedValues?: Record<string, string>;
-};
-
-export type ActionResult = { errorMessage?: string };
-
 const COURSE_FIELD_NAMES = [
   "title",
   "slug",
@@ -58,18 +54,10 @@ const COURSE_FIELD_NAMES = [
 
 const LESSON_FIELD_NAMES = ["title", "description", "durationMinutes"] as const;
 
-function readTextFields(formData: FormData, fieldNames: readonly string[]) {
-  return Object.fromEntries(
-    fieldNames.map((fieldName) => [fieldName, String(formData.get(fieldName) ?? "")]),
-  );
-}
-
 function expireCourseCaches() {
   updateTag(COURSES_CACHE_TAG);
   refresh();
 }
-
-const INVALID_FORM_MESSAGE = "Some fields need attention before this can be saved.";
 
 export async function saveCourseAction(
   courseId: string | null,

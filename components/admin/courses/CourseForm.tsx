@@ -6,7 +6,8 @@ import { MediaField } from "@/components/admin/MediaField";
 import { Button } from "@/components/ui/Button";
 import { TextAreaField } from "@/components/ui/TextAreaField";
 import { TextField } from "@/components/ui/TextField";
-import { saveCourseAction, type AdminFormState } from "@/lib/course-actions";
+import type { AdminFormState } from "@/lib/admin-forms";
+import { saveCourseAction } from "@/lib/course-actions";
 import { createSlugFromTitle } from "@/lib/slug";
 
 export type CourseFormValues = {

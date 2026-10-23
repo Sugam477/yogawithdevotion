@@ -6,6 +6,7 @@ import {
   adminOverviewPage,
   contentEditorPages,
   coursesPage,
+  schedulePage,
   type AdminPage,
 } from "@/components/admin/admin-pages";
 import { joinClassNames } from "@/lib/class-names";
@@ -41,6 +42,7 @@ export function AdminNavigation() {
     <nav aria-label="Admin" className="-mx-5 overflow-x-auto px-5 lg:mx-0 lg:overflow-visible lg:px-0">
       <ul className="flex gap-1 lg:flex-col">
         {renderLink(adminOverviewPage)}
+        {renderLink(schedulePage)}
         {renderLink(coursesPage)}
         <li className="hidden px-4 pb-1 pt-5 text-xs font-bold uppercase tracking-[0.18em] text-faint lg:block">
           Home page
