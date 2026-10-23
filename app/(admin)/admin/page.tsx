@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { contentEditorPages } from "@/components/admin/admin-pages";
+import { contentEditorPages, coursesPage } from "@/components/admin/admin-pages";
 import { AdminPageHeading } from "@/components/admin/AdminPageHeading";
 import { requireAdminOrRedirect } from "@/lib/entitlements";
 
@@ -17,7 +17,7 @@ export default async function AdminHomePage() {
         viewOnSiteHref="/"
       />
       <ul className="grid gap-4 sm:grid-cols-2">
-        {contentEditorPages.map((page) => (
+        {[coursesPage, ...contentEditorPages].map((page) => (
           <li key={page.href}>
             <Link
               href={page.href}

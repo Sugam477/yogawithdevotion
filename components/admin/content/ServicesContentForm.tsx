@@ -6,12 +6,9 @@ import { useContentBlockEditor } from "@/components/admin/useContentBlockEditor"
 import { SelectField, type SelectOption } from "@/components/ui/SelectField";
 import { TextAreaField } from "@/components/ui/TextAreaField";
 import { TextField } from "@/components/ui/TextField";
-import {
-  SERVICE_ICON_NAMES,
-  type Service,
-  type ServiceIconName,
-  type ServicesContent,
-} from "@/lib/validations/content";
+import { SERVICE_ICON_NAMES, type ServiceIconName } from "@/lib/content/service-icons";
+import { createSlugFromTitle } from "@/lib/slug";
+import type { Service, ServicesContent } from "@/lib/validations/content";
 
 const iconLabels: Record<ServiceIconName, string> = {
   flower: "Flower",
@@ -30,15 +27,6 @@ const iconOptions: SelectOption[] = SERVICE_ICON_NAMES.map((iconName) => ({
 
 function isServiceIconName(value: string): value is ServiceIconName {
   return (SERVICE_ICON_NAMES as readonly string[]).includes(value);
-}
-
-/** "Sound Healing & Breath" → "sound-healing-breath" */
-function createSlugFromTitle(title: string): string {
-  return title
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 export function ServicesContentForm({ initialValue }: { initialValue: ServicesContent }) {

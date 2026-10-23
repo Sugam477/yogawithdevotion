@@ -1,17 +1,19 @@
 "use client";
 
 import { ContentEditorForm } from "@/components/admin/ContentEditorForm";
+import { MediaField } from "@/components/admin/MediaField";
 import { StringListEditor } from "@/components/admin/StringListEditor";
-import {
-  ALTERNATIVE_TEXT_HINT,
-  EMPHASIS_HINT,
-  MEDIA_SOURCE_HINT,
-} from "@/components/admin/content/field-hints";
+import { ALTERNATIVE_TEXT_HINT, EMPHASIS_HINT } from "@/components/admin/content/field-hints";
 import { useContentBlockEditor } from "@/components/admin/useContentBlockEditor";
 import { TextField } from "@/components/ui/TextField";
 import type { AboutContent } from "@/lib/validations/content";
 
-export function AboutContentForm({ initialValue }: { initialValue: AboutContent }) {
+type AboutContentFormProps = {
+  initialValue: AboutContent;
+  isUploadEnabled: boolean;
+};
+
+export function AboutContentForm({ initialValue, isUploadEnabled }: AboutContentFormProps) {
   const editor = useContentBlockEditor("home.about", initialValue);
   const { value, updateValue, getErrors } = editor;
 
@@ -47,12 +49,14 @@ export function AboutContentForm({ initialValue }: { initialValue: AboutContent 
       />
       <fieldset className="flex flex-col gap-5">
         <legend className="mb-4 text-lg font-semibold text-ink">Portrait</legend>
-        <TextField
-          label="Photo file"
+        <MediaField
+          label="Photo"
           name="photoSource"
-          hint={MEDIA_SOURCE_HINT}
+          kind="image"
+          hint="A vertical photo works best. JPG, PNG or WebP, under 10 MB."
           value={value.photoSource}
-          onChange={(event) => updateValue({ photoSource: event.target.value })}
+          onChange={(photoSource) => updateValue({ photoSource })}
+          isUploadEnabled={isUploadEnabled}
           errorMessages={getErrors("photoSource")}
         />
         <TextField

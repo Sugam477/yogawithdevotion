@@ -21,9 +21,16 @@ const environmentSchema = z
     BUNNY_LIBRARY_ID: z.string().min(1).optional(),
     BUNNY_API_KEY: z.string().min(1).optional(),
     BUNNY_TOKEN_KEY: z.string().min(1).optional(),
+    // Media uploads (photos, the hero video). Optional: without them the admin
+    // hides the upload button and fields accept a path or link instead.
     R2_ACCOUNT_ID: z.string().min(1).optional(),
     R2_ACCESS_KEY_ID: z.string().min(1).optional(),
     R2_SECRET_ACCESS_KEY: z.string().min(1).optional(),
+    R2_BUCKET_NAME: z.string().min(1).optional(),
+    // Where uploaded files are publicly served: the bucket's r2.dev URL or custom domain.
+    R2_PUBLIC_URL: z.url().optional(),
+    // Local development only: the S3-compatible server from compose.yaml.
+    R2_ENDPOINT: z.url().optional(),
 
     // Phase 4
     RAZORPAY_KEY_ID: z.string().min(1).optional(),
@@ -40,6 +47,22 @@ const environmentSchema = z
     (environment) =>
       Boolean(environment.AUTH_GOOGLE_ID) === Boolean(environment.AUTH_GOOGLE_SECRET),
     { message: "Set both AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET, or neither." },
+  )
+  .refine(
+    (environment) => {
+      const storageValues = [
+        environment.R2_ACCESS_KEY_ID,
+        environment.R2_SECRET_ACCESS_KEY,
+        environment.R2_BUCKET_NAME,
+        environment.R2_PUBLIC_URL,
+        environment.R2_ACCOUNT_ID ?? environment.R2_ENDPOINT,
+      ];
+      return storageValues.every(Boolean) || !storageValues.some(Boolean);
+    },
+    {
+      message:
+        "Set all of R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME, R2_PUBLIC_URL and R2_ACCOUNT_ID (or R2_ENDPOINT locally), or none.",
+    },
   );
 
 // An empty line in .env.local (`STRIPE_SECRET_KEY=`) means "not set", not "".
@@ -63,4 +86,8 @@ export const env = parsedEnvironment.data;
 
 export const isGoogleSignInEnabled = Boolean(
   env.AUTH_GOOGLE_ID && env.AUTH_GOOGLE_SECRET,
+);
+
+export const isMediaUploadEnabled = Boolean(
+  env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY && env.R2_BUCKET_NAME && env.R2_PUBLIC_URL,
 );

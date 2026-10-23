@@ -10,7 +10,8 @@ type PhotoFrameProps = {
   placeholder: ReactNode;
   /** Passed to next/image so phones download a phone-sized file. */
   sizes: string;
-  isPriority?: boolean;
+  /** Preload above-the-fold images; Next 16 replaced `priority` with `preload`. */
+  shouldPreload?: boolean;
   className?: string;
 };
 
@@ -18,7 +19,7 @@ export function PhotoFrame({
   photo,
   placeholder,
   sizes,
-  isPriority = false,
+  shouldPreload = false,
   className,
 }: PhotoFrameProps) {
   return (
@@ -34,7 +35,7 @@ export function PhotoFrame({
           alt={photo.alt}
           fill
           sizes={sizes}
-          priority={isPriority}
+          preload={shouldPreload}
           className="object-cover"
         />
       ) : (

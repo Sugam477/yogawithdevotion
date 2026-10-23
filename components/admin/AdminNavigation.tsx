@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { adminOverviewPage, contentEditorPages, type AdminPage } from "@/components/admin/admin-pages";
+import {
+  adminOverviewPage,
+  contentEditorPages,
+  coursesPage,
+  type AdminPage,
+} from "@/components/admin/admin-pages";
 import { joinClassNames } from "@/lib/class-names";
 
 /** Sidebar on large screens; a scrollable row of links on phones and tablets. */
@@ -10,7 +15,10 @@ export function AdminNavigation() {
   const currentPath = usePathname();
 
   function renderLink(page: AdminPage) {
-    const isCurrent = currentPath === page.href;
+    // Sections with sub-pages (a course, a lesson) stay highlighted on those pages too.
+    const isCurrent =
+      currentPath === page.href ||
+      (page.href !== adminOverviewPage.href && currentPath.startsWith(`${page.href}/`));
     return (
       <li key={page.href} className="shrink-0">
         <Link
@@ -33,6 +41,7 @@ export function AdminNavigation() {
     <nav aria-label="Admin" className="-mx-5 overflow-x-auto px-5 lg:mx-0 lg:overflow-visible lg:px-0">
       <ul className="flex gap-1 lg:flex-col">
         {renderLink(adminOverviewPage)}
+        {renderLink(coursesPage)}
         <li className="hidden px-4 pb-1 pt-5 text-xs font-bold uppercase tracking-[0.18em] text-faint lg:block">
           Home page
         </li>

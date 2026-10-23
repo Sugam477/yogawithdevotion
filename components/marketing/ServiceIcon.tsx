@@ -8,7 +8,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import type { ServiceIconName } from "@/lib/validations/content";
+import type { ServiceIconName } from "@/lib/content/service-icons";
 
 // The database stores a name; only this map turns it into a component.
 const iconsByName: Record<ServiceIconName, LucideIcon> = {

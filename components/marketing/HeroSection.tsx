@@ -77,7 +77,7 @@ function HeroBackground({ content }: { content: HeroContent }) {
           src={content.posterSource}
           alt={content.posterAlternativeText}
           fill
-          priority
+          preload
           sizes="100vw"
           className="object-cover"
         />

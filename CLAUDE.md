@@ -147,6 +147,8 @@ lib/
   theme.ts          theme type, storage key, pre-paint script
   class-names.ts    joinClassNames helper
   booking.ts        Cal.com booking URLs and the "Book a session" link
+  storage.ts        R2 presigned uploads (SeaweedFS locally)
+  money.ts          price parsing and formatting — paise/cents only
 prisma/
   schema.prisma
   migrations/

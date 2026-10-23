@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { SERVICE_ICON_NAMES } from "@/lib/content/service-icons";
+import { mediaSourceSchema } from "@/lib/validations/media-source";
 
 /*
  * The shape of every admin-editable content block. The same schema validates
@@ -16,16 +18,6 @@ function optionalText(maximumLength: number) {
   return z.string().trim().max(maximumLength);
 }
 
-/** A file in /public ("/hero.mp4") or a full https:// URL, or empty for none. */
-const mediaSourceSchema = z
-  .string()
-  .trim()
-  .max(500)
-  .refine(
-    (source) => source === "" || source.startsWith("/") || source.startsWith("https://"),
-    "Use a path starting with / or a full https:// link.",
-  );
-
 const optionalHttpsUrlSchema = z
   .string()
   .trim()
@@ -34,16 +26,6 @@ const optionalHttpsUrlSchema = z
     (url) => url === "" || z.url({ protocol: /^https$/ }).safeParse(url).success,
     "Use a full https:// link.",
   );
-
-export const SERVICE_ICON_NAMES = [
-  "flower",
-  "person-standing",
-  "audio-waveform",
-  "tent",
-  "sunrise",
-  "heart-handshake",
-  "users",
-] as const;
 
 export const heroContentSchema = z.object({
   eyebrow: requiredText(80),
@@ -137,7 +119,6 @@ export const contactContentSchema = z.object({
   location: optionalText(120),
 });
 
-export type ServiceIconName = (typeof SERVICE_ICON_NAMES)[number];
 export type HeroContent = z.infer<typeof heroContentSchema>;
 export type ServicesContent = z.infer<typeof servicesContentSchema>;
 export type Service = ServicesContent["items"][number];

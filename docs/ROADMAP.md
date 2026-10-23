@@ -90,11 +90,11 @@ while you build the rest — and real content exposes design problems that
 placeholder text hides.*
 
 - [x] Admin shell — sidebar, role-guarded layout
-- [ ] Courses: list, create, edit, publish/unpublish, reorder
-- [ ] Lessons: create, edit, reorder, mark as free preview
+- [x] Courses: list (paginated), create, edit, publish/unpublish, reorder, delete (blocked once bought)
+- [x] Lessons: create, edit, reorder, mark as free preview, delete
 - [ ] **Video upload to Bunny** with progress and replace
-- [ ] Pricing editor (INR + USD, compare-at price)
-- [ ] PDF upload to R2 and product management
+- [x] Pricing editor (INR + USD, compare-at price) — stored as paise/cents via `lib/money.ts`
+- [ ] PDF upload to R2 and product management *(image/video uploads to R2 done — `MediaField`; local R2 stand-in is SeaweedFS in `compose.yaml`)*
 - [x] Content blocks editor — hero, services, about, approach, workshops, testimonials, FAQ, contact details
 - [ ] Workshops and live class schedule
 - [ ] Students list with purchase history
@@ -188,7 +188,7 @@ At this point the whole app is complete on your machine.
 | 0 — Decisions | 🟡 In progress | Admin: hand-built. Hosting, domain, refund policy still open |
 | 1 — Foundation | 🟡 In progress | All done except Google sign-in (needs OAuth keys) |
 | 2 — Public site | 🟡 In progress | Service home page done on DB content; waiting on her photos/video/copy; course pages later |
-| 3 — Admin | 🟡 In progress | Content editors done; courses, lessons, uploads, pricing next |
+| 3 — Admin | 🟡 In progress | Content, courses, lessons, pricing, media uploads done. Bunny video upload (needs account), PDFs, workshops schedule, students list next |
 | 4 — Payments | ⬜ Not started | |
 | 5 — Student area | ⬜ Not started | |
 | 6 — Deploy & launch | ⬜ Not started | First production deploy |

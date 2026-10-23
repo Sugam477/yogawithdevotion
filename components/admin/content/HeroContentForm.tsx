@@ -1,18 +1,20 @@
 "use client";
 
 import { ContentEditorForm } from "@/components/admin/ContentEditorForm";
+import { MediaField } from "@/components/admin/MediaField";
 import { StringListEditor } from "@/components/admin/StringListEditor";
-import {
-  ALTERNATIVE_TEXT_HINT,
-  EMPHASIS_HINT,
-  MEDIA_SOURCE_HINT,
-} from "@/components/admin/content/field-hints";
+import { ALTERNATIVE_TEXT_HINT, EMPHASIS_HINT } from "@/components/admin/content/field-hints";
 import { useContentBlockEditor } from "@/components/admin/useContentBlockEditor";
 import { TextAreaField } from "@/components/ui/TextAreaField";
 import { TextField } from "@/components/ui/TextField";
 import type { HeroContent } from "@/lib/validations/content";
 
-export function HeroContentForm({ initialValue }: { initialValue: HeroContent }) {
+type HeroContentFormProps = {
+  initialValue: HeroContent;
+  isUploadEnabled: boolean;
+};
+
+export function HeroContentForm({ initialValue, isUploadEnabled }: HeroContentFormProps) {
   const editor = useContentBlockEditor("home.hero", initialValue);
   const { value, updateValue, getErrors } = editor;
 
@@ -51,20 +53,24 @@ export function HeroContentForm({ initialValue }: { initialValue: HeroContent })
       />
       <fieldset className="flex flex-col gap-5">
         <legend className="mb-4 text-lg font-semibold text-ink">Background video</legend>
-        <TextField
-          label="Video file"
+        <MediaField
+          label="Video"
           name="videoSource"
-          hint={`${MEDIA_SOURCE_HINT} A short, silent MP4 loop.`}
+          kind="video"
+          hint="A short, silent MP4 loop of 10–20 seconds, under 60 MB."
           value={value.videoSource}
-          onChange={(event) => updateValue({ videoSource: event.target.value })}
+          onChange={(videoSource) => updateValue({ videoSource })}
+          isUploadEnabled={isUploadEnabled}
           errorMessages={getErrors("videoSource")}
         />
-        <TextField
+        <MediaField
           label="Still image (shown while the video loads)"
           name="posterSource"
-          hint={MEDIA_SOURCE_HINT}
+          kind="image"
+          hint="A frame from the video works well. JPG, PNG or WebP, under 10 MB."
           value={value.posterSource}
-          onChange={(event) => updateValue({ posterSource: event.target.value })}
+          onChange={(posterSource) => updateValue({ posterSource })}
+          isUploadEnabled={isUploadEnabled}
           errorMessages={getErrors("posterSource")}
         />
         <TextField

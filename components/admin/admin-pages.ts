@@ -48,6 +48,12 @@ export const contentEditorPages: AdminPage[] = [
   },
 ];
 
+export const coursesPage: AdminPage = {
+  label: "Courses",
+  href: "/admin/courses",
+  description: "Video courses, their lessons and prices. Drafts stay hidden until published.",
+};
+
 export const adminOverviewPage: AdminPage = {
   label: "Overview",
   href: "/admin",

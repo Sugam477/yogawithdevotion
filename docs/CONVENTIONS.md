@@ -583,3 +583,36 @@ export function Card({ className, ...divProps }: ComponentProps<"div">) {
    merely renders markup.
 5. **Data in, markup out.** Components do not fetch, check entitlements, or
    format money themselves — the page does that and passes plain props down.
+
+---
+
+## 15. Media uploads
+
+Photos and short marketing videos go to Cloudflare R2 — never course videos,
+which belong on Bunny Stream.
+
+1. The admin picks a file in `<MediaField>`
+2. `createMediaUploadAction` checks admin, file type and size, and returns a
+   presigned PUT URL (5-minute lifetime, type and length signed)
+3. The browser uploads **directly to storage** — bytes never pass through the app
+4. The field stores the public URL; saving the form stores it in the database
+
+Media fields only accept uploaded URLs or `/public` paths: `next/image` serves
+only hosts listed in `next.config.ts`, so a pasted link from another site would
+break the page.
+
+**Locally:** `npm run db:up && npm run storage:setup` starts SeaweedFS (an
+S3-compatible R2 stand-in — MinIO no longer publishes images) and creates the
+bucket. The local values in `.env.example` work as-is.
+
+**Production R2:** create the bucket, enable public access (r2.dev or a custom
+domain → `R2_PUBLIC_URL`), create an API token, and add this CORS rule:
+
+```json
+[{ "AllowedOrigins": ["https://your-domain"], "AllowedMethods": ["PUT", "GET"],
+   "AllowedHeaders": ["content-type", "cache-control"], "MaxAgeSeconds": 3600 }]
+```
+
+Replaced or removed files are not deleted from the bucket yet; a cleanup job
+can come later — storage at this scale costs almost nothing.
+
