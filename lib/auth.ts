@@ -1,26 +1,41 @@
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import type { Provider } from "next-auth/providers";
 import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 import { authConfig } from "@/lib/auth.config";
 import { env, isGoogleSignInEnabled } from "@/lib/env";
 import { isPasswordCorrect } from "@/lib/password";
+import { consumeRateLimit, getClientIpAddress, rateLimitRules } from "@/lib/rate-limit";
 import {
   findOrCreateUserFromGoogle,
   getUserCredentialsByEmail,
 } from "@/lib/queries/users";
 import { signInSchema } from "@/lib/validations/auth";
 
+/** Thrown by authorize() so the sign-in form can say "too many attempts" rather than "wrong password". */
+export class SignInRateLimitedError extends CredentialsSignin {
+  static readonly errorCode = "rate_limited";
+  code = SignInRateLimitedError.errorCode;
+}
+
 const credentialsProvider = Credentials({
   credentials: {
     email: { type: "email" },
     password: { type: "password" },
   },
-  async authorize(rawCredentials) {
+  // Limited here, not in the form's action, because Auth.js also accepts
+  // credentials posted straight to /api/auth/callback/credentials.
+  async authorize(rawCredentials, request) {
     const parsedCredentials = signInSchema.safeParse(rawCredentials);
     if (!parsedCredentials.success) return null;
 
     const { email, password } = parsedCredentials.data;
+    const [emailLimit, ipAddressLimit] = await Promise.all([
+      consumeRateLimit(rateLimitRules.signInPerEmail, email),
+      consumeRateLimit(rateLimitRules.signInPerIpAddress, getClientIpAddress(request.headers)),
+    ]);
+    if (!emailLimit.isAllowed || !ipAddressLimit.isAllowed) throw new SignInRateLimitedError();
+
     const user = await getUserCredentialsByEmail(email);
     // No hash means the account was created through Google.
     if (!user?.passwordHash) return null;

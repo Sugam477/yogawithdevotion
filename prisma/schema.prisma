@@ -58,6 +58,8 @@ model User {
   purchases      Purchase[]
   lessonProgress LessonProgress[]
 
+  // The admin students list shows the newest sign-ups first.
+  @@index([createdAt])
   @@map("users")
 }
 
@@ -197,6 +199,19 @@ model Event {
   // The admin schedule lists all events by start time.
   @@index([startsAt])
   @@map("events")
+}
+
+// One fixed-window counter per action and visitor (lib/rate-limit.ts). In the
+// database, not in memory, so every server instance shares the same counts.
+model RateLimitBucket {
+  // SHA-256 of "action:identifier", so no email or IP address is stored in clear.
+  key             String   @id
+  windowStartedAt DateTime @map("window_started_at")
+  hitCount        Int      @map("hit_count")
+
+  // Lets the periodic clean-up find expired windows without a full scan.
+  @@index([windowStartedAt])
+  @@map("rate_limit_buckets")
 }
 
 // Admin-editable page copy (hero, FAQs, testimonials), keyed by a stable name

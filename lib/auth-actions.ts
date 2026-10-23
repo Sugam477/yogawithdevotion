@@ -1,11 +1,18 @@
 "use server";
 
-import { AuthError } from "next-auth";
+import { AuthError, CredentialsSignin } from "next-auth";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { signIn, signOut } from "@/lib/auth";
+import { SignInRateLimitedError, signIn, signOut } from "@/lib/auth";
 import { getHomePathFor, STUDENT_HOME_PATH } from "@/lib/entitlements";
 import { hashPassword } from "@/lib/password";
+import {
+  consumeRateLimit,
+  formatRetryAfter,
+  getClientIpAddress,
+  rateLimitRules,
+} from "@/lib/rate-limit";
 import {
   createUserWithPassword,
   getUserByEmail,
@@ -17,8 +24,7 @@ import {
   signInSchema,
 } from "@/lib/validations/auth";
 
-// TODO(phase 6): rate-limit sign-in and create-account before launch
-// (CONVENTIONS.md §13). It needs shared storage, not in-memory counters.
+// Sign-in is rate-limited inside authorize() in lib/auth.ts; account creation here.
 
 export type AuthFormState = {
   errorMessage?: string;
@@ -52,6 +58,12 @@ export async function signInWithPassword(
   try {
     await signIn("credentials", { ...parsedInput.data, redirect: false });
   } catch (error) {
+    if (error instanceof CredentialsSignin && error.code === SignInRateLimitedError.errorCode) {
+      return {
+        errorMessage: "Too many sign-in attempts. Wait 15 minutes, then try again.",
+        submittedValues: { email: submittedEmail },
+      };
+    }
     if (error instanceof AuthError) {
       return {
         errorMessage: "That email and password don't match. Check them and try again.",
@@ -83,6 +95,17 @@ export async function createAccountWithPassword(
   if (!parsedInput.success) {
     return {
       fieldErrors: z.flattenError(parsedInput.error).fieldErrors,
+      submittedValues,
+    };
+  }
+
+  const rateLimit = await consumeRateLimit(
+    rateLimitRules.createAccountPerIpAddress,
+    getClientIpAddress(await headers()),
+  );
+  if (!rateLimit.isAllowed) {
+    return {
+      errorMessage: `Too many new accounts from this connection. ${formatRetryAfter(rateLimit.retryAfterSeconds)}`,
       submittedValues,
     };
   }

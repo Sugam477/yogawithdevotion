@@ -48,6 +48,7 @@ These block or reshape later phases. Settle them first.
 - [x] `lib/entitlements.ts` with `getCurrentUser`, `requireAdmin`, `ownsCourse`, `canWatchLesson` *(`canWatchLesson` gets its real test in Phase 5, once lessons exist)*
 - [x] `proxy.ts` (Next 16's name for middleware) redirecting signed-out visitors from `/my-practice` and `/admin`
 - [x] `lib/env.ts` validating env vars with Zod — a bad value fails `dev` and `build`
+- [x] Rate limiting on sign-in (10 per email, 30 per IP / 15 min) and sign-up (5 per IP / hour), shared in Postgres — `lib/rate-limit.ts`. Verified by scripted attempts against `npm start`.
 - [x] Light/dark toggle working end to end
 
 **Done when:** on `localhost`, you can sign up, sign in, and an admin sees `/admin` while a student is redirected away.
@@ -97,7 +98,7 @@ placeholder text hides.*
 - [ ] PDF upload to R2 and product management *(built: `/admin/pdf-programs`, private bucket, signed admin downloads; tick after a browser check)*
 - [x] Content blocks editor — hero, services, about, approach, workshops, testimonials, FAQ, contact details
 - [ ] Workshops and live class schedule *(built: dated events at `/admin/schedule` → "Upcoming"; weekly classes at `/admin/content/timetable` → "Weekly classes"; tick after a browser check)*
-- [ ] Students list with purchase history
+- [ ] Students list with purchase history *(built: `/admin/students` with search + `/admin/students/[id]`; tick after a browser check)*
 - [ ] Public pages update after every edit *(content blocks done via `updateTag`; repeat for courses, lessons, pricing)*
 
 **Done when:** locally, a complete course can be added with video and appears on the public pages without touching code.

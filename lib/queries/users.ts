@@ -1,4 +1,8 @@
+import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
+
+export const ADMIN_STUDENTS_PAGE_SIZE = 25;
+const STUDENT_PURCHASE_HISTORY_LIMIT = 50;
 
 /** The fields the app needs about the signed-in user. Never includes the password hash. */
 const currentUserFields = {
@@ -59,5 +63,68 @@ export async function findOrCreateUserFromGoogle(input: {
     create: { email: input.email, name: input.name },
     update: {},
     select: { id: true },
+  });
+}
+
+/** Newest first. `searchText` matches part of the name or email, ignoring case. */
+export async function getStudentsForAdmin(pageNumber: number, searchText: string) {
+  const where: Prisma.UserWhereInput = searchText
+    ? {
+        OR: [
+          { email: { contains: searchText, mode: "insensitive" } },
+          { name: { contains: searchText, mode: "insensitive" } },
+        ],
+      }
+    : {};
+
+  const [students, totalStudentCount] = await db.$transaction([
+    db.user.findMany({
+      where,
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      skip: (pageNumber - 1) * ADMIN_STUDENTS_PAGE_SIZE,
+      take: ADMIN_STUDENTS_PAGE_SIZE,
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        createdAt: true,
+        _count: { select: { purchases: { where: { status: "COMPLETED" } } } },
+      },
+    }),
+    db.user.count({ where }),
+  ]);
+  return {
+    students,
+    totalStudentCount,
+    pageCount: Math.max(1, Math.ceil(totalStudentCount / ADMIN_STUDENTS_PAGE_SIZE)),
+  };
+}
+
+/** One student with their purchases, newest first, in a single query. */
+export async function getStudentForAdmin(userId: string) {
+  return db.user.findUnique({
+    where: { id: userId },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      whatsapp: true,
+      role: true,
+      createdAt: true,
+      purchases: {
+        orderBy: { createdAt: "desc" },
+        take: STUDENT_PURCHASE_HISTORY_LIMIT,
+        select: {
+          id: true,
+          amountInSmallestUnit: true,
+          currency: true,
+          provider: true,
+          status: true,
+          createdAt: true,
+          course: { select: { id: true, title: true } },
+        },
+      },
+    },
   });
 }

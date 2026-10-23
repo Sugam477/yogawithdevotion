@@ -77,6 +77,12 @@ export const studioEssentialsPage: AdminPage = {
   description: "Products you recommend, with your affiliate links.",
 };
 
+export const studentsPage: AdminPage = {
+  label: "Students",
+  href: "/admin/students",
+  description: "Everyone with an account and what they've bought.",
+};
+
 export const adminOverviewPage: AdminPage = {
   label: "Overview",
   href: "/admin",

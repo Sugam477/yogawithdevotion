@@ -1,4 +1,5 @@
 import type { EventKind } from "@/generated/prisma/enums";
+import { SITE_TIME_ZONE } from "@/lib/dates";
 
 /*
  * Event kinds and times. Times are stored in UTC and entered and shown in the
@@ -6,7 +7,7 @@ import type { EventKind } from "@/generated/prisma/enums";
  * Safe to import from client components: no server-only dependencies.
  */
 
-export const EVENT_TIME_ZONE = "Asia/Kolkata";
+export const EVENT_TIME_ZONE = SITE_TIME_ZONE;
 
 export const EVENT_KINDS = ["WORKSHOP", "RETREAT", "LIVE_CLASS"] as const satisfies readonly EventKind[];
 
