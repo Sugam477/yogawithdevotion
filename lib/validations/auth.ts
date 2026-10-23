@@ -44,6 +44,22 @@ export const changePasswordSchema = z
     message: "Choose a password different from your current one.",
   });
 
+export const forgotPasswordSchema = z.object({ email: emailSchema });
+
+/** base64url of 32 random bytes: 43 characters. Anything else is not one of ours. */
+export const passwordResetTokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
+
+export const resetPasswordSchema = z
+  .object({
+    token: passwordResetTokenSchema,
+    newPassword: newPasswordSchema,
+    confirmPassword: z.string().max(MAXIMUM_PASSWORD_LENGTH),
+  })
+  .refine((passwords) => passwords.confirmPassword === passwords.newPassword, {
+    path: ["confirmPassword"],
+    message: "This doesn't match the new password.",
+  });
+
 export const profileSchema = z.object({
   name: personNameSchema,
   // Digits only, with country code, so the teacher can message from WhatsApp directly.

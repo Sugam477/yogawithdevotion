@@ -33,6 +33,12 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
         <Suspense fallback={<SignInForm />}>
           <SignInFormWithCallback searchParams={searchParams} />
         </Suspense>
+        <Link
+          href="/forgot-password"
+          className="self-center text-sm font-semibold text-saffron-ink underline-offset-4 hover:underline"
+        >
+          Forgot your password?
+        </Link>
       </Card>
       <p className="mt-6 text-center text-sm text-muted">
         New here?{" "}
@@ -47,8 +53,15 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
 async function SignInFormWithCallback({
   searchParams,
 }: Pick<PageProps<"/sign-in">, "searchParams">) {
-  const { callbackUrl } = await searchParams;
+  const { callbackUrl, passwordReset } = await searchParams;
   return (
-    <SignInForm callbackUrl={typeof callbackUrl === "string" ? callbackUrl : undefined} />
+    <>
+      {passwordReset === "done" && (
+        <p role="status" className="rounded-lg border border-line bg-green-soft px-4 py-3 text-sm text-green-ink">
+          Your password is changed. Sign in with the new one.
+        </p>
+      )}
+      <SignInForm callbackUrl={typeof callbackUrl === "string" ? callbackUrl : undefined} />
+    </>
   );
 }

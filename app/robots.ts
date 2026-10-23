@@ -12,6 +12,8 @@ export default function robots(): MetadataRoute.Robots {
         "/my-practice",
         "/sign-in",
         "/create-account",
+        "/forgot-password",
+        "/reset-password",
         "/design-system",
         "/api/",
       ],

@@ -134,7 +134,7 @@ placeholder text hides.*
 - [ ] Mark lesson complete
 - [ ] Downloads (purchased PDFs)
 - [ ] Account page — change password, purchase history *(built: `/my-practice/account` — name, WhatsApp, change password (rate-limited); purchase history waits for Phase 4)*
-- [ ] Password reset via Resend
+- [ ] Password reset via Resend *(built: `/forgot-password` → one-time 30-min link → `/reset-password`; hashed tokens, rate-limited, no account enumeration. Locally the email prints in the `npm run dev` terminal; needs `RESEND_API_KEY` + `EMAIL_FROM` to really send)*
 
 **Done when:** locally, a buyer can watch everything they bought, and nothing they didn't.
 At this point the whole app is complete on your machine.

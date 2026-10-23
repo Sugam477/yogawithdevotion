@@ -41,6 +41,8 @@ const environmentSchema = z
     STRIPE_SECRET_KEY: z.string().min(1).optional(),
     STRIPE_WEBHOOK_SECRET: z.string().min(1).optional(),
     RESEND_API_KEY: z.string().min(1).optional(),
+    // The sender, on a domain verified in Resend: "YogaWithDevotion <hello@example.com>".
+    EMAIL_FROM: z.string().min(3).optional(),
 
     // Phase 2 — optional: without it, "Book a session" falls back to the contact section
     NEXT_PUBLIC_CAL_USERNAME: z.string().min(1).optional(),
@@ -50,6 +52,9 @@ const environmentSchema = z
       Boolean(environment.AUTH_GOOGLE_ID) === Boolean(environment.AUTH_GOOGLE_SECRET),
     { message: "Set both AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET, or neither." },
   )
+  .refine((environment) => Boolean(environment.RESEND_API_KEY) === Boolean(environment.EMAIL_FROM), {
+    message: "Set both RESEND_API_KEY and EMAIL_FROM, or neither.",
+  })
   .refine(
     (environment) => {
       const storageValues = [
@@ -98,3 +103,6 @@ export const isMediaUploadEnabled = Boolean(
 export const isPrivateFileStorageEnabled = Boolean(
   env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY && env.R2_PRIVATE_BUCKET_NAME,
 );
+
+/** Without Resend, emails are printed to the server log instead — fine locally, never in production. */
+export const isEmailSendingEnabled = Boolean(env.RESEND_API_KEY && env.EMAIL_FROM);
