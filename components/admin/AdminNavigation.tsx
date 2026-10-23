@@ -8,6 +8,7 @@ import {
   coursesPage,
   pdfProgramsPage,
   schedulePage,
+  studioEssentialsPage,
   type AdminPage,
 } from "@/components/admin/admin-pages";
 import { joinClassNames } from "@/lib/class-names";
@@ -46,6 +47,7 @@ export function AdminNavigation() {
         {renderLink(schedulePage)}
         {renderLink(pdfProgramsPage)}
         {renderLink(coursesPage)}
+        {renderLink(studioEssentialsPage)}
         <li className="hidden px-4 pb-1 pt-5 text-xs font-bold uppercase tracking-[0.18em] text-faint lg:block">
           Home page
         </li>

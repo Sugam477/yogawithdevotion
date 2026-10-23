@@ -71,6 +71,12 @@ export const pdfProgramsPage: AdminPage = {
   description: "Downloadable guides: the PDF, its cover and price.",
 };
 
+export const studioEssentialsPage: AdminPage = {
+  label: "Studio essentials",
+  href: "/admin/studio-essentials",
+  description: "Products you recommend, with your affiliate links.",
+};
+
 export const adminOverviewPage: AdminPage = {
   label: "Overview",
   href: "/admin",

@@ -28,6 +28,12 @@ const optionalHttpsUrlSchema = z
     "Use a full https:// link.",
   );
 
+const httpsUrlSchema = z
+  .string()
+  .trim()
+  .max(1000)
+  .refine((url) => z.url({ protocol: /^https$/ }).safeParse(url).success, "Use a full https:// link.");
+
 export const heroContentSchema = z.object({
   eyebrow: requiredText(80),
   headline: requiredText(90),
@@ -136,6 +142,27 @@ export const testimonialsContentSchema = z.object({
     .max(24),
 });
 
+export const studioEssentialsContentSchema = z.object({
+  introduction: requiredText(300),
+  // Shown above the products, before any link: affiliate disclosure must come first.
+  disclosure: requiredText(400),
+  items: z
+    .array(
+      z.object({
+        title: requiredText(80),
+        description: requiredText(240),
+        // e.g. "Mats", "Props", "Sound healing". Products are grouped by it.
+        category: optionalText(40),
+        // e.g. "Amazon"; the button reads "View on Amazon".
+        retailerName: optionalText(40),
+        affiliateUrl: httpsUrlSchema,
+        imageSource: mediaSourceSchema,
+        imageAlternativeText: optionalText(200),
+      }),
+    )
+    .max(48),
+});
+
 export const faqContentSchema = z.object({
   items: z
     .array(z.object({ question: requiredText(160), answer: requiredText(1000) }))
@@ -163,5 +190,7 @@ export type WorkshopsContent = z.infer<typeof workshopsContentSchema>;
 export type TimetableContent = z.infer<typeof timetableContentSchema>;
 export type WeeklyClass = TimetableContent["classes"][number];
 export type TestimonialsContent = z.infer<typeof testimonialsContentSchema>;
+export type StudioEssentialsContent = z.infer<typeof studioEssentialsContentSchema>;
+export type StudioEssential = StudioEssentialsContent["items"][number];
 export type FaqContent = z.infer<typeof faqContentSchema>;
 export type ContactContent = z.infer<typeof contactContentSchema>;

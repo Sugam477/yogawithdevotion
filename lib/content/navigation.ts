@@ -19,3 +19,7 @@ export const navigationLinks: NavigationLink[] = [
 export const contactLink: NavigationLink = { label: "Contact", href: "/#contact" };
 
 export const pdfProgramsLink: NavigationLink = { label: "PDF programs", href: "/pdf-programs" };
+export const studioEssentialsLink: NavigationLink = {
+  label: "Studio essentials",
+  href: "/studio-essentials",
+};

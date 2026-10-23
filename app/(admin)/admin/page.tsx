@@ -5,6 +5,7 @@ import {
   coursesPage,
   pdfProgramsPage,
   schedulePage,
+  studioEssentialsPage,
 } from "@/components/admin/admin-pages";
 import { AdminPageHeading } from "@/components/admin/AdminPageHeading";
 import { requireAdminOrRedirect } from "@/lib/entitlements";
@@ -22,7 +23,7 @@ export default async function AdminHomePage() {
         viewOnSiteHref="/"
       />
       <ul className="grid gap-4 sm:grid-cols-2">
-        {[schedulePage, pdfProgramsPage, coursesPage, ...contentEditorPages].map((page) => (
+        {[schedulePage, pdfProgramsPage, coursesPage, studioEssentialsPage, ...contentEditorPages].map((page) => (
           <li key={page.href}>
             <Link
               href={page.href}

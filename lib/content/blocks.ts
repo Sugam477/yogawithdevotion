@@ -6,6 +6,7 @@ import {
   defaultFaqContent,
   defaultHeroContent,
   defaultServicesContent,
+  defaultStudioEssentialsContent,
   defaultTestimonialsContent,
   defaultTimetableContent,
   defaultWorkshopsContent,
@@ -18,6 +19,7 @@ import {
   type FaqContent,
   type HeroContent,
   type ServicesContent,
+  type StudioEssentialsContent,
   type TestimonialsContent,
   type TimetableContent,
   type WorkshopsContent,
@@ -26,6 +28,7 @@ import {
   faqContentSchema,
   heroContentSchema,
   servicesContentSchema,
+  studioEssentialsContentSchema,
   testimonialsContentSchema,
   timetableContentSchema,
   workshopsContentSchema,
@@ -41,6 +44,7 @@ type ContentBlockValues = {
   "home.testimonials": TestimonialsContent;
   "home.faq": FaqContent;
   "site.contact": ContactContent;
+  "shop.essentials": StudioEssentialsContent;
 };
 
 export type ContentBlockKey = keyof ContentBlockValues;
@@ -71,6 +75,10 @@ export const contentBlockDefinitions: {
   },
   "home.faq": { schema: faqContentSchema, defaultValue: defaultFaqContent },
   "site.contact": { schema: contactContentSchema, defaultValue: defaultContactContent },
+  "shop.essentials": {
+    schema: studioEssentialsContentSchema,
+    defaultValue: defaultStudioEssentialsContent,
+  },
 };
 
 /** The definition for one key, typed to that key's value. */

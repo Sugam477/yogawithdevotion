@@ -70,7 +70,7 @@ student area and payments (Phases 4+) are added later without reworking it.*
 - [ ] Her real content: hero video + poster, portrait, bio, qualifications, testimonials, WhatsApp/email/Instagram/YouTube
 - [ ] Course library — grid, filters, cards from the database
 - [ ] Course detail — curriculum with preview/locked states, purchase card
-- [ ] PDF programs + studio essentials (with affiliate disclosure) *(PDF programs built: `/pdf-programs` + detail pages with Product JSON-LD, "Enquire to buy" until Phase 4; studio essentials not started)*
+- [ ] PDF programs + studio essentials (with affiliate disclosure) *(PDF programs built: `/pdf-programs` + detail pages with Product JSON-LD, "Enquire to buy" until Phase 4. Studio essentials built: `/admin/studio-essentials` → `/studio-essentials`, disclosure above links, `rel="sponsored"`)*
 - [x] Sign in / create account screens
 - [x] `ContentBlock` powering all home page copy and contact details (`lib/content/blocks.ts`)
 - [ ] `generateMetadata` on every public page *(home page done; repeat for each new public page)*

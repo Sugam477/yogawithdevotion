@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: toAbsoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
     { url: toAbsoluteUrl("/pdf-programs"), changeFrequency: "weekly", priority: 0.8 },
+    { url: toAbsoluteUrl("/studio-essentials"), changeFrequency: "monthly", priority: 0.5 },
     ...pdfPrograms.map((pdfProgram) => ({
       url: toAbsoluteUrl(`/pdf-programs/${pdfProgram.slug}`),
       lastModified: pdfProgram.updatedAt,

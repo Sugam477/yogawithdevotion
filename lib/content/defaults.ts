@@ -5,6 +5,7 @@ import type {
   FaqContent,
   HeroContent,
   ServicesContent,
+  StudioEssentialsContent,
   TestimonialsContent,
   TimetableContent,
   WorkshopsContent,
@@ -112,6 +113,13 @@ export const defaultTestimonialsContent: TestimonialsContent = { items: [] };
 
 // Empty, so no made-up class times show before she enters her real ones.
 export const defaultTimetableContent: TimetableContent = { classes: [] };
+
+export const defaultStudioEssentialsContent: StudioEssentialsContent = {
+  introduction: "The mats, props and instruments I use myself and recommend to students.",
+  disclosure:
+    "Some links on this page are affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. I only recommend things I use.",
+  items: [],
+};
 
 export const defaultFaqContent: FaqContent = {
   items: [
