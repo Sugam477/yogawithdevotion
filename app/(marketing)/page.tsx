@@ -19,14 +19,38 @@ import { eventKindLabels, formatEventDates } from "@/lib/events";
 import { formatInr, formatUsd } from "@/lib/money";
 import { getContentBlock } from "@/lib/queries/content-blocks";
 import { getUpcomingEvents, type UpcomingEvent } from "@/lib/queries/events";
-import { getEventsStructuredData, serializeStructuredData } from "@/lib/structured-data";
+import { baseOpenGraph, baseTwitter } from "@/lib/site-metadata";
+import {
+  getEventsStructuredData,
+  getOrganizationStructuredData,
+  serializeStructuredData,
+} from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: { absolute: "YogaWithDevotion — Yoga, Pilates & sound healing" },
-  description:
-    "Yoga, Mat Pilates, breathwork and sound healing — classes, private sessions, workshops and retreats.",
-  alternates: { canonical: "/" },
-};
+const HOME_TITLE = "YogaWithDevotion — Yoga, Pilates & sound healing";
+const HOME_DESCRIPTION =
+  "Yoga, Mat Pilates, breathwork and sound healing — classes, private sessions, workshops and retreats.";
+
+/** The hero poster doubles as the preview image when the page is shared on WhatsApp or Instagram. */
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getContentBlock("home.hero");
+  const previewImages = hero.posterSource
+    ? [{ url: hero.posterSource, alt: hero.posterAlternativeText || undefined }]
+    : undefined;
+
+  return {
+    title: { absolute: HOME_TITLE },
+    description: HOME_DESCRIPTION,
+    alternates: { canonical: "/" },
+    openGraph: {
+      ...baseOpenGraph,
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      url: "/",
+      images: previewImages,
+    },
+    twitter: { ...baseTwitter, title: HOME_TITLE, description: HOME_DESCRIPTION, images: previewImages },
+  };
+}
 
 function formatEventPrice(event: UpcomingEvent): string | null {
   const prices = [
@@ -79,6 +103,12 @@ export default async function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeStructuredData(getOrganizationStructuredData(contact)),
+        }}
+      />
       <HeroSection content={hero} bookSessionLink={bookSessionLink} />
       <ServicesSection services={services.items} enquiryLink={contactLink} />
       <AboutSection content={about} />

@@ -1,5 +1,7 @@
 import { env } from "@/lib/env";
 import type { UpcomingEvent } from "@/lib/queries/events";
+import { SITE_NAME } from "@/lib/site-metadata";
+import type { ContactContent } from "@/lib/validations/content";
 
 /*
  * schema.org JSON-LD, so search engines can show events and courses as rich
@@ -46,6 +48,20 @@ export function getEventsStructuredData(events: UpcomingEvent[], fallbackRegistr
       ...(offers.length > 0 ? { offers } : {}),
     };
   });
+}
+
+/** The business behind the site, so search engines can link its profiles and contact details. */
+export function getOrganizationStructuredData(contact: ContactContent) {
+  const profileUrls = [contact.instagramUrl, contact.youtubeUrl].filter((url) => url !== "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: toAbsoluteUrl("/"),
+    ...(contact.email ? { email: contact.email } : {}),
+    ...(contact.whatsappNumber ? { telephone: `+${contact.whatsappNumber}` } : {}),
+    ...(profileUrls.length > 0 ? { sameAs: profileUrls } : {}),
+  };
 }
 
 /** For a <script type="application/ld+json">: escapes "<" so content can't close the tag. */

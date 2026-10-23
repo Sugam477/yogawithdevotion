@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
+import { env } from "@/lib/env";
 import { bodyFont, displayFont } from "@/lib/fonts";
+import { baseOpenGraph, baseTwitter, SITE_NAME } from "@/lib/site-metadata";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
   title: {
-    default: "YogaWithDevotion",
-    template: "%s — YogaWithDevotion",
+    default: SITE_NAME,
+    template: `%s — ${SITE_NAME}`,
   },
   description:
     "Yoga and sound healing, taught with devotion. Guided video courses, live online classes and personal sessions.",
-  openGraph: {
-    type: "website",
-    siteName: "YogaWithDevotion",
-  },
+  openGraph: baseOpenGraph,
+  twitter: baseTwitter,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
