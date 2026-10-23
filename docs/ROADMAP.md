@@ -127,11 +127,11 @@ placeholder text hides.*
 
 ## Phase 5 — Student area
 
-- [ ] Dashboard — continue watching, my courses with progress
-- [ ] Lesson player with playlist (completed / playing / locked)
-- [ ] **Signed Bunny URLs, generated per request after the entitlement check**
-- [ ] Progress tracking and resume
-- [ ] Mark lesson complete
+- [ ] Dashboard — continue watching, my courses with progress *(built: `/my-practice`; tested with a seeded purchase)*
+- [ ] Lesson player with playlist (completed / playing / locked) *(built: `/my-practice/courses/[slug]/[lessonId]`; shows "video coming soon" until Bunny is set up)*
+- [ ] **Signed Bunny URLs, generated per request after the entitlement check** *(code in `lib/video.ts`, 10-min embed tokens; verify with a real Bunny library)*
+- [ ] Progress tracking and resume *(built: last-opened lesson → "Continue where you left off"; in-video position waits for Bunny)*
+- [ ] Mark lesson complete *(built; only for lessons the student may watch)*
 - [ ] Downloads (purchased PDFs)
 - [ ] Account page — change password, purchase history *(built: `/my-practice/account` — name, WhatsApp, change password (rate-limited); purchase history waits for Phase 4)*
 - [ ] Password reset via Resend *(built: `/forgot-password` → one-time 30-min link → `/reset-password`; hashed tokens, rate-limited, no account enumeration. Locally the email prints in the `npm run dev` terminal; needs `RESEND_API_KEY` + `EMAIL_FROM` to really send)*

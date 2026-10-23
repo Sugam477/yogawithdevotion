@@ -83,19 +83,32 @@ export async function ownsCourse(userId: string, courseId: string): Promise<bool
  * Generate a signed video URL only after this returns allowed.
  */
 export async function canWatchLesson(lessonId: string) {
-  const lesson = await getLessonAccessFields(lessonId);
-  if (!lesson) return { isAllowed: false as const };
-
-  if (lesson.isPreview) return { isAllowed: true as const, lesson };
+  const lessonWithCourse = await getLessonAccessFields(lessonId);
+  if (!lessonWithCourse) return { isAllowed: false as const };
+  const { course, ...lesson } = lessonWithCourse;
 
   const user = await getCurrentUser();
+  if (user && isAdmin(user)) return { isAllowed: true as const, lesson };
+  // A draft course's lessons, previews included, are for the admin only.
+  if (course.status !== "PUBLISHED") return { isAllowed: false as const };
+
+  if (lesson.isPreview) return { isAllowed: true as const, lesson };
   if (!user) return { isAllowed: false as const };
-  if (isAdmin(user)) return { isAllowed: true as const, lesson };
 
   const isOwner = await ownsCourse(user.id, lesson.courseId);
   return isOwner
     ? { isAllowed: true as const, lesson }
     : { isAllowed: false as const };
+}
+
+/**
+ * Whether the signed-in user can open every lesson of a course — to draw the
+ * playlist as unlocked. Each lesson is still checked by canWatchLesson when opened.
+ */
+export async function canWatchWholeCourse(courseId: string): Promise<boolean> {
+  const user = await getCurrentUser();
+  if (!user) return false;
+  return isAdmin(user) || ownsCourse(user.id, courseId);
 }
 
 /**

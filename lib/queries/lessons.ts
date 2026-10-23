@@ -5,7 +5,18 @@ import type { LessonFields, MoveDirection } from "@/lib/validations/course";
 export async function getLessonAccessFields(lessonId: string) {
   return db.lesson.findUnique({
     where: { id: lessonId },
-    select: { id: true, courseId: true, isPreview: true },
+    select: { id: true, courseId: true, isPreview: true, course: { select: { status: true } } },
+  });
+}
+
+/**
+ * The one query that reads videoId for playback. Call it only with a lesson
+ * canWatchLesson has just allowed (CLAUDE.md §5).
+ */
+export async function getLessonForPlayer(lessonId: string) {
+  return db.lesson.findUnique({
+    where: { id: lessonId },
+    select: { id: true, title: true, description: true, durationSeconds: true, videoId: true },
   });
 }
 

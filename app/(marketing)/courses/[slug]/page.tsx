@@ -128,6 +128,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
             What&apos;s inside
           </h2>
           <CourseCurriculum
+            courseSlug={course.slug}
             lessons={course.lessons.map((lesson) => ({
               id: lesson.id,
               title: lesson.title,

@@ -1,4 +1,5 @@
 import { Lock, PlayCircle } from "lucide-react";
+import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 
 export type CurriculumLesson = {
@@ -10,8 +11,16 @@ export type CurriculumLesson = {
   isPreview: boolean;
 };
 
-/** The lesson list on a course page. Locked lessons show their title only — no video is ever loaded here. */
-export function CourseCurriculum({ lessons }: { lessons: CurriculumLesson[] }) {
+type CourseCurriculumProps = {
+  courseSlug: string;
+  lessons: CurriculumLesson[];
+};
+
+/**
+ * The lesson list on a course page. Free previews link to the player (which
+ * asks visitors to sign in first); locked lessons show their title only.
+ */
+export function CourseCurriculum({ courseSlug, lessons }: CourseCurriculumProps) {
   return (
     <ol className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
       {lessons.map((lesson, index) => {
@@ -23,7 +32,18 @@ export function CourseCurriculum({ lessons }: { lessons: CurriculumLesson[] }) {
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-semibold text-ink">{lesson.title}</h3>
+                <h3 className="font-semibold text-ink">
+                  {lesson.isPreview ? (
+                    <Link
+                      href={`/my-practice/courses/${courseSlug}/${lesson.id}`}
+                      className="hover:text-saffron-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
+                    >
+                      {lesson.title}
+                    </Link>
+                  ) : (
+                    lesson.title
+                  )}
+                </h3>
                 {lesson.isPreview && <Badge tone="accent">Free preview</Badge>}
               </div>
               {lesson.description && <p className="mt-1 text-sm leading-relaxed text-muted">{lesson.description}</p>}

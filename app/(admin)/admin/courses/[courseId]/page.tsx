@@ -2,10 +2,10 @@ import { ChevronDown, ChevronUp, Plus, Trash } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ActionButton } from "@/components/admin/ActionButton";
 import { AdminPageHeading } from "@/components/admin/AdminPageHeading";
 import { CourseForm } from "@/components/admin/courses/CourseForm";
 import { toCourseFormValues } from "@/components/admin/courses/course-form-values";
+import { ActionButton } from "@/components/ui/ActionButton";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import {

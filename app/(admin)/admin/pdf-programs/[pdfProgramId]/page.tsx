@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ActionButton } from "@/components/admin/ActionButton";
 import { AdminPageHeading } from "@/components/admin/AdminPageHeading";
 import { PdfProgramForm } from "@/components/admin/pdf-programs/PdfProgramForm";
 import { toPdfProgramFormValues } from "@/components/admin/pdf-programs/pdf-program-form-values";
+import { ActionButton } from "@/components/ui/ActionButton";
 import { Badge } from "@/components/ui/Badge";
 import { requireAdminOrRedirect } from "@/lib/entitlements";
 import { isMediaUploadEnabled, isPrivateFileStorageEnabled } from "@/lib/env";

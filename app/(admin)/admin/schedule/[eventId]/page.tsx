@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ActionButton } from "@/components/admin/ActionButton";
 import { AdminPageHeading } from "@/components/admin/AdminPageHeading";
 import { EventForm } from "@/components/admin/events/EventForm";
 import { toEventFormValues } from "@/components/admin/events/event-form-values";
+import { ActionButton } from "@/components/ui/ActionButton";
 import { Badge } from "@/components/ui/Badge";
 import { requireAdminOrRedirect } from "@/lib/entitlements";
 import { isMediaUploadEnabled } from "@/lib/env";
