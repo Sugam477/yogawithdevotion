@@ -1,10 +1,12 @@
 import { CheckCircle2, LoaderCircle } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { OrderStatusRefresher } from "@/components/student/OrderStatusRefresher";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
+import { PageLoading } from "@/components/ui/PageLoading";
 import { STUDENT_HOME_PATH, requireSignedInUserOrRedirect } from "@/lib/entitlements";
 import { getCheckoutOrderForUser } from "@/lib/queries/checkout-orders";
 import { recordIdSchema } from "@/lib/validations/course";
@@ -15,7 +17,16 @@ export const metadata: Metadata = { title: "Your order" };
  * Where Razorpay Checkout sends the buyer. Landing here proves nothing
  * (CLAUDE.md §5): it only shows what the webhook has already recorded.
  */
-export default async function OrderPage({ params }: PageProps<"/my-practice/orders/[orderId]">) {
+// Reading the session is request-time work: its own boundary keeps navigation here instant.
+export default function OrderPage({ params }: PageProps<"/my-practice/orders/[orderId]">) {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <OrderContent params={params} />
+    </Suspense>
+  );
+}
+
+async function OrderContent({ params }: Pick<PageProps<"/my-practice/orders/[orderId]">, "params">) {
   const user = await requireSignedInUserOrRedirect();
   const parsedOrderId = recordIdSchema.safeParse((await params).orderId);
   if (!parsedOrderId.success) notFound();

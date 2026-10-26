@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { BuyButton } from "@/components/marketing/BuyButton";
 import { PriceTag } from "@/components/marketing/PriceTag";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PageLoading } from "@/components/ui/PageLoading";
 import { contactLink, pdfProgramsLink } from "@/lib/content/navigation";
 import { isRazorpayCheckoutEnabled } from "@/lib/env";
 import { formatFileSize } from "@/lib/file-size";
@@ -54,7 +56,17 @@ export async function generateMetadata({ params }: PageProps<"/pdf-programs/[slu
   };
 }
 
-export default async function PdfProgramPage({ params }: PageProps<"/pdf-programs/[slug]">) {
+// Reading the URL inside a boundary keeps client navigation instant; prerendered
+// slugs still ship as complete static HTML.
+export default function PdfProgramPage({ params }: PageProps<"/pdf-programs/[slug]">) {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <PdfProgramContent params={params} />
+    </Suspense>
+  );
+}
+
+async function PdfProgramContent({ params }: Pick<PageProps<"/pdf-programs/[slug]">, "params">) {
   const pdfProgram = await getPdfProgramFromParams(params);
   if (!pdfProgram) notFound();
 

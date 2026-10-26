@@ -23,6 +23,8 @@ export async function POST(request: Request) {
 
   // The signature covers the exact bytes received, so it is checked before parsing.
   if (!isRazorpayWebhookSignatureValid(rawBody, request.headers.get("x-razorpay-signature"))) {
+    // Usually a mismatch between RAZORPAY_WEBHOOK_SECRET and the secret saved in Razorpay's dashboard.
+    console.warn("Razorpay webhook rejected: invalid signature");
     return jsonResponse({ error: "Invalid signature" }, 401);
   }
 

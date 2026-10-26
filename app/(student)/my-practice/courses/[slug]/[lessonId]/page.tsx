@@ -2,12 +2,14 @@ import { ArrowLeft, ArrowRight, Clapperboard, Lock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { LessonPlaylist } from "@/components/student/LessonPlaylist";
 import { MarkCompleteButton } from "@/components/student/MarkCompleteButton";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PageLoading } from "@/components/ui/PageLoading";
 import { formatDuration } from "@/lib/duration";
 import {
   STUDENT_HOME_PATH,
@@ -23,7 +25,16 @@ import { createSignedVideoEmbedUrl } from "@/lib/video";
 
 export const metadata: Metadata = { title: "Lesson" };
 
-export default async function LessonPage({ params }: PageProps<"/my-practice/courses/[slug]/[lessonId]">) {
+// Reading the session is request-time work: its own boundary keeps navigation here instant.
+export default function LessonPage({ params }: PageProps<"/my-practice/courses/[slug]/[lessonId]">) {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <LessonContent params={params} />
+    </Suspense>
+  );
+}
+
+async function LessonContent({ params }: Pick<PageProps<"/my-practice/courses/[slug]/[lessonId]">, "params">) {
   const user = await requireSignedInUserOrRedirect();
   const { slug, lessonId } = await params;
   const parsedSlug = courseSlugSchema.safeParse(slug);

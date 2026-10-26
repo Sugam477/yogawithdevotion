@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { CourseCurriculum } from "@/components/marketing/CourseCurriculum";
 import { BuyButton } from "@/components/marketing/BuyButton";
 import { PriceTag } from "@/components/marketing/PriceTag";
@@ -10,6 +11,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PageLoading } from "@/components/ui/PageLoading";
 import { formatCourseLength } from "@/lib/course-display";
 import { contactLink, coursesLink } from "@/lib/content/navigation";
 import { formatDuration } from "@/lib/duration";
@@ -51,7 +53,17 @@ export async function generateMetadata({ params }: PageProps<"/courses/[slug]">)
   };
 }
 
-export default async function CoursePage({ params }: PageProps<"/courses/[slug]">) {
+// Reading the URL inside a boundary keeps client navigation instant; prerendered
+// slugs still ship as complete static HTML.
+export default function CoursePage({ params }: PageProps<"/courses/[slug]">) {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <CourseContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CourseContent({ params }: Pick<PageProps<"/courses/[slug]">, "params">) {
   const course = await getCourseFromParams(params);
   if (!course) notFound();
 
