@@ -55,7 +55,7 @@ export function getEventsStructuredData(events: UpcomingEvent[], fallbackRegistr
 
 /** The business behind the site, so search engines can link its profiles and contact details. */
 export function getOrganizationStructuredData(contact: ContactContent) {
-  const profileUrls = [contact.instagramUrl, contact.youtubeUrl].filter((url) => url !== "");
+  const profileUrls = [contact.instagramUrl, contact.youtubeUrl, contact.facebookUrl].filter((url) => url !== "");
   return {
     "@context": "https://schema.org",
     "@type": "Organization",

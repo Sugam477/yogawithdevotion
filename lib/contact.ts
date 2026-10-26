@@ -7,3 +7,14 @@ export function getWhatsappUrl(
 ): string {
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
+
+type SocialProfiles = { instagramUrl: string; youtubeUrl: string; facebookUrl: string };
+
+/** Her social profiles that are filled in, in display order. Shared by the contact section and footer. */
+export function getSocialProfileLinks(profiles: SocialProfiles) {
+  return [
+    { label: "Instagram", href: profiles.instagramUrl },
+    { label: "YouTube", href: profiles.youtubeUrl },
+    { label: "Facebook", href: profiles.facebookUrl },
+  ].filter((link) => link.href !== "");
+}

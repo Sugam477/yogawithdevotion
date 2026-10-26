@@ -178,6 +178,8 @@ export const contactContentSchema = z.object({
   email: z.union([z.literal(""), z.email("Enter a valid email address.").trim()]),
   instagramUrl: optionalHttpsUrlSchema,
   youtubeUrl: optionalHttpsUrlSchema,
+  // Defaults keep contact details saved before Facebook existed valid.
+  facebookUrl: optionalHttpsUrlSchema.default(""),
   location: optionalText(120),
 });
 

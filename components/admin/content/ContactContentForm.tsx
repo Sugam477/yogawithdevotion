@@ -49,6 +49,14 @@ export function ContactContentForm({ initialValue }: { initialValue: ContactCont
         errorMessages={getErrors("youtubeUrl")}
       />
       <TextField
+        label="Facebook link"
+        name="facebookUrl"
+        type="url"
+        value={value.facebookUrl}
+        onChange={(event) => updateValue({ facebookUrl: event.target.value })}
+        errorMessages={getErrors("facebookUrl")}
+      />
+      <TextField
         label="Location"
         name="location"
         hint="City or area you teach in, e.g. “Pune & online”."

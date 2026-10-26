@@ -7,12 +7,14 @@ import {
   pdfProgramsLink,
   studioEssentialsLink,
 } from "@/lib/content/navigation";
+import { getSocialProfileLinks } from "@/lib/contact";
 import { getContentBlock } from "@/lib/queries/content-blocks";
 
 const footerLinkClassName = "text-muted transition-colors hover:text-ink";
 
 export async function SiteFooter() {
-  const { email, instagramUrl, youtubeUrl } = await getContentBlock("site.contact");
+  const contact = await getContentBlock("site.contact");
+  const socialProfileLinks = getSocialProfileLinks(contact);
 
   return (
     <footer className="border-t border-line bg-bg">
@@ -41,19 +43,18 @@ export async function SiteFooter() {
         <div>
           <p className="mb-4 text-sm font-semibold text-ink">Connect</p>
           <ul className="space-y-3">
-            {instagramUrl && (
-              <li>
-                <a href={instagramUrl} className={footerLinkClassName}>Instagram</a>
+            {socialProfileLinks.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className={footerLinkClassName}>
+                  {link.label}
+                </a>
               </li>
-            )}
-            {youtubeUrl && (
+            ))}
+            {contact.email && (
               <li>
-                <a href={youtubeUrl} className={footerLinkClassName}>YouTube</a>
-              </li>
-            )}
-            {email && (
-              <li>
-                <a href={`mailto:${email}`} className={footerLinkClassName}>{email}</a>
+                <a href={`mailto:${contact.email}`} className={`${footerLinkClassName} break-all`}>
+                  {contact.email}
+                </a>
               </li>
             )}
           </ul>

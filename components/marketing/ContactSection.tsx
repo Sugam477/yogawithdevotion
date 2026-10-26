@@ -2,7 +2,7 @@ import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { getWhatsappUrl } from "@/lib/contact";
+import { getSocialProfileLinks, getWhatsappUrl } from "@/lib/contact";
 import type { ContactContent } from "@/lib/validations/content";
 
 type ContactSectionProps = {
@@ -10,10 +10,9 @@ type ContactSectionProps = {
 };
 
 export function ContactSection({ content }: ContactSectionProps) {
-  const { whatsappNumber, email, instagramUrl, youtubeUrl, location } = content;
-  const hasAnyContactDetail = Boolean(
-    whatsappNumber || email || instagramUrl || youtubeUrl || location,
-  );
+  const { whatsappNumber, email, location } = content;
+  const socialProfileLinks = getSocialProfileLinks(content);
+  const hasAnyContactDetail = Boolean(whatsappNumber || email || location || socialProfileLinks.length > 0);
 
   return (
     <section id="contact" className="bg-sand py-24 md:py-30">
@@ -34,27 +33,26 @@ export function ContactSection({ content }: ContactSectionProps) {
             </ButtonLink>
           )}
           {email && (
-            <ButtonLink href={`mailto:${email}`} variant="outline">
+            // The main button when there is no WhatsApp number.
+            <ButtonLink href={`mailto:${email}`} variant={whatsappNumber ? "outline" : "primary"}>
               <Mail size={18} aria-hidden /> {email}
             </ButtonLink>
           )}
         </div>
 
         <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-muted">
-          {instagramUrl && (
-            <li>
-              <a href={instagramUrl} className="underline-offset-4 hover:text-ink hover:underline">
-                Instagram
+          {socialProfileLinks.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline"
+              >
+                {link.label}
               </a>
             </li>
-          )}
-          {youtubeUrl && (
-            <li>
-              <a href={youtubeUrl} className="underline-offset-4 hover:text-ink hover:underline">
-                YouTube
-              </a>
-            </li>
-          )}
+          ))}
           {location && (
             <li className="flex items-center gap-2">
               <MapPin size={16} aria-hidden /> {location}

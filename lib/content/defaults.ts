@@ -152,5 +152,6 @@ export const defaultContactContent: ContactContent = {
   email: "",
   instagramUrl: "",
   youtubeUrl: "",
+  facebookUrl: "",
   location: "",
 };
