@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { HERO_VIDEO_ORIENTATIONS } from "@/lib/content/hero-video";
 import { SERVICE_ICON_NAMES } from "@/lib/content/service-icons";
 import { CLOCK_TIME_PATTERN, WEEKDAYS, endsBeforeMidnight } from "@/lib/timetable";
 import { mediaSourceSchema } from "@/lib/validations/media-source";
@@ -40,6 +41,9 @@ export const heroContentSchema = z.object({
   description: requiredText(300),
   assurances: z.array(requiredText(50)).max(4),
   videoSource: mediaSourceSchema,
+  // A phone-shot vertical clip is shown framed beside the text on wide screens
+  // instead of stretched across them. The default keeps older saves valid.
+  videoOrientation: z.enum(HERO_VIDEO_ORIENTATIONS).default("landscape"),
   posterSource: mediaSourceSchema,
   posterAlternativeText: optionalText(200),
 });

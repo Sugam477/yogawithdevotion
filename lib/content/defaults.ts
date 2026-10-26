@@ -23,6 +23,7 @@ export const defaultHeroContent: HeroContent = {
     "Build strength, cultivate awareness and reconnect with yourself through yoga, Pilates, breathwork and sound healing.",
   assurances: ["Beginners welcome", "Group & one-to-one sessions", "Workshops & retreats"],
   videoSource: "",
+  videoOrientation: "landscape",
   posterSource: "",
   posterAlternativeText: "",
 };
