@@ -142,6 +142,8 @@ model Purchase {
   @@index([userId, pdfProgramId, status])
   @@index([courseId])
   @@index([pdfProgramId])
+  // The admin sales list shows the newest purchases first.
+  @@index([createdAt])
   @@map("purchases")
 }
 

@@ -59,7 +59,7 @@ export function BookingCalendar({ calUsername }: { calUsername: string }) {
   }, [isNearViewport, activeTheme]);
 
   return (
-    <div ref={containerRef} className="min-h-[560px]">
+    <div ref={containerRef} className="min-h-140">
       {isNearViewport && activeTheme && (
         // Cal.com fixes the theme into the calendar's address when it loads, so a
         // theme switch reloads it (keyed by theme) rather than leaving it mismatched.

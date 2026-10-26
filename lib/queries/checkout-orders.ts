@@ -84,3 +84,19 @@ export async function fulfilCheckoutOrder(payment: {
     return count === 1 ? "fulfilled" : "already-fulfilled";
   });
 }
+
+/** What a receipt email needs about one purchase, found by its unique payment id. */
+export async function getPurchaseReceiptDetails(providerPaymentId: string) {
+  return db.purchase.findUnique({
+    where: { providerPaymentId },
+    select: {
+      amountInSmallestUnit: true,
+      currency: true,
+      providerPaymentId: true,
+      createdAt: true,
+      user: { select: { email: true, name: true } },
+      course: { select: { slug: true, title: true } },
+      pdfProgram: { select: { title: true } },
+    },
+  });
+}

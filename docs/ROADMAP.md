@@ -98,6 +98,7 @@ placeholder text hides.*
 - [x] Pricing editor (INR + USD, compare-at price) — stored as paise/cents via `lib/money.ts`
 - [ ] PDF upload to R2 and product management *(built: `/admin/pdf-programs`, private bucket, signed admin downloads; tick after a browser check)*
 - [x] Content blocks editor — hero, services, about, approach, workshops, testimonials, FAQ, contact details
+- [ ] Admin sales page *(built: `/admin/sales` — month and all-time totals, every purchase)*
 - [ ] Workshops and live class schedule *(built: dated events at `/admin/schedule` → "Upcoming"; weekly classes at `/admin/content/timetable` → "Weekly classes"; tick after a browser check)*
 - [ ] Students list with purchase history *(built: `/admin/students` with search + `/admin/students/[id]`; tick after a browser check)*
 - [ ] Public pages update after every edit *(content blocks done via `updateTag`; repeat for courses, lessons, pricing)*
@@ -116,7 +117,7 @@ placeholder text hides.*
 - [ ] `/api/webhooks/razorpay` — signature verified, idempotent *(built and tested with signed payloads: forged → 401, wrong amount → no access, replay → no duplicate)*
 - [ ] `/api/webhooks/stripe` — signature verified, idempotent
 - [ ] Purchase written by webhook only *(built: `fulfilCheckoutOrder`, one transaction; courses and PDF programs)*
-- [ ] Receipt email via Resend
+- [ ] Receipt email via Resend *(built: sent once from the webhook via `after()`; logged instead until `RESEND_API_KEY` is set)*
 - [ ] Order confirmation page *(built: `/my-practice/orders/[id]`, waits for the webhook)*
 - [ ] Currency switch (INR/USD) on pricing
 - [ ] Coupon codes *(optional — cut if time is short)*

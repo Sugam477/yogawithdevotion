@@ -83,6 +83,12 @@ export const studentsPage: AdminPage = {
   description: "Everyone with an account and what they've bought.",
 };
 
+export const salesPage: AdminPage = {
+  label: "Sales",
+  href: "/admin/sales",
+  description: "Money in: totals this month and every purchase.",
+};
+
 export const adminOverviewPage: AdminPage = {
   label: "Overview",
   href: "/admin",

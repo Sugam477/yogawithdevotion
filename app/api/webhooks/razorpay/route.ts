@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { fulfilCheckoutOrder } from "@/lib/queries/checkout-orders";
 import { consumeRateLimit, getClientIpAddress, rateLimitRules } from "@/lib/rate-limit";
 import { isRazorpayWebhookSignatureValid, razorpayWebhookSchema } from "@/lib/razorpay";
+import { sendPurchaseReceipt } from "@/lib/receipts";
 
 /*
  * Razorpay calls this when a payment succeeds. It is the only place a Purchase
@@ -50,6 +51,12 @@ export async function POST(request: Request) {
       amountInSmallestUnit: payment.amount,
       currency: payment.currency,
     });
+    // Only the first delivery sends a receipt; retries and duplicate events don't.
+    if (result === "fulfilled") {
+      after(() =>
+        sendPurchaseReceipt(payment.id).catch((error) => console.error("Receipt email failed", error)),
+      );
+    }
     if (result === "amount-mismatch" || result === "unknown-order") {
       // Signed by Razorpay but not ours to grant: log for the admin, and don't ask for retries.
       console.error(`Razorpay webhook not fulfilled (${result})`, { orderId: payment.order_id, paymentId: payment.id });

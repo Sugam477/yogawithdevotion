@@ -16,6 +16,8 @@ export async function hasCompletedPdfProgramPurchase(userId: string, pdfProgramI
   return Boolean(purchase);
 }
 
+export const ADMIN_SALES_PAGE_SIZE = 25;
+
 const OWNED_COURSES_LIMIT = 100;
 const OWNED_PDF_PROGRAMS_LIMIT = 100;
 
@@ -79,5 +81,49 @@ export async function getOwnedCoursesWithProgress(userId: string) {
     lessonCount: course._count.lessons,
     completedLessonCount: completedCountByCourseId.get(course.id) ?? 0,
     firstLessonId: firstLessonIdByCourseId.get(course.id) ?? null,
+  }));
+}
+
+/** Every purchase, newest first, with who bought what. */
+export async function getSalesForAdmin(pageNumber: number) {
+  const [purchases, totalPurchaseCount] = await db.$transaction([
+    db.purchase.findMany({
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      skip: (pageNumber - 1) * ADMIN_SALES_PAGE_SIZE,
+      take: ADMIN_SALES_PAGE_SIZE,
+      select: {
+        id: true,
+        amountInSmallestUnit: true,
+        currency: true,
+        provider: true,
+        status: true,
+        createdAt: true,
+        user: { select: { id: true, name: true, email: true } },
+        course: { select: { id: true, title: true } },
+        pdfProgram: { select: { id: true, title: true } },
+      },
+    }),
+    db.purchase.count(),
+  ]);
+  return {
+    purchases,
+    totalPurchaseCount,
+    pageCount: Math.max(1, Math.ceil(totalPurchaseCount / ADMIN_SALES_PAGE_SIZE)),
+  };
+}
+
+/** Completed sales per currency since a date — summed by the database, not in JavaScript. */
+export async function getSalesTotals(since?: Date) {
+  const totals = await db.purchase.groupBy({
+    by: ["currency"],
+    where: { status: "COMPLETED", ...(since ? { createdAt: { gte: since } } : {}) },
+    _sum: { amountInSmallestUnit: true },
+    _count: { _all: true },
+    orderBy: { currency: "asc" },
+  });
+  return totals.map((total) => ({
+    currency: total.currency,
+    amountInSmallestUnit: total._sum.amountInSmallestUnit ?? 0,
+    saleCount: total._count._all,
   }));
 }

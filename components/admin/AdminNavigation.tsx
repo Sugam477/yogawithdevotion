@@ -7,6 +7,7 @@ import {
   contentEditorPages,
   coursesPage,
   pdfProgramsPage,
+  salesPage,
   schedulePage,
   studentsPage,
   studioEssentialsPage,
@@ -45,6 +46,7 @@ export function AdminNavigation() {
     <nav aria-label="Admin" className="-mx-5 overflow-x-auto px-5 lg:mx-0 lg:overflow-visible lg:px-0">
       <ul className="flex gap-1 lg:flex-col">
         {renderLink(adminOverviewPage)}
+        {renderLink(salesPage)}
         {renderLink(studentsPage)}
         {renderLink(schedulePage)}
         {renderLink(pdfProgramsPage)}
