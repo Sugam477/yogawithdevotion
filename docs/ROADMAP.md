@@ -76,7 +76,16 @@ student area and payments (Phases 4+) are added later without reworking it.*
 - [x] `ContentBlock` powering all home page copy and contact details (`lib/content/blocks.ts`)
 - [ ] `generateMetadata` on every public page *(home page done; repeat for each new public page)*
 - [x] `sitemap.ts`, `robots.ts`
-- [ ] Booking calendar look — Cal.com official embed in place (`BookingCalendar`); theme matching still not right in the browser, revisit with UI polish
+- [ ] **UI polish** (before launch):
+  - [ ] Booking calendar look — Cal.com embed (`BookingCalendar`) shows a dark frame in light mode
+  - [ ] Branded emails — receipt and password reset are plain text/HTML today (`lib/receipts.ts`, `lib/password-reset-actions.ts`)
+  - [ ] Logo and favicon — still the default Next.js icon (`app/favicon.ico`)
+  - [ ] Every page checked at 390px and in dark mode in a real browser
+  - [ ] Default share image (WhatsApp/Instagram preview) for when no hero poster is uploaded
+  - [ ] Course library filters — once there are enough courses to need them
+  - [ ] Currency switch on prices (₹ for India, $ abroad) — with international payments
+  - [ ] Paid 1:1 sessions — booking + payment in one flow (decide Cal.com + Stripe vs our own Razorpay checkout)
+  - [x] Google "G" logo on the Continue with Google button
 - [ ] JSON-LD on course pages *(built: Course with offers + CourseInstance; tick after Google Rich Results Test in Phase 6)*
 - [x] `loading.tsx` and `error.tsx` per route group, plus `not-found.tsx`
 - [x] Checked at 390px and in both themes *(every page built so far)*
