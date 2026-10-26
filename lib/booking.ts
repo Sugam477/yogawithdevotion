@@ -5,10 +5,7 @@ const CAL_BASE_URL = "https://cal.com";
 
 export const calUsername = env.NEXT_PUBLIC_CAL_USERNAME;
 
-/**
- * The public booking page. Also used as the iframe source: Cal.com's `embed=true`
- * variant waits for their embed script, which we do not load.
- */
+/** The public booking page: the fallback link under the embedded calendar. */
 export function getCalBookingUrl(username: string): string {
   return `${CAL_BASE_URL}/${username}?layout=month_view`;
 }

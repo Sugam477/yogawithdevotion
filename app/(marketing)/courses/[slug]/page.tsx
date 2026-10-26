@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CourseCurriculum } from "@/components/marketing/CourseCurriculum";
+import { BuyButton } from "@/components/marketing/BuyButton";
 import { PriceTag } from "@/components/marketing/PriceTag";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -12,6 +13,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { formatCourseLength } from "@/lib/course-display";
 import { contactLink, coursesLink } from "@/lib/content/navigation";
 import { formatDuration } from "@/lib/duration";
+import { isRazorpayCheckoutEnabled } from "@/lib/env";
 import { formatProductPriceLabels } from "@/lib/money";
 import { getPublishedCourseBySlug, getPublishedCourseSlugs } from "@/lib/queries/courses";
 import { baseOpenGraph, baseTwitter } from "@/lib/site-metadata";
@@ -115,10 +117,15 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                   </li>
                 )}
               </ul>
-              {/* Phase 4 replaces this with checkout. Until then, buyers ask directly. */}
-              <ButtonLink href={contactLink.href} className="mt-6 w-full">
-                Enquire to join <ArrowRight size={18} aria-hidden />
-              </ButtonLink>
+              {isRazorpayCheckoutEnabled ? (
+                <div className="mt-6">
+                  <BuyButton productType="course" productId={course.id} label="Buy the course" />
+                </div>
+              ) : (
+                <ButtonLink href={contactLink.href} className="mt-6 w-full sm:w-auto">
+                  Enquire to join <ArrowRight size={18} aria-hidden />
+                </ButtonLink>
+              )}
             </Card>
           </aside>
         </div>

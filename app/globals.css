@@ -9,6 +9,9 @@
    ────────────────────────────────────────────────────────────── */
 
 :root {
+  /* Said out loud, not left to the browser: embedded widgets (Cal.com) read it. */
+  color-scheme: light;
+
   /* surfaces */
   --bg: #fbf6ef;
   --sand: #f3ebdf;

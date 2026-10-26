@@ -76,6 +76,7 @@ student area and payments (Phases 4+) are added later without reworking it.*
 - [x] `ContentBlock` powering all home page copy and contact details (`lib/content/blocks.ts`)
 - [ ] `generateMetadata` on every public page *(home page done; repeat for each new public page)*
 - [x] `sitemap.ts`, `robots.ts`
+- [ ] Booking calendar look — Cal.com official embed in place (`BookingCalendar`); theme matching still not right in the browser, revisit with UI polish
 - [ ] JSON-LD on course pages *(built: Course with offers + CourseInstance; tick after Google Rich Results Test in Phase 6)*
 - [x] `loading.tsx` and `error.tsx` per route group, plus `not-found.tsx`
 - [x] Checked at 390px and in both themes *(every page built so far)*
@@ -110,13 +111,13 @@ placeholder text hides.*
 *Use test-mode keys only. Webhooks reach `localhost` through the Stripe CLI
 (`stripe listen`) and a tunnel (ngrok / cloudflared) for Razorpay.*
 
-- [ ] Razorpay checkout (India)
+- [ ] Razorpay checkout (India) *(built: `BuyButton` → `startCheckoutAction` → Razorpay order at the DB price; INR only for now. Tick after a real test-mode payment in the browser via a tunnel)*
 - [ ] Stripe checkout (international)
-- [ ] `/api/webhooks/razorpay` — signature verified, idempotent
+- [ ] `/api/webhooks/razorpay` — signature verified, idempotent *(built and tested with signed payloads: forged → 401, wrong amount → no access, replay → no duplicate)*
 - [ ] `/api/webhooks/stripe` — signature verified, idempotent
-- [ ] Purchase written by webhook only
+- [ ] Purchase written by webhook only *(built: `fulfilCheckoutOrder`, one transaction; courses and PDF programs)*
 - [ ] Receipt email via Resend
-- [ ] Order confirmation page
+- [ ] Order confirmation page *(built: `/my-practice/orders/[id]`, waits for the webhook)*
 - [ ] Currency switch (INR/USD) on pricing
 - [ ] Coupon codes *(optional — cut if time is short)*
 - [ ] Tested with real test-mode payments end to end
@@ -132,7 +133,7 @@ placeholder text hides.*
 - [ ] **Signed Bunny URLs, generated per request after the entitlement check** *(code in `lib/video.ts`, 10-min embed tokens; verify with a real Bunny library)*
 - [ ] Progress tracking and resume *(built: last-opened lesson → "Continue where you left off"; in-video position waits for Bunny)*
 - [ ] Mark lesson complete *(built; only for lessons the student may watch)*
-- [ ] Downloads (purchased PDFs)
+- [ ] Downloads (purchased PDFs) *(built: My practice → My PDF programs; `canDownloadPdfProgram` allows buyers)*
 - [ ] Account page — change password, purchase history *(built: `/my-practice/account` — name, WhatsApp, change password (rate-limited); purchase history waits for Phase 4)*
 - [ ] Password reset via Resend *(built: `/forgot-password` → one-time 30-min link → `/reset-password`; hashed tokens, rate-limited, no account enumeration. Locally the email prints in the `npm run dev` terminal; needs `RESEND_API_KEY` + `EMAIL_FROM` to really send)*
 

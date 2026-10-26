@@ -1,4 +1,4 @@
-import { ArrowRight, PlayCircle, UserRound } from "lucide-react";
+import { ArrowRight, Download, FileText, PlayCircle, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OwnedCourseCard } from "@/components/student/OwnedCourseCard";
@@ -13,7 +13,7 @@ import {
   requireSignedInUserOrRedirect,
 } from "@/lib/entitlements";
 import { getLastOpenedLesson } from "@/lib/queries/progress";
-import { getOwnedCoursesWithProgress } from "@/lib/queries/purchases";
+import { getOwnedCoursesWithProgress, getOwnedPdfPrograms } from "@/lib/queries/purchases";
 
 const ACCOUNT_PATH = "/my-practice/account";
 
@@ -25,8 +25,9 @@ export default async function MyPracticePage() {
   // Checked here as well as in the layout: a layout does not re-run on every
   // navigation, so a page never relies on it alone.
   const user = await requireSignedInUserOrRedirect();
-  const [ownedCourses, lastOpened] = await Promise.all([
+  const [ownedCourses, ownedPdfPrograms, lastOpened] = await Promise.all([
     getOwnedCoursesWithProgress(user.id),
+    getOwnedPdfPrograms(user.id),
     getLastOpenedLesson(user.id),
   ]);
 
@@ -91,6 +92,29 @@ export default async function MyPracticePage() {
           </ul>
         )}
       </section>
+
+      {ownedPdfPrograms.length > 0 && (
+        <section aria-labelledby="my-downloads-heading" className="mt-12">
+          <h2 id="my-downloads-heading" className="mb-6 text-xl font-semibold text-ink">
+            My PDF programs
+          </h2>
+          <ul className="max-w-xl divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+            {ownedPdfPrograms.map((pdfProgram) => (
+              <li key={pdfProgram.id} className="flex items-center gap-4 p-5">
+                <FileText size={20} className="shrink-0 text-saffron-ink" aria-hidden />
+                <span className="min-w-0 flex-1 font-semibold text-ink">{pdfProgram.title}</span>
+                {/* A plain link: the route checks ownership, then redirects to a five-minute signed URL. */}
+                <a
+                  href={`/api/pdf-programs/${pdfProgram.id}/download`}
+                  className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-saffron-ink hover:underline"
+                >
+                  <Download size={16} aria-hidden /> Download
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <Link
         href={ACCOUNT_PATH}

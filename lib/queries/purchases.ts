@@ -1,6 +1,6 @@
 import { db } from "@/lib/db";
 
-export async function hasCompletedPurchase(userId: string, courseId: string) {
+export async function hasCompletedCoursePurchase(userId: string, courseId: string) {
   const purchase = await db.purchase.findFirst({
     where: { userId, courseId, status: "COMPLETED" },
     select: { id: true },
@@ -8,7 +8,28 @@ export async function hasCompletedPurchase(userId: string, courseId: string) {
   return Boolean(purchase);
 }
 
+export async function hasCompletedPdfProgramPurchase(userId: string, pdfProgramId: string) {
+  const purchase = await db.purchase.findFirst({
+    where: { userId, pdfProgramId, status: "COMPLETED" },
+    select: { id: true },
+  });
+  return Boolean(purchase);
+}
+
 const OWNED_COURSES_LIMIT = 100;
+const OWNED_PDF_PROGRAMS_LIMIT = 100;
+
+/** The PDF programs a user has bought, newest first — for their downloads list. */
+export async function getOwnedPdfPrograms(userId: string) {
+  const purchases = await db.purchase.findMany({
+    where: { userId, status: "COMPLETED", pdfProgramId: { not: null } },
+    orderBy: { createdAt: "desc" },
+    distinct: ["pdfProgramId"],
+    take: OWNED_PDF_PROGRAMS_LIMIT,
+    select: { pdfProgram: { select: { id: true, title: true, coverImageUrl: true, fileSizeInBytes: true } } },
+  });
+  return purchases.flatMap((purchase) => (purchase.pdfProgram ? [purchase.pdfProgram] : []));
+}
 
 /**
  * The published courses a user has bought, with lesson and completion counts —
@@ -26,7 +47,9 @@ export async function getOwnedCoursesWithProgress(userId: string) {
       },
     },
   });
-  const courseIds = purchases.map((purchase) => purchase.course.id);
+  // The filter above guarantees a course; this narrows the type for TypeScript.
+  const courses = purchases.flatMap((purchase) => (purchase.course ? [purchase.course] : []));
+  const courseIds = courses.map((course) => course.id);
 
   const [firstLessons, completedRows] = await Promise.all([
     db.lesson.findMany({
@@ -48,7 +71,7 @@ export async function getOwnedCoursesWithProgress(userId: string) {
     completedCountByCourseId.set(courseId, (completedCountByCourseId.get(courseId) ?? 0) + 1);
   }
 
-  return purchases.map(({ course }) => ({
+  return courses.map((course) => ({
     id: course.id,
     slug: course.slug,
     title: course.title,

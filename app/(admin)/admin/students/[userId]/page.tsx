@@ -69,6 +69,11 @@ export default async function AdminStudentPage({ params }: PageProps<"/admin/stu
           <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
             {student.purchases.map((purchase) => {
               const status = purchaseStatusDisplay[purchase.status];
+              const product = purchase.course
+                ? { title: purchase.course.title, href: `/admin/courses/${purchase.course.id}` }
+                : purchase.pdfProgram
+                  ? { title: purchase.pdfProgram.title, href: `/admin/pdf-programs/${purchase.pdfProgram.id}` }
+                  : null;
               const amount =
                 purchase.currency === "INR"
                   ? formatInr(purchase.amountInSmallestUnit)
@@ -76,12 +81,11 @@ export default async function AdminStudentPage({ params }: PageProps<"/admin/stu
               return (
                 <li key={purchase.id} className="flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
-                    <Link
-                      href={`/admin/courses/${purchase.course.id}`}
-                      className="font-semibold text-ink hover:text-saffron-ink"
-                    >
-                      {purchase.course.title}
-                    </Link>
+                    {product && (
+                      <Link href={product.href} className="font-semibold text-ink hover:text-saffron-ink">
+                        {product.title}
+                      </Link>
+                    )}
                     <p className="mt-1 text-sm text-muted">
                       {formatDate(purchase.createdAt)} · {providerLabels[purchase.provider]}
                     </p>

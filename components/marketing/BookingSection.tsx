@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { BookingCalendar } from "@/components/marketing/BookingCalendar";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getCalBookingUrl } from "@/lib/booking";
@@ -9,8 +10,8 @@ type BookingSectionProps = {
 
 /**
  * Cal.com calendar for 1:1 sessions, sound healing and consultations. Cal.com
- * sends the video-call link by email. A lazy iframe costs nothing until the
- * visitor scrolls near it — no embed script, no client JavaScript of ours.
+ * sends the video-call link by email. The calendar loads only when the visitor
+ * scrolls near it; the link below works even if it never does.
  */
 export function BookingSection({ calUsername }: BookingSectionProps) {
   return (
@@ -26,13 +27,8 @@ export function BookingSection({ calUsername }: BookingSectionProps) {
           description="One-to-one sessions, sound healing and consultations happen online. Pick a slot and you will receive the video call link by email."
         />
 
-        <div className="mt-12 overflow-hidden rounded-[22px] border border-line bg-surface">
-          <iframe
-            src={getCalBookingUrl(calUsername)}
-            title="Book a session"
-            loading="lazy"
-            className="block h-[720px] w-full md:h-[680px]"
-          />
+        <div className="mt-12 overflow-hidden rounded-[22px] border border-line bg-surface p-2 md:p-4">
+          <BookingCalendar calUsername={calUsername} />
         </div>
 
         <a

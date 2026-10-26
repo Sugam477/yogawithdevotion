@@ -209,6 +209,14 @@ export async function moveCourse(courseId: string, direction: MoveDirection) {
   ]);
 }
 
+/** What checkout needs: that the course is for sale, its name and its price in paise. */
+export async function getPurchasableCourse(courseId: string) {
+  return db.course.findFirst({
+    where: { id: courseId, status: "PUBLISHED" },
+    select: { id: true, slug: true, title: true, priceInPaise: true },
+  });
+}
+
 export async function countCoursePurchases(courseId: string) {
   return db.purchase.count({ where: { courseId } });
 }

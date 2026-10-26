@@ -35,9 +35,11 @@ const environmentSchema = z
     R2_ENDPOINT: z.url().optional(),
 
     // Phase 4
+    // The key id is public by design (Razorpay Checkout needs it); the secret never leaves the server.
     RAZORPAY_KEY_ID: z.string().min(1).optional(),
     RAZORPAY_KEY_SECRET: z.string().min(1).optional(),
-    RAZORPAY_WEBHOOK_SECRET: z.string().min(1).optional(),
+    // Chosen by us and typed into the Razorpay dashboard's webhook settings.
+    RAZORPAY_WEBHOOK_SECRET: z.string().min(16).optional(),
     STRIPE_SECRET_KEY: z.string().min(1).optional(),
     STRIPE_WEBHOOK_SECRET: z.string().min(1).optional(),
     RESEND_API_KEY: z.string().min(1).optional(),
@@ -51,6 +53,10 @@ const environmentSchema = z
     (environment) =>
       Boolean(environment.AUTH_GOOGLE_ID) === Boolean(environment.AUTH_GOOGLE_SECRET),
     { message: "Set both AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET, or neither." },
+  )
+  .refine(
+    (environment) => Boolean(environment.RAZORPAY_KEY_ID) === Boolean(environment.RAZORPAY_KEY_SECRET),
+    { message: "Set both RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET, or neither." },
   )
   .refine((environment) => Boolean(environment.RESEND_API_KEY) === Boolean(environment.EMAIL_FROM), {
     message: "Set both RESEND_API_KEY and EMAIL_FROM, or neither.",
@@ -106,3 +112,6 @@ export const isPrivateFileStorageEnabled = Boolean(
 
 /** Without Resend, emails are printed to the server log instead — fine locally, never in production. */
 export const isEmailSendingEnabled = Boolean(env.RESEND_API_KEY && env.EMAIL_FROM);
+
+/** Checkout needs the API keys; fulfilment needs the webhook secret too. */
+export const isRazorpayCheckoutEnabled = Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);

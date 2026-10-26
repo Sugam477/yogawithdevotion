@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BuyButton } from "@/components/marketing/BuyButton";
 import { PriceTag } from "@/components/marketing/PriceTag";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { contactLink, pdfProgramsLink } from "@/lib/content/navigation";
+import { isRazorpayCheckoutEnabled } from "@/lib/env";
 import { formatFileSize } from "@/lib/file-size";
 import { formatProductPriceLabels } from "@/lib/money";
 import {
@@ -102,10 +104,15 @@ export default async function PdfProgramPage({ params }: PageProps<"/pdf-program
                 Instant download, yours to keep
                 {pdfProgram.fileSizeInBytes !== null && ` · PDF, ${formatFileSize(pdfProgram.fileSizeInBytes)}`}
               </p>
-              {/* Phase 4 replaces this with checkout. Until then, buyers ask directly. */}
-              <ButtonLink href={contactLink.href} className="mt-6 w-full sm:w-auto">
-                Enquire to buy <ArrowRight size={18} aria-hidden />
-              </ButtonLink>
+              {isRazorpayCheckoutEnabled ? (
+                <div className="mt-6">
+                  <BuyButton productType="pdf-program" productId={pdfProgram.id} label="Buy and download" />
+                </div>
+              ) : (
+                <ButtonLink href={contactLink.href} className="mt-6 w-full sm:w-auto">
+                  Enquire to buy <ArrowRight size={18} aria-hidden />
+                </ButtonLink>
+              )}
             </Card>
 
             <div className="mt-10 space-y-5 text-lg leading-relaxed text-muted">

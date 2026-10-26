@@ -116,6 +116,18 @@ export async function getPdfProgramForAdmin(pdfProgramId: string) {
   });
 }
 
+/** What checkout needs: that the program is for sale (with its file), its name and price in paise. */
+export async function getPurchasablePdfProgram(pdfProgramId: string) {
+  return db.pdfProgram.findFirst({
+    where: { id: pdfProgramId, isPublished: true, fileStorageKey: { not: null } },
+    select: { id: true, slug: true, title: true, priceInPaise: true },
+  });
+}
+
+export async function countPdfProgramPurchases(pdfProgramId: string) {
+  return db.purchase.count({ where: { pdfProgramId } });
+}
+
 /** Only what a download needs: where the file is and what to call it. */
 export async function getPdfProgramFileFields(pdfProgramId: string) {
   return db.pdfProgram.findUnique({

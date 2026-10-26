@@ -14,6 +14,7 @@ import { requireAdmin } from "@/lib/entitlements";
 import { isPrivateFileStorageEnabled } from "@/lib/env";
 import {
   PDF_PROGRAMS_CACHE_TAG,
+  countPdfProgramPurchases,
   createPdfProgram,
   deletePdfProgram,
   getPdfProgramForAdmin,
@@ -108,6 +109,14 @@ export async function savePdfProgramAction(
     };
   }
 
+  if (existingPdfProgram && fields.fileStorageKey === null && (await countPdfProgramPurchases(existingPdfProgram.id)) > 0) {
+    return {
+      errorMessage: INVALID_FORM_MESSAGE,
+      fieldErrors: { fileStorageKey: ["Students have bought this program, so it must keep a PDF. Replace it instead."] },
+      submittedValues,
+    };
+  }
+
   if (existingPdfProgram?.isPublished && fields.fileStorageKey === null) {
     return {
       errorMessage: INVALID_FORM_MESSAGE,
@@ -169,11 +178,15 @@ export async function movePdfProgramAction(
   return {};
 }
 
-// Phase 4: once purchases link to PDF programs, block deleting a bought one, as courses do.
 export async function deletePdfProgramAction(pdfProgramId: string): Promise<ActionResult> {
   await requireAdmin();
   const pdfProgram = await getPdfProgramForAdmin(recordIdSchema.parse(pdfProgramId));
   if (!pdfProgram) return { errorMessage: "That PDF program no longer exists." };
+
+  // Purchases are financial records, and buyers keep their download.
+  if ((await countPdfProgramPurchases(pdfProgram.id)) > 0) {
+    return { errorMessage: "Students have bought this program, so it can't be deleted. Unpublish it instead." };
+  }
 
   await deletePdfProgram(pdfProgram.id);
   updateTag(PDF_PROGRAMS_CACHE_TAG);

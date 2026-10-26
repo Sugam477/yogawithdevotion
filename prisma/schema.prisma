@@ -30,6 +30,11 @@ enum PaymentProvider {
   STRIPE
 }
 
+enum CheckoutOrderStatus {
+  CREATED
+  PAID
+}
+
 enum PurchaseStatus {
   PENDING
   COMPLETED
@@ -56,6 +61,7 @@ model User {
   updatedAt    DateTime @updatedAt @map("updated_at")
 
   purchases           Purchase[]
+  checkoutOrders      CheckoutOrder[]
   lessonProgress      LessonProgress[]
   passwordResetTokens PasswordResetToken[]
 
@@ -79,8 +85,9 @@ model Course {
   createdAt        DateTime     @default(now()) @map("created_at")
   updatedAt        DateTime     @updatedAt @map("updated_at")
 
-  lessons   Lesson[]
-  purchases Purchase[]
+  lessons        Lesson[]
+  purchases      Purchase[]
+  checkoutOrders CheckoutOrder[]
 
   // The course library lists published courses in admin-chosen order.
   @@index([status, sortOrder])
@@ -107,10 +114,14 @@ model Lesson {
   @@map("lessons")
 }
 
+// Access to one course or one PDF program, granted only by a verified payment
+// webhook (CLAUDE.md §5). Exactly one of courseId / pdfProgramId is set — a
+// CHECK constraint in the migration enforces it.
 model Purchase {
   id                   String          @id @default(cuid())
   userId               String          @map("user_id")
-  courseId             String          @map("course_id")
+  courseId             String?         @map("course_id")
+  pdfProgramId         String?         @map("pdf_program_id")
   // Paise when currency is INR, cents when USD.
   amountInSmallestUnit Int             @map("amount_in_smallest_unit")
   currency             Currency
@@ -122,13 +133,44 @@ model Purchase {
   updatedAt            DateTime        @updatedAt @map("updated_at")
 
   // Restrict: a purchase is a financial record and must outlive edits.
-  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
-  course Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  user       User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  course     Course?     @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  pdfProgram PdfProgram? @relation(fields: [pdfProgramId], references: [id], onDelete: Restrict)
 
-  // Serves ownsCourse(), the check behind every paid lesson.
+  // Serve ownsCourse() and ownsPdfProgram(), the checks behind paid content.
   @@index([userId, courseId, status])
+  @@index([userId, pdfProgramId, status])
   @@index([courseId])
+  @@index([pdfProgramId])
   @@map("purchases")
+}
+
+// One attempt to pay, created when the buyer clicks "Buy". The price is copied
+// from the database at that moment — never taken from the browser. The webhook
+// turns a CREATED order into PAID exactly once and creates the Purchase.
+model CheckoutOrder {
+  id                   String              @id @default(cuid())
+  userId               String              @map("user_id")
+  courseId             String?             @map("course_id")
+  pdfProgramId         String?             @map("pdf_program_id")
+  amountInSmallestUnit Int                 @map("amount_in_smallest_unit")
+  currency             Currency
+  provider             PaymentProvider
+  // Razorpay's order_… id; the webhook finds the order by it.
+  providerOrderId      String              @unique @map("provider_order_id")
+  status               CheckoutOrderStatus @default(CREATED)
+  createdAt            DateTime            @default(now()) @map("created_at")
+  updatedAt            DateTime            @updatedAt @map("updated_at")
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  // An unpaid order never blocks deleting a product; a paid one has a Purchase, which does.
+  course     Course?     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  pdfProgram PdfProgram? @relation(fields: [pdfProgramId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([courseId])
+  @@index([pdfProgramId])
+  @@map("checkout_orders")
 }
 
 model LessonProgress {
@@ -148,7 +190,7 @@ model LessonProgress {
   @@map("lesson_progress")
 }
 
-// A downloadable PDF program, bought once. Purchases link to it in Phase 4.
+// A downloadable PDF program, bought once.
 model PdfProgram {
   id               String   @id @default(cuid())
   slug             String   @unique
@@ -167,6 +209,9 @@ model PdfProgram {
   sortOrder        Int      @default(0) @map("sort_order")
   createdAt        DateTime @default(now()) @map("created_at")
   updatedAt        DateTime @updatedAt @map("updated_at")
+
+  purchases      Purchase[]
+  checkoutOrders CheckoutOrder[]
 
   // The public list shows published programs in admin-chosen order.
   @@index([isPublished, sortOrder])

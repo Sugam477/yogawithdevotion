@@ -148,6 +148,7 @@ export async function getStudentForAdmin(userId: string) {
           status: true,
           createdAt: true,
           course: { select: { id: true, title: true } },
+          pdfProgram: { select: { id: true, title: true } },
         },
       },
     },

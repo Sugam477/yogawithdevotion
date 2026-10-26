@@ -29,6 +29,10 @@ export const rateLimitRules = {
   forgotPasswordPerEmail: { action: "forgot-password:email", maximumHits: 3, windowSeconds: ONE_HOUR_IN_SECONDS },
   forgotPasswordPerIpAddress: { action: "forgot-password:ip", maximumHits: 10, windowSeconds: ONE_HOUR_IN_SECONDS },
   resetPasswordPerIpAddress: { action: "reset-password:ip", maximumHits: 10, windowSeconds: FIFTEEN_MINUTES_IN_SECONDS },
+  // Each checkout creates a Razorpay order; this stops anyone flooding the account with them.
+  checkoutPerUser: { action: "checkout:user", maximumHits: 10, windowSeconds: FIFTEEN_MINUTES_IN_SECONDS },
+  // Generous: Razorpay retries, and many real payments may land at once.
+  webhookPerIpAddress: { action: "webhook:ip", maximumHits: 600, windowSeconds: FIFTEEN_MINUTES_IN_SECONDS },
   // Changing a password checks the current one, so it is a guessing target too.
   changePasswordPerUser: { action: "change-password:user", maximumHits: 5, windowSeconds: FIFTEEN_MINUTES_IN_SECONDS },
 } satisfies Record<string, RateLimitRule>;
