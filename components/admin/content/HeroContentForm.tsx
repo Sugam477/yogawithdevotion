@@ -5,21 +5,9 @@ import { MediaField } from "@/components/admin/MediaField";
 import { StringListEditor } from "@/components/admin/StringListEditor";
 import { ALTERNATIVE_TEXT_HINT, EMPHASIS_HINT } from "@/components/admin/content/field-hints";
 import { useContentBlockEditor } from "@/components/admin/useContentBlockEditor";
-import { SelectField } from "@/components/ui/SelectField";
 import { TextAreaField } from "@/components/ui/TextAreaField";
 import { TextField } from "@/components/ui/TextField";
-import { HERO_VIDEO_ORIENTATIONS, type HeroVideoOrientation } from "@/lib/content/hero-video";
 import type { HeroContent } from "@/lib/validations/content";
-
-const videoOrientationLabels: Record<HeroVideoOrientation, string> = {
-  landscape: "Horizontal (wide) — fills the whole screen",
-  portrait: "Vertical (phone) — framed beside the text on computers",
-};
-
-const videoOrientationOptions = HERO_VIDEO_ORIENTATIONS.map((orientation) => ({
-  value: orientation,
-  label: videoOrientationLabels[orientation],
-}));
 
 type HeroContentFormProps = {
   initialValue: HeroContent;
@@ -69,22 +57,12 @@ export function HeroContentForm({ initialValue, isUploadEnabled }: HeroContentFo
           label="Video"
           name="videoSource"
           kind="video"
-          hint="A short, silent MP4 loop of 10–20 seconds, under 60 MB."
+          hint="A short, silent, horizontal MP4 loop of 10–20 seconds, under 60 MB."
+          verticalVideoNotice="This is a vertical (phone) video. It looks great on phones, but on computers only the middle part shows. For the best result, record the clip horizontally with space on one side for the text."
           value={value.videoSource}
           onChange={(videoSource) => updateValue({ videoSource })}
           isUploadEnabled={isUploadEnabled}
           errorMessages={getErrors("videoSource")}
-        />
-        <SelectField
-          label="Video shape"
-          name="videoOrientation"
-          options={videoOrientationOptions}
-          hint="On phones the video always fills the screen."
-          value={value.videoOrientation}
-          onChange={(event) =>
-            updateValue({ videoOrientation: event.target.value as HeroVideoOrientation })
-          }
-          errorMessages={getErrors("videoOrientation")}
         />
         <MediaField
           label="Still image (shown while the video loads)"

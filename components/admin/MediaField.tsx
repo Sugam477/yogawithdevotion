@@ -31,6 +31,8 @@ type MediaFieldProps = {
   isUploadEnabled: boolean;
   hint?: string;
   errorMessages?: string[];
+  /** Shown under a video preview that is taller than it is wide (a phone clip). */
+  verticalVideoNotice?: string;
 };
 
 /**
@@ -46,8 +48,11 @@ export function MediaField({
   isUploadEnabled,
   hint,
   errorMessages,
+  verticalVideoNotice,
 }: MediaFieldProps) {
   const [uploadState, setUploadState] = useState<UploadState>({ status: "idle" });
+  // Read from the preview itself once it loads, so no shape needs to be stored or chosen.
+  const [isVerticalVideo, setIsVerticalVideo] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const fieldId = useId();
 
@@ -113,7 +118,17 @@ export function MediaField({
               <Image src={value} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
             </div>
           ) : (
-            <video src={value} className="aspect-video w-full bg-cinema" muted loop playsInline controls />
+            <video
+              src={value}
+              className="aspect-video w-full bg-cinema"
+              muted
+              loop
+              playsInline
+              controls
+              onLoadedMetadata={(event) =>
+                setIsVerticalVideo(event.currentTarget.videoHeight > event.currentTarget.videoWidth)
+              }
+            />
           )}
         </div>
       ) : (
@@ -151,6 +166,12 @@ export function MediaField({
           </Button>
         )}
       </div>
+
+      {kind === "video" && value && isVerticalVideo && verticalVideoNotice && (
+        <p className="rounded-lg border border-saffron-line bg-saffron-soft px-4 py-3 text-sm text-saffron-ink">
+          {verticalVideoNotice}
+        </p>
+      )}
 
       <div id={statusId} aria-live="polite" className="text-sm">
         {isUploading && (
