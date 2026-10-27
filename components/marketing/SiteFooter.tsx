@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SocialLinks } from "@/components/marketing/SocialLinks";
 import { Wordmark } from "@/components/marketing/Wordmark";
 import { Container } from "@/components/ui/Container";
+import { LEGAL_DOCUMENTS, LEGAL_DOCUMENT_NAMES } from "@/lib/content/legal-documents";
 import {
   coursesLink,
   navigationLinks,
@@ -58,9 +59,22 @@ export async function SiteFooter() {
 
       <Container className="flex flex-col gap-3 border-t border-line py-6 text-sm text-faint sm:flex-row sm:justify-between">
         <p>© YogaWithDevotion. All rights reserved.</p>
-        <Link href="/sign-in" className="transition-colors hover:text-ink">
-          Sign in
-        </Link>
+        <nav aria-label="Legal">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {LEGAL_DOCUMENT_NAMES.map((documentName) => (
+              <li key={documentName}>
+                <Link href={LEGAL_DOCUMENTS[documentName].path} className="transition-colors hover:text-ink">
+                  {LEGAL_DOCUMENTS[documentName].title}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/sign-in" className="transition-colors hover:text-ink">
+                Sign in
+              </Link>
+            </li>
+          </ul>
+        </nav>
       </Container>
     </footer>
   );

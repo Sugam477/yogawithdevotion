@@ -5,8 +5,11 @@ import {
   defaultContactContent,
   defaultFaqContent,
   defaultHeroContent,
+  defaultPrivacyPolicyContent,
+  defaultRefundPolicyContent,
   defaultServicesContent,
   defaultStudioEssentialsContent,
+  defaultTermsContent,
   defaultTestimonialsContent,
   defaultTimetableContent,
   defaultWorkshopsContent,
@@ -18,6 +21,7 @@ import {
   type ContactContent,
   type FaqContent,
   type HeroContent,
+  type LegalDocumentContent,
   type ServicesContent,
   type StudioEssentialsContent,
   type TestimonialsContent,
@@ -27,6 +31,7 @@ import {
   contactContentSchema,
   faqContentSchema,
   heroContentSchema,
+  legalDocumentContentSchema,
   servicesContentSchema,
   studioEssentialsContentSchema,
   testimonialsContentSchema,
@@ -45,6 +50,9 @@ type ContentBlockValues = {
   "home.faq": FaqContent;
   "site.contact": ContactContent;
   "shop.essentials": StudioEssentialsContent;
+  "legal.privacy": LegalDocumentContent;
+  "legal.terms": LegalDocumentContent;
+  "legal.refunds": LegalDocumentContent;
 };
 
 export type ContentBlockKey = keyof ContentBlockValues;
@@ -79,6 +87,9 @@ export const contentBlockDefinitions: {
     schema: studioEssentialsContentSchema,
     defaultValue: defaultStudioEssentialsContent,
   },
+  "legal.privacy": { schema: legalDocumentContentSchema, defaultValue: defaultPrivacyPolicyContent },
+  "legal.terms": { schema: legalDocumentContentSchema, defaultValue: defaultTermsContent },
+  "legal.refunds": { schema: legalDocumentContentSchema, defaultValue: defaultRefundPolicyContent },
 };
 
 /** The definition for one key, typed to that key's value. */

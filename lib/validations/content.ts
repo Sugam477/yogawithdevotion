@@ -163,6 +163,16 @@ export const studioEssentialsContentSchema = z.object({
     .max(48),
 });
 
+/** A legal page: headed sections, each one or more paragraphs separated by blank lines. */
+export const legalDocumentContentSchema = z.object({
+  // Free text such as "27 October 2026", shown under the title.
+  lastUpdated: optionalText(40),
+  sections: z
+    .array(z.object({ heading: requiredText(120), body: requiredText(4000) }))
+    .min(1, "Add at least one section.")
+    .max(30),
+});
+
 export const faqContentSchema = z.object({
   items: z
     .array(z.object({ question: requiredText(160), answer: requiredText(1000) }))
@@ -194,5 +204,6 @@ export type WeeklyClass = TimetableContent["classes"][number];
 export type TestimonialsContent = z.infer<typeof testimonialsContentSchema>;
 export type StudioEssentialsContent = z.infer<typeof studioEssentialsContentSchema>;
 export type StudioEssential = StudioEssentialsContent["items"][number];
+export type LegalDocumentContent = z.infer<typeof legalDocumentContentSchema>;
 export type FaqContent = z.infer<typeof faqContentSchema>;
 export type ContactContent = z.infer<typeof contactContentSchema>;

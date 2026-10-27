@@ -89,6 +89,12 @@ export const salesPage: AdminPage = {
   description: "Money in: totals this month and every purchase.",
 };
 
+export const legalPagesPage: AdminPage = {
+  label: "Legal pages",
+  href: "/admin/legal",
+  description: "Privacy policy, terms and refund policy.",
+};
+
 export const adminOverviewPage: AdminPage = {
   label: "Overview",
   href: "/admin",

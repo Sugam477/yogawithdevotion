@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { LEGAL_DOCUMENTS, LEGAL_DOCUMENT_NAMES } from "@/lib/content/legal-documents";
 import { env } from "@/lib/env";
 import { getPublishedCourseSlugs } from "@/lib/queries/courses";
 import { getPublishedPdfProgramSlugs } from "@/lib/queries/pdf-programs";
@@ -25,6 +26,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     { url: toAbsoluteUrl("/pdf-programs"), changeFrequency: "weekly", priority: 0.8 },
     { url: toAbsoluteUrl("/studio-essentials"), changeFrequency: "monthly", priority: 0.5 },
+    ...LEGAL_DOCUMENT_NAMES.map((documentName) => ({
+      url: toAbsoluteUrl(LEGAL_DOCUMENTS[documentName].path),
+      changeFrequency: "yearly" as const,
+      priority: 0.2,
+    })),
     ...pdfPrograms.map((pdfProgram) => ({
       url: toAbsoluteUrl(`/pdf-programs/${pdfProgram.slug}`),
       lastModified: pdfProgram.updatedAt,

@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   contentEditorPages,
   coursesPage,
+  legalPagesPage,
   pdfProgramsPage,
   salesPage,
   schedulePage,
@@ -25,7 +26,7 @@ export default async function AdminHomePage() {
         viewOnSiteHref="/"
       />
       <ul className="grid gap-4 sm:grid-cols-2">
-        {[salesPage, studentsPage, schedulePage, pdfProgramsPage, coursesPage, studioEssentialsPage, ...contentEditorPages].map((page) => (
+        {[salesPage, studentsPage, schedulePage, pdfProgramsPage, coursesPage, studioEssentialsPage, legalPagesPage, ...contentEditorPages].map((page) => (
           <li key={page.href}>
             <Link
               href={page.href}

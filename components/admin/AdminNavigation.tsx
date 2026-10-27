@@ -6,6 +6,7 @@ import {
   adminOverviewPage,
   contentEditorPages,
   coursesPage,
+  legalPagesPage,
   pdfProgramsPage,
   salesPage,
   schedulePage,
@@ -52,6 +53,7 @@ export function AdminNavigation() {
         {renderLink(pdfProgramsPage)}
         {renderLink(coursesPage)}
         {renderLink(studioEssentialsPage)}
+        {renderLink(legalPagesPage)}
         <li className="hidden px-4 pb-1 pt-5 text-xs font-bold uppercase tracking-[0.18em] text-faint lg:block">
           Home page
         </li>

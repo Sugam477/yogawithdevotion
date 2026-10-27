@@ -169,7 +169,7 @@ At this point the whole app is complete on your machine.
 - [ ] Real photography replacing every placeholder
 - [ ] Real copy replacing every `[bracket]`
 - [ ] Analytics (Vercel Analytics or Plausible)
-- [ ] Privacy policy and terms
+- [ ] Privacy policy and terms *(built: `/privacy-policy`, `/terms`, `/refund-policy`, editable in Admin → Legal pages; starter drafts with [brackets] — she must fill in and review)*
 - [ ] Error monitoring (Sentry free tier)
 - [ ] Lighthouse: 90+ performance, 100 accessibility on public pages
 - [ ] **Security pass** — try to reach a paid lesson while logged out, as a
