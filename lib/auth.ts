@@ -49,7 +49,13 @@ const providers: Provider[] = [credentialsProvider];
 
 if (isGoogleSignInEnabled) {
   providers.push(
-    Google({ clientId: env.AUTH_GOOGLE_ID, clientSecret: env.AUTH_GOOGLE_SECRET }),
+    Google({
+      clientId: env.AUTH_GOOGLE_ID,
+      clientSecret: env.AUTH_GOOGLE_SECRET,
+      // Always show Google's account chooser, so a browser already signed in to
+      // Google (often the teacher's own) is never used without asking.
+      authorization: { params: { prompt: "select_account" } },
+    }),
   );
 }
 
