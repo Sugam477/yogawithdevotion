@@ -11,10 +11,13 @@ export function getWhatsappUrl(
 type SocialProfiles = { instagramUrl: string; youtubeUrl: string; facebookUrl: string };
 
 /** Her social profiles that are filled in, in display order. Shared by the contact section and footer. */
+export type SocialNetwork = "instagram" | "youtube" | "facebook";
+
 export function getSocialProfileLinks(profiles: SocialProfiles) {
-  return [
-    { label: "Instagram", href: profiles.instagramUrl },
-    { label: "YouTube", href: profiles.youtubeUrl },
-    { label: "Facebook", href: profiles.facebookUrl },
-  ].filter((link) => link.href !== "");
+  const links: { network: SocialNetwork; label: string; href: string }[] = [
+    { network: "instagram", label: "Instagram", href: profiles.instagramUrl },
+    { network: "youtube", label: "YouTube", href: profiles.youtubeUrl },
+    { network: "facebook", label: "Facebook", href: profiles.facebookUrl },
+  ];
+  return links.filter((link) => link.href !== "");
 }

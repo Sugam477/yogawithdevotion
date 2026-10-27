@@ -1,4 +1,6 @@
+import { Mail } from "lucide-react";
 import Link from "next/link";
+import { SocialLinks } from "@/components/marketing/SocialLinks";
 import { Wordmark } from "@/components/marketing/Wordmark";
 import { Container } from "@/components/ui/Container";
 import {
@@ -7,14 +9,12 @@ import {
   pdfProgramsLink,
   studioEssentialsLink,
 } from "@/lib/content/navigation";
-import { getSocialProfileLinks } from "@/lib/contact";
 import { getContentBlock } from "@/lib/queries/content-blocks";
 
 const footerLinkClassName = "text-muted transition-colors hover:text-ink";
 
 export async function SiteFooter() {
   const contact = await getContentBlock("site.contact");
-  const socialProfileLinks = getSocialProfileLinks(contact);
 
   return (
     <footer className="border-t border-line bg-bg">
@@ -42,17 +42,12 @@ export async function SiteFooter() {
 
         <div>
           <p className="mb-4 text-sm font-semibold text-ink">Connect</p>
+          <SocialLinks profiles={contact} className="mb-4" />
           <ul className="space-y-3">
-            {socialProfileLinks.map((link) => (
-              <li key={link.label}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer" className={footerLinkClassName}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
             {contact.email && (
               <li>
-                <a href={`mailto:${contact.email}`} className={`${footerLinkClassName} break-all`}>
+                <a href={`mailto:${contact.email}`} className={`${footerLinkClassName} inline-flex items-center gap-2 break-all`}>
+                  <Mail size={16} className="shrink-0" aria-hidden />
                   {contact.email}
                 </a>
               </li>

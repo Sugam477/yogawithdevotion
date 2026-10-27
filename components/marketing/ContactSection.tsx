@@ -1,4 +1,5 @@
 import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { SocialLinks } from "@/components/marketing/SocialLinks";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -40,25 +41,13 @@ export function ContactSection({ content }: ContactSectionProps) {
           )}
         </div>
 
-        <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-muted">
-          {socialProfileLinks.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-          {location && (
-            <li className="flex items-center gap-2">
-              <MapPin size={16} aria-hidden /> {location}
-            </li>
-          )}
-        </ul>
+        {location && (
+          <p className="mt-8 flex items-center justify-center gap-2 text-muted">
+            <MapPin size={16} aria-hidden /> {location}
+          </p>
+        )}
+
+        <SocialLinks profiles={content} className="mt-6 justify-center" />
 
         {!hasAnyContactDetail && (
           <p className="text-sm text-faint">Contact details coming soon.</p>
