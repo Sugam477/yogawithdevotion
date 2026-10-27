@@ -49,16 +49,18 @@ enum EventKind {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  name         String?
+  id                String    @id @default(cuid())
+  email             String    @unique
+  name              String?
   // Null for accounts that only ever signed in with Google.
-  passwordHash String?  @map("password_hash")
+  passwordHash      String?   @map("password_hash")
   // Read from here on every request — never trusted from the session token.
-  role         Role     @default(STUDENT)
-  whatsapp     String?
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  role              Role      @default(STUDENT)
+  // Sessions that signed in before this are no longer accepted (lib/entitlements.ts).
+  passwordChangedAt DateTime? @map("password_changed_at")
+  whatsapp          String?
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
 
   purchases           Purchase[]
   checkoutOrders      CheckoutOrder[]

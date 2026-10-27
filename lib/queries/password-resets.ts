@@ -34,7 +34,11 @@ export async function redeemPasswordResetToken(tokenHash: string, newPasswordHas
     });
     if (count !== 1) return false;
 
-    await transaction.user.update({ where: { id: token.userId }, data: { passwordHash: newPasswordHash } });
+    // Signs out every device: sessions from before this change stop working.
+    await transaction.user.update({
+      where: { id: token.userId },
+      data: { passwordHash: newPasswordHash, passwordChangedAt: new Date() },
+    });
     // Any other links still waiting in the inbox stop working too.
     await transaction.passwordResetToken.deleteMany({ where: { userId: token.userId, usedAt: null } });
     return true;

@@ -5,7 +5,7 @@ import { auth } from "@/lib/auth";
 import { getLessonAccessFields } from "@/lib/queries/lessons";
 import { getPdfProgramFileFields } from "@/lib/queries/pdf-programs";
 import { hasCompletedCoursePurchase, hasCompletedPdfProgramPurchase } from "@/lib/queries/purchases";
-import { getUserById } from "@/lib/queries/users";
+import { getSessionUserById, getUserById } from "@/lib/queries/users";
 
 /*
  * Every access decision in the app lives in this file. If an access check
@@ -33,7 +33,13 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const userId = session?.user?.id;
   if (!userId) return null;
   // A deleted user's cookie stays valid until it expires; this returns null for them.
-  return getUserById(userId);
+  const user = await getSessionUserById(userId);
+  if (!user) return null;
+  // A password change signs out every session that signed in before it, so a
+  // stolen session dies when the owner resets their password.
+  const { passwordChangedAt, ...currentUser } = user;
+  if (passwordChangedAt && (session?.signedInAt ?? 0) < passwordChangedAt.getTime()) return null;
+  return currentUser;
 });
 
 export function isAdmin(user: CurrentUser): boolean {

@@ -71,6 +71,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return true;
     },
     async jwt({ token, account, profile }) {
+      // Stamped once, at sign-in. Not the JWT's own `iat`, which is renewed every
+      // time the cookie is refreshed and so can't tell an old session from a new one.
+      if (account) token.signedInAt = Date.now();
       // Runs with `account` only at the moment of sign-in. For Google, swap
       // Google's subject ID for our own user ID so every session holds the same thing.
       if (account?.provider === "google" && profile?.email) {

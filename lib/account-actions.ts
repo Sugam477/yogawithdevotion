@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { signIn } from "@/lib/auth";
 import { INVALID_FORM_MESSAGE, readTextFields, type AdminFormState } from "@/lib/admin-forms";
 import { requireSignedInUser } from "@/lib/entitlements";
 import { hashPassword, isPasswordCorrect } from "@/lib/password";
@@ -70,5 +71,12 @@ export async function changePasswordAction(
   }
 
   await updateUserPasswordHash(user.id, await hashPassword(parsedPasswords.data.newPassword));
+  // The change signs out every session, this one included; sign this device
+  // back in with the new password so only the other devices are logged out.
+  await signIn("credentials", {
+    email: user.email,
+    password: parsedPasswords.data.newPassword,
+    redirect: false,
+  });
   return { status: "saved" };
 }

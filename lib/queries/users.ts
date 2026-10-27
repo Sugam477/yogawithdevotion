@@ -19,6 +19,14 @@ export async function getUserById(userId: string) {
   });
 }
 
+/** For checking the session only: includes when the password last changed. */
+export async function getSessionUserById(userId: string) {
+  return db.user.findUnique({
+    where: { id: userId },
+    select: { ...currentUserFields, passwordChangedAt: true },
+  });
+}
+
 export async function getUserByEmail(email: string) {
   return db.user.findUnique({
     where: { email },
@@ -88,7 +96,7 @@ export async function updateUserProfile(userId: string, profile: { name: string;
 }
 
 export async function updateUserPasswordHash(userId: string, passwordHash: string) {
-  await db.user.update({ where: { id: userId }, data: { passwordHash } });
+  await db.user.update({ where: { id: userId }, data: { passwordHash, passwordChangedAt: new Date() } });
 }
 
 /** Newest first. `searchText` matches part of the name or email, ignoring case. */

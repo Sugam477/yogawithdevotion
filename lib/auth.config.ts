@@ -1,5 +1,12 @@
 import type { NextAuthConfig } from "next-auth";
 
+declare module "next-auth" {
+  interface Session {
+    /** When this session signed in, in milliseconds. Compared with the user's passwordChangedAt. */
+    signedInAt?: number;
+  }
+}
+
 /**
  * The part of the Auth.js config that never touches the database, so proxy.ts
  * can decode the session cookie without loading Prisma. Providers and the
@@ -19,6 +26,7 @@ export const authConfig = {
   callbacks: {
     session({ session, token }) {
       if (token.sub) session.user.id = token.sub;
+      if (typeof token.signedInAt === "number") session.signedInAt = token.signedInAt;
       return session;
     },
   },
