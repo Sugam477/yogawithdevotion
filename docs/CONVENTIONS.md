@@ -130,6 +130,23 @@ you cannot leak what you never loaded.
 
 ---
 
+### Editable page copy (content blocks)
+
+Admin-editable copy lives in the `content_blocks` table, one JSON row per block.
+To add a block:
+
+1. Add a Zod schema in `lib/validations/content.ts`
+2. Add a default in `lib/content/defaults.ts` — what shows until the admin first saves
+3. Register it in `lib/content/blocks.ts`
+4. Read it with `getContentBlock("key")` — cached with `"use cache"`, so pages stay static
+5. Add an editor form in `components/admin/content/` and a page under `app/(admin)/admin/content/`
+
+Saving goes through `saveContentBlockAction` (`lib/content-actions.ts`): admin
+check → schema validation → upsert → `updateTag`, so the site updates at once.
+In headlines, `*word*` renders in italics via `<EmphasisText>`.
+
+---
+
 ## 2. Entitlements — the most important file in the repo
 
 Every access decision lives in `lib/entitlements.ts`. Nowhere else.
@@ -566,3 +583,49 @@ export function Card({ className, ...divProps }: ComponentProps<"div">) {
    merely renders markup.
 5. **Data in, markup out.** Components do not fetch, check entitlements, or
    format money themselves — the page does that and passes plain props down.
+
+---
+
+## 15. Media uploads
+
+Photos and short marketing videos go to Cloudflare R2 — never course videos,
+which belong on Bunny Stream.
+
+1. The admin picks a file in `<MediaField>`
+2. `createMediaUploadAction` checks admin, file type and size, and returns a
+   presigned PUT URL (5-minute lifetime, type and length signed)
+3. The browser uploads **directly to storage** — bytes never pass through the app
+4. The field stores the public URL; saving the form stores it in the database
+
+Media fields only accept uploaded URLs or `/public` paths: `next/image` serves
+only hosts listed in `next.config.ts`, so a pasted link from another site would
+break the page.
+
+**Locally:** `npm run db:up && npm run storage:setup` starts SeaweedFS (an
+S3-compatible R2 stand-in — MinIO no longer publishes images) and creates the
+bucket. The local values in `.env.example` work as-is.
+
+**Production R2:** create the bucket, enable public access (r2.dev or a custom
+domain → `R2_PUBLIC_URL`), create an API token, and add this CORS rule:
+
+```json
+[{ "AllowedOrigins": ["https://your-domain"], "AllowedMethods": ["PUT", "GET"],
+   "AllowedHeaders": ["content-type", "cache-control"], "MaxAgeSeconds": 3600 }]
+```
+
+### Private files (paid PDFs)
+
+PDFs go to a **second bucket with public access off** (`R2_PRIVATE_BUCKET_NAME`).
+`<PdfFileField>` uploads straight to it, and the database keeps only the storage
+key — never a URL. Saving checks the file really exists in storage before
+accepting it. A download goes through `/api/pdf-programs/[id]/download`, which
+asks `canDownloadPdfProgram` in `lib/entitlements.ts` and only then redirects to
+a five-minute signed link. Public queries never select `fileStorageKey`.
+
+Locally, `docker/seaweedfs/s3.json` lets anonymous visitors read only the
+`media` bucket. In production, simply never enable public access on the
+private bucket; give it the same CORS rule (PUT only is enough).
+
+Replaced or removed files are not deleted from the bucket yet; a cleanup job
+can come later — storage at this scale costs almost nothing.
+

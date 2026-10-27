@@ -4,12 +4,8 @@ import { Wordmark } from "@/components/marketing/Wordmark";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { navigationLinks, type NavigationLink } from "@/lib/content/home";
-
-const headerCallToAction: NavigationLink = {
-  label: "Start your practice",
-  href: "#offerings",
-};
+import { bookSessionLink } from "@/lib/booking";
+import { navigationLinks } from "@/lib/content/navigation";
 
 export function SiteHeader() {
   return (
@@ -17,8 +13,8 @@ export function SiteHeader() {
       <Container className="relative flex h-18 items-center justify-between gap-6">
         <Wordmark />
 
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-8">
+        <nav aria-label="Main" className="hidden xl:block">
+          <ul className="flex items-center gap-7">
             {navigationLinks.map((link) => (
               <li key={link.href}>
                 <Link
@@ -36,15 +32,15 @@ export function SiteHeader() {
           <ThemeToggle />
           <div className="hidden md:block">
             <ButtonLink
-              href={headerCallToAction.href}
+              href={bookSessionLink.href}
               className="px-5 py-2.5 text-sm"
             >
-              {headerCallToAction.label}
+              {bookSessionLink.label}
             </ButtonLink>
           </div>
           <MobileNavigation
             links={navigationLinks}
-            callToAction={headerCallToAction}
+            callToAction={bookSessionLink}
           />
         </div>
       </Container>

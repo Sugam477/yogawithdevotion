@@ -1,44 +1,11 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useSyncExternalStore } from "react";
 import { THEME_ATTRIBUTE, THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
-
-const DARK_SCHEME_QUERY = "(prefers-color-scheme: dark)";
-
-function getActiveTheme(): Theme {
-  const chosenTheme = document.documentElement.getAttribute(THEME_ATTRIBUTE);
-  if (chosenTheme === "light" || chosenTheme === "dark") return chosenTheme;
-  return window.matchMedia(DARK_SCHEME_QUERY).matches ? "dark" : "light";
-}
-
-// The server cannot know the theme, so it renders the placeholder.
-function getServerTheme(): Theme | null {
-  return null;
-}
-
-/** Re-renders when the attribute changes or, with no saved choice, the OS theme does. */
-function subscribeToThemeChanges(onThemeChange: () => void) {
-  const attributeObserver = new MutationObserver(onThemeChange);
-  attributeObserver.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: [THEME_ATTRIBUTE],
-  });
-  const darkSchemeQuery = window.matchMedia(DARK_SCHEME_QUERY);
-  darkSchemeQuery.addEventListener("change", onThemeChange);
-
-  return () => {
-    attributeObserver.disconnect();
-    darkSchemeQuery.removeEventListener("change", onThemeChange);
-  };
-}
+import { useActiveTheme } from "@/lib/use-active-theme";
 
 export function ThemeToggle() {
-  const activeTheme = useSyncExternalStore(
-    subscribeToThemeChanges,
-    getActiveTheme,
-    getServerTheme,
-  );
+  const activeTheme = useActiveTheme();
 
   function handleThemeToggle() {
     const nextTheme: Theme = activeTheme === "dark" ? "light" : "dark";

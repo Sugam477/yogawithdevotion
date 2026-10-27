@@ -1,41 +1,80 @@
+import { Mail } from "lucide-react";
 import Link from "next/link";
+import { SocialLinks } from "@/components/marketing/SocialLinks";
 import { Wordmark } from "@/components/marketing/Wordmark";
 import { Container } from "@/components/ui/Container";
-import { navigationLinks } from "@/lib/content/home";
+import { LEGAL_DOCUMENTS, LEGAL_DOCUMENT_NAMES } from "@/lib/content/legal-documents";
+import {
+  coursesLink,
+  navigationLinks,
+  pdfProgramsLink,
+  studioEssentialsLink,
+} from "@/lib/content/navigation";
+import { getContentBlock } from "@/lib/queries/content-blocks";
 
-export function SiteFooter() {
+const footerLinkClassName = "text-muted transition-colors hover:text-ink";
+
+export async function SiteFooter() {
+  const contact = await getContentBlock("site.contact");
+
   return (
-    <footer className="border-t border-line bg-sand">
-      <Container className="grid gap-12 py-16 md:grid-cols-[2fr_1fr]">
+    <footer className="border-t border-line bg-bg">
+      <Container className="grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr]">
         <div className="max-w-sm">
           <Wordmark />
           <p className="mt-4 leading-relaxed text-muted">
-            Yoga and sound healing, taught with devotion. Online, from India, for
-            students everywhere.
+            Yoga, Mat Pilates, breathwork and sound healing — taught with
+            devotion.
           </p>
         </div>
 
         <nav aria-label="Footer">
           <p className="mb-4 text-sm font-semibold text-ink">Explore</p>
           <ul className="space-y-3">
-            {navigationLinks.map((link) => (
+            {[...navigationLinks, coursesLink, pdfProgramsLink, studioEssentialsLink].map((link) => (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-muted transition-colors hover:text-ink"
-                >
+                <Link href={link.href} className={footerLinkClassName}>
                   {link.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
+
+        <div>
+          <p className="mb-4 text-sm font-semibold text-ink">Connect</p>
+          <SocialLinks profiles={contact} className="mb-4" />
+          <ul className="space-y-3">
+            {contact.email && (
+              <li>
+                <a href={`mailto:${contact.email}`} className={`${footerLinkClassName} inline-flex items-center gap-2 break-all`}>
+                  <Mail size={16} className="shrink-0" aria-hidden />
+                  {contact.email}
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
       </Container>
 
-      <Container className="border-t border-line py-6">
-        <p className="text-sm text-faint">
-          © YogaWithDevotion. All rights reserved.
-        </p>
+      <Container className="flex flex-col gap-3 border-t border-line py-6 text-sm text-faint sm:flex-row sm:justify-between">
+        <p>© YogaWithDevotion. All rights reserved.</p>
+        <nav aria-label="Legal">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {LEGAL_DOCUMENT_NAMES.map((documentName) => (
+              <li key={documentName}>
+                <Link href={LEGAL_DOCUMENTS[documentName].path} className="transition-colors hover:text-ink">
+                  {LEGAL_DOCUMENTS[documentName].title}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/sign-in" className="transition-colors hover:text-ink">
+                Sign in
+              </Link>
+            </li>
+          </ul>
+        </nav>
       </Container>
     </footer>
   );

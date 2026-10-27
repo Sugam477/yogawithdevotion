@@ -1,0 +1,23 @@
+const DEFAULT_WHATSAPP_MESSAGE = "Hello! I would like to know more about your sessions.";
+
+/** wa.me opens WhatsApp on phones and WhatsApp Web on desktop, with the message pre-filled. */
+export function getWhatsappUrl(
+  whatsappNumber: string,
+  message: string = DEFAULT_WHATSAPP_MESSAGE,
+): string {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+type SocialProfiles = { instagramUrl: string; youtubeUrl: string; facebookUrl: string };
+
+/** Her social profiles that are filled in, in display order. Shared by the contact section and footer. */
+export type SocialNetwork = "instagram" | "youtube" | "facebook";
+
+export function getSocialProfileLinks(profiles: SocialProfiles) {
+  const links: { network: SocialNetwork; label: string; href: string }[] = [
+    { network: "instagram", label: "Instagram", href: profiles.instagramUrl },
+    { network: "youtube", label: "YouTube", href: profiles.youtubeUrl },
+    { network: "facebook", label: "Facebook", href: profiles.facebookUrl },
+  ];
+  return links.filter((link) => link.href !== "");
+}

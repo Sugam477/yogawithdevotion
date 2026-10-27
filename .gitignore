@@ -44,3 +44,6 @@ next-env.d.ts
 
 # editor extensions
 .groupedtimelineinclude
+
+# prisma — generated on install (postinstall) and on every migrate
+/generated

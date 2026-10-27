@@ -10,7 +10,7 @@ knows where things stand.
 "written". Verified means: `npm run build` passes, it works in the browser,
 checked in light and dark mode, and at 390px width.
 
-**Status:** Phase 1 — in progress
+**Status:** Phases 1–3 in progress (see Progress table)
 **Last updated:** 2026-10-22
 
 ---
@@ -19,7 +19,7 @@ checked in light and dark mode, and at 390px width.
 
 These block or reshape later phases. Settle them first.
 
-- [ ] **Admin panel: Payload CMS or hand-built?** (±2–3 weeks) — see `ARCHITECTURE_PLAN.md` §4
+- [x] **Admin panel: hand-built** (decided 2026-10-22). Payload would duplicate the Prisma models and Auth.js login already built in Phase 1.
 - [ ] **Hosting: Vercel ($20/mo) or Lightsail ($7/mo + setup)?** *(needed only by Phase 6)*
 - [ ] Instructor name, bio, credentials, photos
 - [ ] The first 3 course titles, their lesson lists, and prices
@@ -37,17 +37,19 @@ These block or reshape later phases. Settle them first.
 - [x] `create-next-app` — App Router, TypeScript, Tailwind
 - [x] Add `CLAUDE.md`, `.cursorrules`, `/docs` to the repo
 - [x] Git repo pushed to GitHub (private)
-- [ ] Design tokens in `globals.css`, `next-themes` wired up
-- [ ] Fonts via `next/font` (Instrument Serif + Figtree)
-- [ ] Neon dev database (or local Postgres), `DATABASE_URL` in `.env.local`
-- [ ] `.env.example` listing every variable, no real values
-- [ ] Prisma schema: `User`, `Course`, `Lesson`, `Purchase`, `LessonProgress`, `ContentBlock`
-- [ ] First migration run
-- [ ] Auth.js v5 — credentials + Google, `role` on the user
-- [ ] `lib/entitlements.ts` with `getCurrentUser`, `requireAdmin`, `ownsCourse`, `canWatchLesson`
-- [ ] Middleware redirecting `(student)` and `(admin)`
-- [ ] `lib/env.ts` validating env vars with Zod
-- [ ] Light/dark toggle working end to end
+- [x] Design tokens in `globals.css`, theme via inline script (no `next-themes` — see `CONVENTIONS.md` §11)
+- [x] Fonts via `next/font` (Instrument Serif + Figtree)
+- [x] Local Postgres via `compose.yaml` (`npm run db:up`), `DATABASE_URL` in `.env.local`
+- [x] `.env.example` listing every variable, no real values
+- [x] Prisma schema: `User`, `Course`, `Lesson`, `Purchase`, `LessonProgress`, `ContentBlock`
+- [x] First migration run (`prisma/migrations/…_init`)
+- [x] Auth.js v5 — credentials sign-up / sign-in / sign-out, `role` on the user, read from the DB per request
+- [ ] Auth.js v5 — Google sign-in *(code is in; needs `AUTH_GOOGLE_ID`/`AUTH_GOOGLE_SECRET` to test)*
+- [x] `lib/entitlements.ts` with `getCurrentUser`, `requireAdmin`, `ownsCourse`, `canWatchLesson` *(`canWatchLesson` gets its real test in Phase 5, once lessons exist)*
+- [x] `proxy.ts` (Next 16's name for middleware) redirecting signed-out visitors from `/my-practice` and `/admin`
+- [x] `lib/env.ts` validating env vars with Zod — a bad value fails `dev` and `build`
+- [x] Rate limiting on sign-in (10 per email, 30 per IP / 15 min) and sign-up (5 per IP / hour), shared in Postgres — `lib/rate-limit.ts`. Verified by scripted attempts against `npm start`.
+- [x] Light/dark toggle working end to end
 
 **Done when:** on `localhost`, you can sign up, sign in, and an admin sees `/admin` while a student is redirected away.
 
@@ -57,18 +59,36 @@ These block or reshape later phases. Settle them first.
 
 *Goal: the marketing site, reading real data, indexable.*
 
-- [ ] `components/ui`: Button, Input, Card, Badge, Dialog, Tabs
-- [ ] Shared layout: header (with theme toggle), footer, mobile nav
-- [ ] Landing page — hero with video background, all sections from the mockup
-- [ ] Course library — grid, filters, cards from the database
-- [ ] Course detail — curriculum with preview/locked states, purchase card
-- [ ] PDF programs + studio essentials (with affiliate disclosure)
-- [ ] Sign in / create account screens
-- [ ] `ContentBlock` powering editable hero and FAQ copy
-- [ ] `generateMetadata` on every public page
-- [ ] `sitemap.ts`, `robots.ts`, JSON-LD on course pages
-- [ ] `loading.tsx` and `error.tsx` per route group
-- [ ] Checked at 390px and in both themes
+*The public service site can go live on its own before courses exist — courses,
+student area and payments (Phases 4+) are added later without reworking it.*
+
+- [ ] `components/ui`: Button, Input, Card, Badge, Dialog, Tabs *(Button, Card, TextField/TextAreaField/SelectField done; Badge, Dialog, Tabs when first needed)*
+- [x] Shared layout: header (with theme toggle), footer, mobile nav
+- [x] Landing page — hero with video background, then (her structure, agreed 2026-10-22):
+      services (Yoga, Mat Pilates, Sound healing, Workshops & retreats) → about her →
+      approach → workshops & retreats → testimonials (genuine only) → FAQ → contact (WhatsApp first)
+- [x] Menu: About me · Yoga · Mat Pilates · Sound healing · Workshops & retreats · Contact + "Book a session"
+- [ ] Her real content: hero video + poster, portrait, bio, qualifications, testimonials, WhatsApp/email/Instagram/YouTube
+- [ ] Course library — grid, filters, cards from the database *(built: `/courses`, paginated; filters wait until there are enough courses to need them)*
+- [ ] Course detail — curriculum with preview/locked states, purchase card *(built: `/courses/[slug]`; never loads videoId; "Enquire to join" until Phase 4)*
+- [ ] PDF programs + studio essentials (with affiliate disclosure) *(PDF programs built: `/pdf-programs` + detail pages with Product JSON-LD, "Enquire to buy" until Phase 4. Studio essentials built: `/admin/studio-essentials` → `/studio-essentials`, disclosure above links, `rel="sponsored"`)*
+- [x] Sign in / create account screens
+- [x] `ContentBlock` powering all home page copy and contact details (`lib/content/blocks.ts`)
+- [ ] `generateMetadata` on every public page *(home page done; repeat for each new public page)*
+- [x] `sitemap.ts`, `robots.ts`
+- [ ] **UI polish** (before launch):
+  - [ ] Booking calendar look — Cal.com embed (`BookingCalendar`) shows a dark frame in light mode
+  - [ ] Branded emails — receipt and password reset are plain text/HTML today (`lib/receipts.ts`, `lib/password-reset-actions.ts`)
+  - [ ] Logo and favicon — still the default Next.js icon (`app/favicon.ico`)
+  - [ ] Every page checked at 390px and in dark mode in a real browser
+  - [ ] Default share image (WhatsApp/Instagram preview) for when no hero poster is uploaded
+  - [ ] Course library filters — once there are enough courses to need them
+  - [ ] Currency switch on prices (₹ for India, $ abroad) — with international payments
+  - [ ] Paid 1:1 sessions — booking + payment in one flow (decide Cal.com + Stripe vs our own Razorpay checkout)
+  - [x] Google "G" logo on the Continue with Google button
+- [ ] JSON-LD on course pages *(built: Course with offers + CourseInstance; tick after Google Rich Results Test in Phase 6)*
+- [x] `loading.tsx` and `error.tsx` per route group, plus `not-found.tsx`
+- [x] Checked at 390px and in both themes *(every page built so far)*
 
 **Done when:** the full public site works locally on real database data, and a Lighthouse run against `npm run build && npm start` scores well.
 
@@ -80,16 +100,17 @@ These block or reshape later phases. Settle them first.
 while you build the rest — and real content exposes design problems that
 placeholder text hides.*
 
-- [ ] Admin shell — sidebar, role-guarded layout
-- [ ] Courses: list, create, edit, publish/unpublish, reorder
-- [ ] Lessons: create, edit, reorder, mark as free preview
+- [x] Admin shell — sidebar, role-guarded layout
+- [x] Courses: list (paginated), create, edit, publish/unpublish, reorder, delete (blocked once bought)
+- [x] Lessons: create, edit, reorder, mark as free preview, delete
 - [ ] **Video upload to Bunny** with progress and replace
-- [ ] Pricing editor (INR + USD, compare-at price)
-- [ ] PDF upload to R2 and product management
-- [ ] Content blocks editor — hero copy, FAQs, testimonials
-- [ ] Workshops and live class schedule
-- [ ] Students list with purchase history
-- [ ] `revalidatePath` after every edit so public pages update
+- [x] Pricing editor (INR + USD, compare-at price) — stored as paise/cents via `lib/money.ts`
+- [ ] PDF upload to R2 and product management *(built: `/admin/pdf-programs`, private bucket, signed admin downloads; tick after a browser check)*
+- [x] Content blocks editor — hero, services, about, approach, workshops, testimonials, FAQ, contact details
+- [ ] Admin sales page *(built: `/admin/sales` — month and all-time totals, every purchase)*
+- [ ] Workshops and live class schedule *(built: dated events at `/admin/schedule` → "Upcoming"; weekly classes at `/admin/content/timetable` → "Weekly classes"; tick after a browser check)*
+- [ ] Students list with purchase history *(built: `/admin/students` with search + `/admin/students/[id]`; tick after a browser check)*
+- [ ] Public pages update after every edit *(content blocks done via `updateTag`; repeat for courses, lessons, pricing)*
 
 **Done when:** locally, a complete course can be added with video and appears on the public pages without touching code.
 
@@ -100,13 +121,13 @@ placeholder text hides.*
 *Use test-mode keys only. Webhooks reach `localhost` through the Stripe CLI
 (`stripe listen`) and a tunnel (ngrok / cloudflared) for Razorpay.*
 
-- [ ] Razorpay checkout (India)
+- [ ] Razorpay checkout (India) *(built: `BuyButton` → `startCheckoutAction` → Razorpay order at the DB price; INR only for now. Tick after a real test-mode payment in the browser via a tunnel)*
 - [ ] Stripe checkout (international)
-- [ ] `/api/webhooks/razorpay` — signature verified, idempotent
+- [ ] `/api/webhooks/razorpay` — signature verified, idempotent *(built and tested with signed payloads: forged → 401, wrong amount → no access, replay → no duplicate)*
 - [ ] `/api/webhooks/stripe` — signature verified, idempotent
-- [ ] Purchase written by webhook only
-- [ ] Receipt email via Resend
-- [ ] Order confirmation page
+- [ ] Purchase written by webhook only *(built: `fulfilCheckoutOrder`, one transaction; courses and PDF programs)*
+- [ ] Receipt email via Resend *(built: sent once from the webhook via `after()`; logged instead until `RESEND_API_KEY` is set)*
+- [ ] Order confirmation page *(built: `/my-practice/orders/[id]`, waits for the webhook)*
 - [ ] Currency switch (INR/USD) on pricing
 - [ ] Coupon codes *(optional — cut if time is short)*
 - [ ] Tested with real test-mode payments end to end
@@ -117,14 +138,14 @@ placeholder text hides.*
 
 ## Phase 5 — Student area
 
-- [ ] Dashboard — continue watching, my courses with progress
-- [ ] Lesson player with playlist (completed / playing / locked)
-- [ ] **Signed Bunny URLs, generated per request after the entitlement check**
-- [ ] Progress tracking and resume
-- [ ] Mark lesson complete
-- [ ] Downloads (purchased PDFs)
-- [ ] Account page — change password, purchase history
-- [ ] Password reset via Resend
+- [ ] Dashboard — continue watching, my courses with progress *(built: `/my-practice`; tested with a seeded purchase)*
+- [ ] Lesson player with playlist (completed / playing / locked) *(built: `/my-practice/courses/[slug]/[lessonId]`; shows "video coming soon" until Bunny is set up)*
+- [ ] **Signed Bunny URLs, generated per request after the entitlement check** *(code in `lib/video.ts`, 10-min embed tokens; verify with a real Bunny library)*
+- [ ] Progress tracking and resume *(built: last-opened lesson → "Continue where you left off"; in-video position waits for Bunny)*
+- [ ] Mark lesson complete *(built; only for lessons the student may watch)*
+- [ ] Downloads (purchased PDFs) *(built: My practice → My PDF programs; `canDownloadPdfProgram` allows buyers)*
+- [ ] Account page — change password, purchase history *(built: `/my-practice/account` — name, WhatsApp, change password (rate-limited); purchase history waits for Phase 4)*
+- [ ] Password reset via Resend *(built: `/forgot-password` → one-time 30-min link → `/reset-password`; hashed tokens, rate-limited, no account enumeration. Locally the email prints in the `npm run dev` terminal; needs `RESEND_API_KEY` + `EMAIL_FROM` to really send)*
 
 **Done when:** locally, a buyer can watch everything they bought, and nothing they didn't.
 At this point the whole app is complete on your machine.
@@ -148,7 +169,7 @@ At this point the whole app is complete on your machine.
 - [ ] Real photography replacing every placeholder
 - [ ] Real copy replacing every `[bracket]`
 - [ ] Analytics (Vercel Analytics or Plausible)
-- [ ] Privacy policy and terms
+- [ ] Privacy policy and terms *(built: `/privacy-policy`, `/terms`, `/refund-policy`, editable in Admin → Legal pages; starter drafts with [brackets] — she must fill in and review)*
 - [ ] Error monitoring (Sentry free tier)
 - [ ] Lighthouse: 90+ performance, 100 accessibility on public pages
 - [ ] **Security pass** — try to reach a paid lesson while logged out, as a
@@ -176,10 +197,10 @@ At this point the whole app is complete on your machine.
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0 — Decisions | ⬜ Not started | |
-| 1 — Foundation | 🟡 In progress | Next.js + docs + GitHub done |
-| 2 — Public site | ⬜ Not started | |
-| 3 — Admin | ⬜ Not started | |
+| 0 — Decisions | 🟡 In progress | Admin: hand-built. Hosting, domain, refund policy still open |
+| 1 — Foundation | 🟡 In progress | All done except Google sign-in (needs OAuth keys) |
+| 2 — Public site | 🟡 In progress | Service home page done on DB content; waiting on her photos/video/copy; course pages later |
+| 3 — Admin | 🟡 In progress | Content, courses, lessons, pricing, media uploads done. Bunny video upload (needs account), PDFs, workshops schedule, students list next |
 | 4 — Payments | ⬜ Not started | |
 | 5 — Student area | ⬜ Not started | |
 | 6 — Deploy & launch | ⬜ Not started | First production deploy |

@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YogaWithDevotion
 
-## Getting Started
+Yoga and sound-healing platform: on-demand video courses, PDF programs and live sessions.
+Next.js (App Router) + TypeScript + Tailwind + Prisma/PostgreSQL + Auth.js.
 
-First, run the development server:
+Read [`CLAUDE.md`](CLAUDE.md) before writing code. Progress lives in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
+## Run it locally
+
+You need Node 20+ and Docker.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install                  # also generates the Prisma client
+cp .env.example .env.local   # then set AUTH_SECRET: openssl rand -base64 32
+npm run db:up                # starts Postgres from compose.yaml
+npm run db:migrate           # creates the tables
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Make yourself an admin
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create an account at `/create-account`, then:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+docker exec yogawithdevotion_postgres psql -U yoga -d yogawithdevotion \
+  -c "update users set role = 'ADMIN' where email = 'you@example.com'"
+```
 
-## Learn More
+Role is read from the database on every request, so `/admin` opens straight away, with no need to sign in again.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build. Must pass before every commit |
+| `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
+| `npm run db:up` | Start local Postgres (Docker) |
+| `npm run db:migrate` | Apply schema changes and create a migration |
+| `npm run db:studio` | Browse the database in Prisma Studio |

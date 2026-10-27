@@ -1,29 +1,131 @@
 import type { Metadata } from "next";
+import { AboutSection } from "@/components/marketing/AboutSection";
 import { ApproachSection } from "@/components/marketing/ApproachSection";
+import { BookingSection } from "@/components/marketing/BookingSection";
+import { ContactSection } from "@/components/marketing/ContactSection";
+import { FaqSection } from "@/components/marketing/FaqSection";
 import { HeroSection } from "@/components/marketing/HeroSection";
-import { InvitationBand } from "@/components/marketing/InvitationBand";
-import { OfferingsSection } from "@/components/marketing/OfferingsSection";
-import { StepsSection } from "@/components/marketing/StepsSection";
+import { ServicesSection } from "@/components/marketing/ServicesSection";
+import { TestimonialsSection } from "@/components/marketing/TestimonialsSection";
 import {
-  heroAssurances,
-  offerings,
-  principles,
-  steps,
-} from "@/lib/content/home";
+  UpcomingEventsSection,
+  type UpcomingEventCard,
+} from "@/components/marketing/UpcomingEventsSection";
+import { WeeklyClassesSection } from "@/components/marketing/WeeklyClassesSection";
+import { WorkshopsSection } from "@/components/marketing/WorkshopsSection";
+import { bookSessionLink, calUsername } from "@/lib/booking";
+import { contactLink } from "@/lib/content/navigation";
+import { eventKindLabels, formatEventDates } from "@/lib/events";
+import { formatInr, formatUsd } from "@/lib/money";
+import { getContentBlock } from "@/lib/queries/content-blocks";
+import { getUpcomingEvents, type UpcomingEvent } from "@/lib/queries/events";
+import { baseOpenGraph, baseTwitter } from "@/lib/site-metadata";
+import {
+  getEventsStructuredData,
+  getOrganizationStructuredData,
+  serializeStructuredData,
+} from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: { absolute: "YogaWithDevotion — Yoga & sound healing, online" },
-  alternates: { canonical: "/" },
-};
+const HOME_TITLE = "YogaWithDevotion — Yoga, Pilates & sound healing";
+const HOME_DESCRIPTION =
+  "Yoga, Mat Pilates, breathwork and sound healing — classes, private sessions, workshops and retreats.";
 
-export default function HomePage() {
+/** The hero poster doubles as the preview image when the page is shared on WhatsApp or Instagram. */
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getContentBlock("home.hero");
+  const previewImages = hero.posterSource
+    ? [{ url: hero.posterSource, alt: hero.posterAlternativeText || undefined }]
+    : undefined;
+
+  return {
+    title: { absolute: HOME_TITLE },
+    description: HOME_DESCRIPTION,
+    alternates: { canonical: "/" },
+    openGraph: {
+      ...baseOpenGraph,
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      url: "/",
+      images: previewImages,
+    },
+    twitter: { ...baseTwitter, title: HOME_TITLE, description: HOME_DESCRIPTION, images: previewImages },
+  };
+}
+
+function formatEventPrice(event: UpcomingEvent): string | null {
+  const prices = [
+    event.priceInPaise === null ? null : formatInr(event.priceInPaise),
+    event.priceInCents === null ? null : formatUsd(event.priceInCents),
+  ].filter((price) => price !== null);
+  return prices.length > 0 ? prices.join(" · ") : null;
+}
+
+function toUpcomingEventCard(event: UpcomingEvent): UpcomingEventCard {
+  return {
+    id: event.id,
+    kindLabel: eventKindLabels[event.kind],
+    title: event.title,
+    description: event.description,
+    datesLabel: formatEventDates(event.startsAt, event.endsAt),
+    isOnline: event.isOnline,
+    location: event.location,
+    priceLabel: formatEventPrice(event),
+    registrationUrl: event.registrationUrl,
+    imageUrl: event.imageUrl,
+  };
+}
+
+export default async function HomePage() {
+  // Each block is cached until the admin saves it, so this page stays static.
+  const [
+    hero,
+    services,
+    about,
+    approach,
+    timetable,
+    workshops,
+    testimonials,
+    faq,
+    contact,
+    upcomingEvents,
+  ] = await Promise.all([
+    getContentBlock("home.hero"),
+    getContentBlock("home.services"),
+    getContentBlock("home.about"),
+    getContentBlock("home.approach"),
+    getContentBlock("home.timetable"),
+    getContentBlock("home.workshops"),
+    getContentBlock("home.testimonials"),
+    getContentBlock("home.faq"),
+    getContentBlock("site.contact"),
+    getUpcomingEvents(),
+  ]);
+
   return (
     <>
-      <HeroSection assurances={heroAssurances} />
-      <OfferingsSection offerings={offerings} />
-      <ApproachSection principles={principles} />
-      <StepsSection steps={steps} />
-      <InvitationBand />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeStructuredData(getOrganizationStructuredData(contact)),
+        }}
+      />
+      <HeroSection content={hero} bookSessionLink={bookSessionLink} />
+      <ServicesSection services={services.items} enquiryLink={contactLink} />
+      <AboutSection content={about} />
+      <ApproachSection content={approach} />
+      <WeeklyClassesSection content={timetable} enquiryLink={contactLink} />
+      <WorkshopsSection content={workshops} enquiryLink={contactLink} />
+      <UpcomingEventsSection
+        events={upcomingEvents.map(toUpcomingEventCard)}
+        enquiryLink={contactLink}
+        structuredData={serializeStructuredData(
+          getEventsStructuredData(upcomingEvents, contactLink.href),
+        )}
+      />
+      <TestimonialsSection content={testimonials} />
+      {calUsername && <BookingSection calUsername={calUsername} />}
+      <FaqSection content={faq} />
+      <ContactSection content={contact} />
     </>
   );
 }

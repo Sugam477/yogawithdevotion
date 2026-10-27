@@ -1,67 +1,108 @@
 import { Check } from "lucide-react";
+import Image from "next/image";
 import { SoundRings } from "@/components/marketing/SoundRings";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { EmphasisText } from "@/components/ui/EmphasisText";
+import type { NavigationLink } from "@/lib/content/navigation";
+import type { HeroContent } from "@/lib/validations/content";
 
 type HeroSectionProps = {
-  assurances: string[];
+  content: HeroContent;
+  bookSessionLink: NavigationLink;
 };
 
-export function HeroSection({ assurances }: HeroSectionProps) {
+/**
+ * Full-bleed video hero on the cinema surface — dark in both themes, as video is.
+ * The poster is the LCP image, so the video never blocks the first paint.
+ */
+export function HeroSection({ content, bookSessionLink }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden">
-      {/* Warm glow behind the headline, built from tokens so it flips with the theme. */}
+    <section className="relative isolate flex min-h-[min(calc(100svh-4.5rem),60rem)] items-end overflow-hidden bg-cinema">
+      <HeroBackground content={content} />
+
+      {/* Darkens the lower half so the copy stays readable over any footage. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 -top-40 size-[640px] rounded-full bg-[radial-gradient(closest-side,var(--saffron-soft),transparent)]"
+        className="absolute inset-0 -z-10 bg-linear-to-t from-cinema via-cinema/45 to-transparent"
+      />
+      {/* On wide screens the copy sits on the left, so that side is shaded too. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 hidden bg-linear-to-r from-cinema/80 via-cinema/25 to-transparent md:block"
       />
 
-      <Container className="relative grid items-center gap-14 pb-20 pt-14 md:pb-28 md:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-        <div>
-          <Eyebrow className="animate-rise mb-6">
-            Yoga &amp; sound healing · online
-          </Eyebrow>
-          <h1 className="animate-rise font-display text-6xl leading-[0.98] text-ink [animation-delay:80ms] sm:text-7xl lg:text-8xl">
-            Practice with <em className="italic text-saffron-ink">devotion</em>
-          </h1>
-          <p className="animate-rise mt-7 max-w-xl text-lg leading-relaxed text-muted [animation-delay:160ms] md:text-xl">
-            Unhurried yoga and sound healing for body and breath. Learn at your
-            own pace with courses you keep for life, or join a live class from
-            wherever you are.
-          </p>
+      <Container className="animate-rise pb-16 pt-32 md:pb-24">
+        <p className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-on-cinema-2">
+          {content.eyebrow}
+        </p>
+        <h1 className="max-w-4xl font-display text-5xl leading-[1.02] text-on-cinema sm:text-6xl lg:text-8xl">
+          <EmphasisText text={content.headline} emphasisClassName="text-saffron" />
+        </h1>
+        <p className="mt-7 max-w-xl text-lg leading-relaxed text-on-cinema-2 md:text-xl">
+          {content.description}
+        </p>
 
-          <div className="animate-rise mt-10 flex flex-col gap-3 [animation-delay:240ms] sm:flex-row">
-            <ButtonLink href="#offerings">Start your practice</ButtonLink>
-            <ButtonLink href="#how-it-begins" variant="outline">
-              How it works
-            </ButtonLink>
-          </div>
-
-          <ul className="animate-rise mt-10 flex flex-col gap-3 text-sm text-muted [animation-delay:320ms] sm:flex-row sm:flex-wrap sm:gap-x-6">
-            {assurances.map((assurance) => (
-              <li key={assurance} className="flex items-center gap-2">
-                <Check size={16} className="text-green" aria-hidden />
-                {assurance}
-              </li>
-            ))}
-          </ul>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href="/#services">Explore my services</ButtonLink>
+          <ButtonLink href={bookSessionLink.href} variant="onCinema">
+            {bookSessionLink.label}
+          </ButtonLink>
         </div>
 
-        <div className="animate-rise relative aspect-square w-full overflow-hidden rounded-[22px] bg-cinema [animation-delay:200ms] lg:aspect-[4/5]">
-          <div className="absolute inset-0 grid place-items-center p-8">
-            <SoundRings />
-          </div>
-          <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-cinema to-transparent p-6 pt-20">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-on-cinema-2">
-              Sound healing
-            </p>
-            <p className="mt-2 font-display text-3xl text-on-cinema">
-              Rest in <em className="italic">resonance</em>
-            </p>
-          </div>
-        </div>
+        <ul className="mt-12 flex flex-col gap-3 text-sm text-on-cinema-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
+          {content.assurances.map((assurance) => (
+            <li key={assurance} className="flex items-center gap-2">
+              <Check size={16} className="text-saffron" aria-hidden />
+              {assurance}
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
+  );
+}
+
+function HeroBackground({ content }: { content: HeroContent }) {
+  if (!content.videoSource && !content.posterSource) {
+    return (
+      <div
+        aria-hidden="true"
+        className="absolute -right-48 top-1/2 -z-20 size-180 -translate-y-1/2 opacity-50 md:-right-24 md:size-215"
+      >
+        <SoundRings />
+      </div>
+    );
+  }
+
+  return (
+    <div className="absolute inset-0 -z-20">
+      {content.posterSource && (
+        <Image
+          src={content.posterSource}
+          alt={content.posterAlternativeText}
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover"
+        />
+      )}
+      {content.videoSource && (
+        // Muted + playsInline is what lets mobile browsers autoplay.
+        // Hidden for reduced-motion users, who see the still poster instead.
+        <video
+          className="absolute inset-0 size-full object-cover motion-reduce:hidden"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={content.posterSource || undefined}
+          aria-hidden="true"
+        >
+          <source src={content.videoSource} type="video/mp4" />
+        </video>
+      )}
+    </div>
   );
 }

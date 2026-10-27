@@ -1,7 +1,31 @@
 import type { NextConfig } from "next";
+// Validates every environment variable when dev or build starts.
+import { env } from "./lib/env";
+
+// Sent with every response (CLAUDE.md §3, Security). A full Content-Security-Policy
+// waits until payments land, when the third-party script list is final.
+const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  // No other site may frame these pages (clickjacking).
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+];
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  images: {
+    // Only uploaded media may be optimised as a remote image; every other host is refused.
+    remotePatterns: env.R2_PUBLIC_URL ? [new URL(`${env.R2_PUBLIC_URL.replace(/\/$/, "")}/**`)] : [],
+    // The local storage server lives on localhost. Never true in production,
+    // where R2_ENDPOINT is unset (SSRF risk on a private network).
+    dangerouslyAllowLocalIP: Boolean(env.R2_ENDPOINT),
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

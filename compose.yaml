@@ -1,0 +1,39 @@
+# Local development services only. Production uses Neon and Cloudflare R2 (Phase 6).
+# Start it with `docker compose up -d`; data survives restarts in the named volume.
+services:
+  postgres:
+    image: postgres:17
+    container_name: yogawithdevotion_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: yoga
+      POSTGRES_PASSWORD: yoga_local_only
+      POSTGRES_DB: yogawithdevotion
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yoga -d yogawithdevotion"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # S3-compatible stand-in for Cloudflare R2, so uploads work locally without
+  # an R2 account. MinIO stopped publishing images; SeaweedFS is Apache-2.0.
+  # Credentials in docker/seaweedfs/s3.json are for local development only.
+  # After the first start, run `npm run storage:setup` to create the bucket.
+  storage:
+    image: chrislusf/seaweedfs:4.48
+    container_name: yogawithdevotion_storage
+    restart: unless-stopped
+    command: server -dir=/data -s3 -s3.config=/etc/seaweedfs/s3.json -master.volumeSizeLimitMB=1024
+    ports:
+      - "8333:8333"
+    volumes:
+      - storage_data:/data
+      - ./docker/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+
+volumes:
+  postgres_data:
+  storage_data:

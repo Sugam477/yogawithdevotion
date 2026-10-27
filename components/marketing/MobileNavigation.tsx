@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { getButtonClassName } from "@/components/ui/Button";
-import type { NavigationLink } from "@/lib/content/home";
+import type { NavigationLink } from "@/lib/content/navigation";
 
 type MobileNavigationProps = {
   links: NavigationLink[];
@@ -19,7 +19,7 @@ export function MobileNavigation({ links, callToAction }: MobileNavigationProps)
   }
 
   return (
-    <div className="md:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}

@@ -50,6 +50,14 @@ not building in the obvious ceilings: paginate every list, index every foreign
 key, never write an N+1 query, keep the server stateless so it can run on more
 than one instance.
 
+### System design checklist — apply to every feature
+- **Database:** pooled connections (Neon pooler), indexes on every foreign key and filtered column, paginate every list, select only needed fields, no N+1.
+- **Caching:** static/ISR for public pages, `revalidatePath`/`revalidateTag` on edits, never cache per-user data publicly.
+- **Load:** stateless servers, heavy work (emails, video processing) off the request path, timeouts on every external call.
+- **Abuse:** rate-limit sign-in, sign-up, password reset, checkout and webhooks.
+- **Correctness:** webhooks idempotent, payments in DB transactions, unique constraints instead of "check then insert".
+- **Security:** least privilege, Zod on every input, security headers, no stack traces or secrets in responses, log errors server-side.
+
 ### Light
 Every kilobyte shipped to the browser is a cost paid by a student on mobile data
 in a small town. Server Components by default, `next/image` always, and a real
@@ -114,26 +122,39 @@ app/
   (student)/        requires a session
   (admin)/          requires role === 'admin'
   api/
+    auth/           Auth.js route handler
     webhooks/       razorpay, stripe
   layout.tsx        root layout: fonts, theme script, global metadata
 components/
-  ui/               primitives: Button, Card, Container, Eyebrow, SectionHeading, ThemeToggle
+  ui/               primitives: Button, ActionButton, Card, Container, Eyebrow, SectionHeading, ThemeToggle,
+                    TextField, PasswordField, TextAreaField, SelectField, EmphasisText, ErrorState
   marketing/        hero, course cards, pricing
   student/          player, progress, dashboard
-  admin/            tables, forms, uploaders
+  admin/            shell, ListEditor, content editor forms (admin/content/)
 lib/
-  auth.ts           Auth.js config
+  auth.ts           Auth.js config (providers, DB callbacks)
+  auth.config.ts    the DB-free part, shared with proxy.ts
+  auth-actions.ts   sign-in / create-account / sign-out Server Actions
+  env.ts            Zod-validated environment variables
+  password.ts       scrypt hashing (Node built-in)
   db.ts             Prisma client singleton
   entitlements.ts   ← all access checks live here, nowhere else
   queries/          all Prisma reads, one file per model
-  content/          interim page copy — moves to ContentBlock in Phase 2
+  content/          blocks.ts (editable-content registry), defaults.ts, navigation.ts
   video.ts          Bunny signing
   validations/      Zod schemas
   fonts.ts          next/font definitions
   theme.ts          theme type, storage key, pre-paint script
   class-names.ts    joinClassNames helper
+  booking.ts        Cal.com booking URLs and the "Book a session" link
+  storage.ts        R2 presigned uploads (SeaweedFS locally)
+  money.ts          price parsing and formatting — paise/cents only
 prisma/
   schema.prisma
+  migrations/
+generated/          Prisma client — generated, not committed
+proxy.ts            redirects signed-out visitors (Next 16's name for middleware)
+compose.yaml        local Postgres for development
 docs/
 ```
 

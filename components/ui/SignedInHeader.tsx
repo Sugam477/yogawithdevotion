@@ -1,0 +1,31 @@
+import type { ReactNode } from "react";
+import { Wordmark } from "@/components/marketing/Wordmark";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { signOutUser } from "@/lib/auth-actions";
+
+type SignedInHeaderProps = {
+  /** Area-specific links, shown between the wordmark and the account controls. */
+  children?: ReactNode;
+};
+
+/** The header for the student and admin areas. Holds no user data, so it renders in the static shell. */
+export function SignedInHeader({ children }: SignedInHeaderProps) {
+  return (
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-md">
+      <Container className="flex h-18 items-center justify-between gap-4">
+        <Wordmark />
+        <div className="flex items-center gap-3">
+          {children}
+          <ThemeToggle />
+          <form action={signOutUser}>
+            <Button type="submit" variant="outline" className="px-4 py-2.5 text-sm">
+              Sign out
+            </Button>
+          </form>
+        </div>
+      </Container>
+    </header>
+  );
+}
