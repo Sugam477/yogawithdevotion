@@ -10,6 +10,7 @@ import {
   pdfProgramsPage,
   salesPage,
   schedulePage,
+  sessionsPage,
   studentsPage,
   studioEssentialsPage,
   type AdminPage,
@@ -50,6 +51,7 @@ export function AdminNavigation() {
         {renderLink(salesPage)}
         {renderLink(studentsPage)}
         {renderLink(schedulePage)}
+        {renderLink(sessionsPage)}
         {renderLink(pdfProgramsPage)}
         {renderLink(coursesPage)}
         {renderLink(studioEssentialsPage)}

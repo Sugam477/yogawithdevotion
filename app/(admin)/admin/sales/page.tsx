@@ -55,7 +55,7 @@ export default async function AdminSalesPage({ searchParams }: PageProps<"/admin
     <>
       <AdminPageHeading
         title="Sales"
-        description="Every course and PDF program bought through the website, newest first."
+        description="Every course, PDF program and session bought through the website, newest first."
       />
 
       <div className="mb-10 grid gap-4 sm:grid-cols-2">
@@ -75,7 +75,9 @@ export default async function AdminSalesPage({ searchParams }: PageProps<"/admin
               ? { title: purchase.course.title, href: `/admin/courses/${purchase.course.id}` }
               : purchase.pdfProgram
                 ? { title: purchase.pdfProgram.title, href: `/admin/pdf-programs/${purchase.pdfProgram.id}` }
-                : null;
+                : purchase.sessionType
+                  ? { title: purchase.sessionType.title, href: "/admin/sessions" }
+                  : null;
             return (
               <li key={purchase.id} className="flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">

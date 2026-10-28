@@ -84,7 +84,7 @@ student area and payments (Phases 4+) are added later without reworking it.*
   - [ ] Default share image (WhatsApp/Instagram preview) for when no hero poster is uploaded
   - [ ] Course library filters — once there are enough courses to need them
   - [ ] Currency switch on prices (₹ for India, $ abroad) — with international payments
-  - [ ] Paid 1:1 sessions — booking + payment in one flow (decide Cal.com + Stripe vs our own Razorpay checkout)
+  - [ ] Paid 1:1 sessions — booking + payment in one flow *(decided: our own Razorpay checkout, then Cal.com. Built: Admin → Sessions (price, length, linked hidden Cal.com event) → home page "Pay and choose a time" → Razorpay webhook creates a `SessionBooking` with the purchase → `/my-practice/sessions/[id]` embeds that event with the booking id in its metadata → `/api/webhooks/cal` lets the booking claim the paid session once (`decideCalBooking` in `lib/entitlements.ts`), cancels unpaid ones via the Cal.com API, follows reschedules and frees the session on cancellation. Tested with signed payloads locally; tick after a real test-mode payment and Cal.com booking in the browser)*
   - [x] Google "G" logo on the Continue with Google button
 - [ ] JSON-LD on course pages *(built: Course with offers + CourseInstance; tick after Google Rich Results Test in Phase 6)*
 - [x] `loading.tsx` and `error.tsx` per route group, plus `not-found.tsx`
@@ -165,7 +165,7 @@ At this point the whole app is complete on your machine.
 - [ ] Repeat the Phase 4 and 5 checks against production
 
 **Launch**
-- [ ] Cal.com embedded for 1:1 and sound healing
+- [ ] Cal.com embedded for 1:1 and sound healing *(paid sessions need `CAL_WEBHOOK_SECRET` + `CAL_API_KEY` in Vercel, a Cal.com webhook to `/api/webhooks/cal` for booking created/rescheduled/cancelled, and each paid event type hidden in Cal.com)*
 - [ ] Real photography replacing every placeholder
 - [ ] Real copy replacing every `[bracket]`
 - [ ] Analytics (Vercel Analytics or Plausible)

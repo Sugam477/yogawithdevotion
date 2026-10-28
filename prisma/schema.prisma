@@ -42,6 +42,13 @@ enum PurchaseStatus {
   REFUNDED
 }
 
+// A paid 1:1 session moves from paid → scheduled once a Cal.com booking claims it.
+// A cancelled Cal.com booking puts it back to AWAITING_SCHEDULE, so the student can pick again.
+enum SessionBookingStatus {
+  AWAITING_SCHEDULE
+  SCHEDULED
+}
+
 enum EventKind {
   WORKSHOP
   RETREAT
@@ -66,6 +73,7 @@ model User {
   checkoutOrders      CheckoutOrder[]
   lessonProgress      LessonProgress[]
   passwordResetTokens PasswordResetToken[]
+  sessionBookings     SessionBooking[]
 
   // The admin students list shows the newest sign-ups first.
   @@index([createdAt])
@@ -116,14 +124,15 @@ model Lesson {
   @@map("lessons")
 }
 
-// Access to one course or one PDF program, granted only by a verified payment
-// webhook (CLAUDE.md §5). Exactly one of courseId / pdfProgramId is set — a
-// CHECK constraint in the migration enforces it.
+// Access to one course, one PDF program or one paid session, granted only by a
+// verified payment webhook (CLAUDE.md §5). Exactly one of courseId /
+// pdfProgramId / sessionTypeId is set — a CHECK constraint in the migrations enforces it.
 model Purchase {
   id                   String          @id @default(cuid())
   userId               String          @map("user_id")
   courseId             String?         @map("course_id")
   pdfProgramId         String?         @map("pdf_program_id")
+  sessionTypeId        String?         @map("session_type_id")
   // Paise when currency is INR, cents when USD.
   amountInSmallestUnit Int             @map("amount_in_smallest_unit")
   currency             Currency
@@ -135,15 +144,19 @@ model Purchase {
   updatedAt            DateTime        @updatedAt @map("updated_at")
 
   // Restrict: a purchase is a financial record and must outlive edits.
-  user       User        @relation(fields: [userId], references: [id], onDelete: Restrict)
-  course     Course?     @relation(fields: [courseId], references: [id], onDelete: Restrict)
-  pdfProgram PdfProgram? @relation(fields: [pdfProgramId], references: [id], onDelete: Restrict)
+  user        User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  course      Course?      @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  pdfProgram  PdfProgram?  @relation(fields: [pdfProgramId], references: [id], onDelete: Restrict)
+  sessionType SessionType? @relation(fields: [sessionTypeId], references: [id], onDelete: Restrict)
+
+  sessionBooking SessionBooking?
 
   // Serve ownsCourse() and ownsPdfProgram(), the checks behind paid content.
   @@index([userId, courseId, status])
   @@index([userId, pdfProgramId, status])
   @@index([courseId])
   @@index([pdfProgramId])
+  @@index([sessionTypeId])
   // The admin sales list shows the newest purchases first.
   @@index([createdAt])
   @@map("purchases")
@@ -157,6 +170,7 @@ model CheckoutOrder {
   userId               String              @map("user_id")
   courseId             String?             @map("course_id")
   pdfProgramId         String?             @map("pdf_program_id")
+  sessionTypeId        String?             @map("session_type_id")
   amountInSmallestUnit Int                 @map("amount_in_smallest_unit")
   currency             Currency
   provider             PaymentProvider
@@ -166,14 +180,18 @@ model CheckoutOrder {
   createdAt            DateTime            @default(now()) @map("created_at")
   updatedAt            DateTime            @updatedAt @map("updated_at")
 
-  user       User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  user        User         @relation(fields: [userId], references: [id], onDelete: Restrict)
   // An unpaid order never blocks deleting a product; a paid one has a Purchase, which does.
-  course     Course?     @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  pdfProgram PdfProgram? @relation(fields: [pdfProgramId], references: [id], onDelete: Cascade)
+  course      Course?      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  pdfProgram  PdfProgram?  @relation(fields: [pdfProgramId], references: [id], onDelete: Cascade)
+  sessionType SessionType? @relation(fields: [sessionTypeId], references: [id], onDelete: Cascade)
+
+  sessionBooking SessionBooking?
 
   @@index([userId, createdAt])
   @@index([courseId])
   @@index([pdfProgramId])
+  @@index([sessionTypeId])
   @@map("checkout_orders")
 }
 
@@ -220,6 +238,64 @@ model PdfProgram {
   // The public list shows published programs in admin-chosen order.
   @@index([isPublished, sortOrder])
   @@map("pdf_programs")
+}
+
+// A kind of paid 1:1 session ("Sound healing, 60 min"), sold on the home page.
+// Each one matches a hidden event type in Cal.com, where the time is picked.
+model SessionType {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  description     String
+  durationMinutes Int      @map("duration_minutes")
+  priceInPaise    Int      @map("price_in_paise")
+  priceInCents    Int      @map("price_in_cents")
+  // The Cal.com event type's slug (cal.com/<username>/<slug>). Unique, so a
+  // Cal.com webhook maps to exactly one session type.
+  calEventSlug    String   @unique @map("cal_event_slug")
+  isPublished     Boolean  @default(false) @map("is_published")
+  sortOrder       Int      @default(0) @map("sort_order")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  purchases       Purchase[]
+  checkoutOrders  CheckoutOrder[]
+  sessionBookings SessionBooking[]
+
+  // The home page lists published session types in admin-chosen order.
+  @@index([isPublished, sortOrder])
+  @@map("session_types")
+}
+
+// One paid session: created by the payment webhook, in the same transaction as
+// its Purchase, and claimed by the Cal.com booking the student then makes.
+model SessionBooking {
+  id              String               @id @default(cuid())
+  userId          String               @map("user_id")
+  sessionTypeId   String               @map("session_type_id")
+  // Unique: one payment buys exactly one session, however often the webhook retries.
+  purchaseId      String               @unique @map("purchase_id")
+  // Lets the order page link straight to "choose your time".
+  checkoutOrderId String               @unique @map("checkout_order_id")
+  status          SessionBookingStatus @default(AWAITING_SCHEDULE)
+  // Cal.com's booking uid once a time is booked; unique so a booking claims one session.
+  calBookingUid   String?              @unique @map("cal_booking_uid")
+  startsAt        DateTime?            @map("starts_at")
+  createdAt       DateTime             @default(now()) @map("created_at")
+  updatedAt       DateTime             @updatedAt @map("updated_at")
+
+  // Restrict: a paid session is tied to a financial record.
+  user          User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  sessionType   SessionType   @relation(fields: [sessionTypeId], references: [id], onDelete: Restrict)
+  purchase      Purchase      @relation(fields: [purchaseId], references: [id], onDelete: Restrict)
+  checkoutOrder CheckoutOrder @relation(fields: [checkoutOrderId], references: [id], onDelete: Restrict)
+
+  // The student's "My sessions" list and the unused-session check at checkout.
+  @@index([userId, status])
+  @@index([sessionTypeId])
+  // The admin bookings list, newest first.
+  @@index([createdAt])
+  @@map("session_bookings")
 }
 
 // A dated workshop, retreat or live class on the public schedule.

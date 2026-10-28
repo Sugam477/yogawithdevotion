@@ -1,7 +1,7 @@
 import type { Currency, PaymentProvider } from "@/generated/prisma/enums";
 import { db } from "@/lib/db";
 
-export type CheckoutProduct = { courseId: string } | { pdfProgramId: string };
+export type CheckoutProduct = { courseId: string } | { pdfProgramId: string } | { sessionTypeId: string };
 
 export async function createCheckoutOrder(input: {
   userId: string;
@@ -24,6 +24,8 @@ export async function getCheckoutOrderForUser(checkoutOrderId: string, userId: s
       status: true,
       course: { select: { slug: true, title: true, lessons: { orderBy: { position: "asc" }, take: 1, select: { id: true } } } },
       pdfProgram: { select: { id: true, title: true } },
+      sessionType: { select: { title: true } },
+      sessionBooking: { select: { id: true } },
     },
   });
 }
@@ -34,6 +36,7 @@ export type FulfilmentResult = "fulfilled" | "already-fulfilled" | "unknown-orde
  * Turns a paid order into a Purchase, exactly once, in one transaction. Safe
  * to call for every retried or duplicated webhook: the order flips from
  * CREATED to PAID only once, and the purchase is keyed by the unique payment id.
+ * A paid session also gets its SessionBooking here, keyed by the purchase.
  */
 export async function fulfilCheckoutOrder(payment: {
   providerOrderId: string;
@@ -49,6 +52,7 @@ export async function fulfilCheckoutOrder(payment: {
         userId: true,
         courseId: true,
         pdfProgramId: true,
+        sessionTypeId: true,
         amountInSmallestUnit: true,
         currency: true,
         provider: true,
@@ -66,12 +70,13 @@ export async function fulfilCheckoutOrder(payment: {
       data: { status: "PAID" },
     });
 
-    await transaction.purchase.upsert({
+    const purchase = await transaction.purchase.upsert({
       where: { providerPaymentId: payment.providerPaymentId },
       create: {
         userId: order.userId,
         courseId: order.courseId,
         pdfProgramId: order.pdfProgramId,
+        sessionTypeId: order.sessionTypeId,
         amountInSmallestUnit: order.amountInSmallestUnit,
         currency: order.currency,
         provider: order.provider,
@@ -79,7 +84,21 @@ export async function fulfilCheckoutOrder(payment: {
         status: "COMPLETED",
       },
       update: {},
+      select: { id: true },
     });
+
+    if (order.sessionTypeId) {
+      await transaction.sessionBooking.upsert({
+        where: { purchaseId: purchase.id },
+        create: {
+          userId: order.userId,
+          sessionTypeId: order.sessionTypeId,
+          purchaseId: purchase.id,
+          checkoutOrderId: order.id,
+        },
+        update: {},
+      });
+    }
 
     return count === 1 ? "fulfilled" : "already-fulfilled";
   });
@@ -97,6 +116,7 @@ export async function getPurchaseReceiptDetails(providerPaymentId: string) {
       user: { select: { email: true, name: true } },
       course: { select: { slug: true, title: true } },
       pdfProgram: { select: { title: true } },
+      sessionType: { select: { title: true } },
     },
   });
 }

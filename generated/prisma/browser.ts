@@ -53,6 +53,16 @@ export type LessonProgress = Prisma.LessonProgressModel
  */
 export type PdfProgram = Prisma.PdfProgramModel
 /**
+ * Model SessionType
+ * 
+ */
+export type SessionType = Prisma.SessionTypeModel
+/**
+ * Model SessionBooking
+ * 
+ */
+export type SessionBooking = Prisma.SessionBookingModel
+/**
  * Model Event
  * 
  */

@@ -13,12 +13,22 @@ function readBrandColor(): string {
   return getComputedStyle(document.documentElement).getPropertyValue("--saffron").trim();
 }
 
+type BookingCalendarProps = {
+  /** "<username>" for the whole booking page, "<username>/<event-slug>" for one event type. */
+  calLink: string;
+  /** Fills in the booking form for a signed-in student. */
+  attendee?: { name: string; email: string };
+  /** Saved on the Cal.com booking and sent back in its webhook (lib/cal.ts). */
+  bookingMetadata?: Record<string, string>;
+  onBookingSuccessful?: () => void;
+};
+
 /**
  * Cal.com's official inline embed. It grows to fit its content (no scroll box
  * inside the page on phones) and follows the site's light or dark theme. Its
  * script loads only when the visitor scrolls near the calendar.
  */
-export function BookingCalendar({ calUsername }: { calUsername: string }) {
+export function BookingCalendar({ calLink, attendee, bookingMetadata, onBookingSuccessful }: BookingCalendarProps) {
   const activeTheme = useActiveTheme();
   const containerRef = useRef<HTMLDivElement>(null);
   const [isNearViewport, setIsNearViewport] = useState(false);
@@ -52,11 +62,19 @@ export function BookingCalendar({ calUsername }: { calUsername: string }) {
         hideEventTypeDetails: false,
         cssVarsPerTheme: { light: { "cal-brand": brandColor }, dark: { "cal-brand": brandColor } },
       });
+      if (onBookingSuccessful) {
+        calApi("on", { action: "bookingSuccessfulV2", callback: onBookingSuccessful });
+      }
     });
     return () => {
       isCancelled = true;
     };
-  }, [isNearViewport, activeTheme]);
+  }, [isNearViewport, activeTheme, onBookingSuccessful]);
+
+  // Cal.com reads metadata from "metadata[key]" query parameters on the booking page.
+  const metadataConfig = Object.fromEntries(
+    Object.entries(bookingMetadata ?? {}).map(([key, value]) => [`metadata[${key}]`, value]),
+  );
 
   return (
     <div ref={containerRef} className="min-h-140">
@@ -66,8 +84,14 @@ export function BookingCalendar({ calUsername }: { calUsername: string }) {
         <Cal
           key={activeTheme}
           namespace={CAL_NAMESPACE}
-          calLink={calUsername}
-          config={{ layout: "month_view", theme: activeTheme, "ui.color-scheme": activeTheme }}
+          calLink={calLink}
+          config={{
+            layout: "month_view",
+            theme: activeTheme,
+            "ui.color-scheme": activeTheme,
+            ...(attendee ? { name: attendee.name, email: attendee.email } : {}),
+            ...metadataConfig,
+          }}
           className="w-full"
         />
       )}

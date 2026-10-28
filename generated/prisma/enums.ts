@@ -59,6 +59,14 @@ export const PurchaseStatus = {
 export type PurchaseStatus = (typeof PurchaseStatus)[keyof typeof PurchaseStatus]
 
 
+export const SessionBookingStatus = {
+  AWAITING_SCHEDULE: 'AWAITING_SCHEDULE',
+  SCHEDULED: 'SCHEDULED'
+} as const
+
+export type SessionBookingStatus = (typeof SessionBookingStatus)[keyof typeof SessionBookingStatus]
+
+
 export const EventKind = {
   WORKSHOP: 'WORKSHOP',
   RETREAT: 'RETREAT',

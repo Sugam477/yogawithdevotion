@@ -101,6 +101,7 @@ export async function getSalesForAdmin(pageNumber: number) {
         user: { select: { id: true, name: true, email: true } },
         course: { select: { id: true, title: true } },
         pdfProgram: { select: { id: true, title: true } },
+        sessionType: { select: { title: true } },
       },
     }),
     db.purchase.count(),

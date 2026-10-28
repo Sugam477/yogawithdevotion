@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AboutSection } from "@/components/marketing/AboutSection";
 import { ApproachSection } from "@/components/marketing/ApproachSection";
 import { BookingSection } from "@/components/marketing/BookingSection";
+import type { SessionTypeCardData } from "@/components/marketing/SessionTypeCard";
 import { ContactSection } from "@/components/marketing/ContactSection";
 import { FaqSection } from "@/components/marketing/FaqSection";
 import { HeroSection } from "@/components/marketing/HeroSection";
@@ -15,10 +16,12 @@ import { WeeklyClassesSection } from "@/components/marketing/WeeklyClassesSectio
 import { WorkshopsSection } from "@/components/marketing/WorkshopsSection";
 import { bookSessionLink, calUsername } from "@/lib/booking";
 import { contactLink } from "@/lib/content/navigation";
+import { isPaidSessionBookingEnabled } from "@/lib/env";
 import { eventKindLabels, formatEventDates } from "@/lib/events";
-import { formatInr, formatUsd } from "@/lib/money";
+import { formatInr, formatInrAndUsd, formatUsd } from "@/lib/money";
 import { getContentBlock } from "@/lib/queries/content-blocks";
 import { getUpcomingEvents, type UpcomingEvent } from "@/lib/queries/events";
+import { getPublishedSessionTypes, type PublicSessionType } from "@/lib/queries/session-types";
 import { baseOpenGraph, baseTwitter } from "@/lib/site-metadata";
 import {
   getEventsStructuredData,
@@ -75,6 +78,16 @@ function toUpcomingEventCard(event: UpcomingEvent): UpcomingEventCard {
   };
 }
 
+function toSessionTypeCard(sessionType: PublicSessionType): SessionTypeCardData {
+  return {
+    id: sessionType.id,
+    title: sessionType.title,
+    description: sessionType.description,
+    durationMinutes: sessionType.durationMinutes,
+    priceLabel: formatInrAndUsd(sessionType.priceInPaise, sessionType.priceInCents),
+  };
+}
+
 export default async function HomePage() {
   // Each block is cached until the admin saves it, so this page stays static.
   const [
@@ -88,6 +101,7 @@ export default async function HomePage() {
     faq,
     contact,
     upcomingEvents,
+    sessionTypes,
   ] = await Promise.all([
     getContentBlock("home.hero"),
     getContentBlock("home.services"),
@@ -99,6 +113,8 @@ export default async function HomePage() {
     getContentBlock("home.faq"),
     getContentBlock("site.contact"),
     getUpcomingEvents(),
+    // Paid sessions are only sold once the whole pay-then-book flow is configured.
+    isPaidSessionBookingEnabled ? getPublishedSessionTypes() : [],
   ]);
 
   return (
@@ -123,7 +139,9 @@ export default async function HomePage() {
         )}
       />
       <TestimonialsSection content={testimonials} />
-      {calUsername && <BookingSection calUsername={calUsername} />}
+      {calUsername && (
+        <BookingSection calUsername={calUsername} sessionTypes={sessionTypes.map(toSessionTypeCard)} />
+      )}
       <FaqSection content={faq} />
       <ContactSection content={contact} />
     </>

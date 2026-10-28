@@ -58,6 +58,8 @@ export const ModelName = {
   CheckoutOrder: 'CheckoutOrder',
   LessonProgress: 'LessonProgress',
   PdfProgram: 'PdfProgram',
+  SessionType: 'SessionType',
+  SessionBooking: 'SessionBooking',
   Event: 'Event',
   PasswordResetToken: 'PasswordResetToken',
   RateLimitBucket: 'RateLimitBucket',
@@ -135,6 +137,7 @@ export const PurchaseScalarFieldEnum = {
   userId: 'userId',
   courseId: 'courseId',
   pdfProgramId: 'pdfProgramId',
+  sessionTypeId: 'sessionTypeId',
   amountInSmallestUnit: 'amountInSmallestUnit',
   currency: 'currency',
   provider: 'provider',
@@ -152,6 +155,7 @@ export const CheckoutOrderScalarFieldEnum = {
   userId: 'userId',
   courseId: 'courseId',
   pdfProgramId: 'pdfProgramId',
+  sessionTypeId: 'sessionTypeId',
   amountInSmallestUnit: 'amountInSmallestUnit',
   currency: 'currency',
   provider: 'provider',
@@ -194,6 +198,40 @@ export const PdfProgramScalarFieldEnum = {
 } as const
 
 export type PdfProgramScalarFieldEnum = (typeof PdfProgramScalarFieldEnum)[keyof typeof PdfProgramScalarFieldEnum]
+
+
+export const SessionTypeScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  description: 'description',
+  durationMinutes: 'durationMinutes',
+  priceInPaise: 'priceInPaise',
+  priceInCents: 'priceInCents',
+  calEventSlug: 'calEventSlug',
+  isPublished: 'isPublished',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SessionTypeScalarFieldEnum = (typeof SessionTypeScalarFieldEnum)[keyof typeof SessionTypeScalarFieldEnum]
+
+
+export const SessionBookingScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  sessionTypeId: 'sessionTypeId',
+  purchaseId: 'purchaseId',
+  checkoutOrderId: 'checkoutOrderId',
+  status: 'status',
+  calBookingUid: 'calBookingUid',
+  startsAt: 'startsAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SessionBookingScalarFieldEnum = (typeof SessionBookingScalarFieldEnum)[keyof typeof SessionBookingScalarFieldEnum]
 
 
 export const EventScalarFieldEnum = {

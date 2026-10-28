@@ -1,4 +1,4 @@
-import { ArrowRight, Download, FileText, PlayCircle, UserRound } from "lucide-react";
+import { ArrowRight, CalendarClock, CalendarPlus, Download, FileText, PlayCircle, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OwnedCourseCard } from "@/components/student/OwnedCourseCard";
@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { coursesLink } from "@/lib/content/navigation";
+import { formatDateTime } from "@/lib/dates";
 import {
   ADMIN_HOME_PATH,
   isAdmin,
@@ -14,6 +15,7 @@ import {
 } from "@/lib/entitlements";
 import { getLastOpenedLesson } from "@/lib/queries/progress";
 import { getOwnedCoursesWithProgress, getOwnedPdfPrograms } from "@/lib/queries/purchases";
+import { getSessionBookingsForStudent } from "@/lib/queries/session-bookings";
 
 const ACCOUNT_PATH = "/my-practice/account";
 
@@ -25,10 +27,11 @@ export default async function MyPracticePage() {
   // Checked here as well as in the layout: a layout does not re-run on every
   // navigation, so a page never relies on it alone.
   const user = await requireSignedInUserOrRedirect();
-  const [ownedCourses, ownedPdfPrograms, lastOpened] = await Promise.all([
+  const [ownedCourses, ownedPdfPrograms, lastOpened, sessionBookings] = await Promise.all([
     getOwnedCoursesWithProgress(user.id),
     getOwnedPdfPrograms(user.id),
     getLastOpenedLesson(user.id),
+    getSessionBookingsForStudent(user.id),
   ]);
 
   return (
@@ -53,6 +56,40 @@ export default async function MyPracticePage() {
           </span>
           <ArrowRight size={18} className="shrink-0 text-saffron-ink transition-transform group-hover:translate-x-1" aria-hidden />
         </Link>
+      )}
+
+      {sessionBookings.length > 0 && (
+        <section aria-labelledby="my-sessions-heading" className="mt-12">
+          <h2 id="my-sessions-heading" className="mb-6 text-xl font-semibold text-ink">
+            My sessions
+          </h2>
+          <ul className="max-w-xl divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+            {sessionBookings.map((sessionBooking) => {
+              const scheduledStartsAt = sessionBooking.status === "SCHEDULED" ? sessionBooking.startsAt : null;
+              return (
+                <li key={sessionBooking.id}>
+                  <Link
+                    href={`/my-practice/sessions/${sessionBooking.id}`}
+                    className="flex items-center gap-4 p-5 transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-saffron"
+                  >
+                    {scheduledStartsAt ? (
+                      <CalendarClock size={20} className="shrink-0 text-saffron-ink" aria-hidden />
+                    ) : (
+                      <CalendarPlus size={20} className="shrink-0 text-saffron-ink" aria-hidden />
+                    )}
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold text-ink">{sessionBooking.sessionType.title}</span>
+                      <span className="block text-sm text-muted">
+                        {scheduledStartsAt ? formatDateTime(scheduledStartsAt) : "Paid — choose your time"}
+                      </span>
+                    </span>
+                    <ArrowRight size={18} className="shrink-0 text-saffron-ink" aria-hidden />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       )}
 
       <section aria-labelledby="my-courses-heading" className="mt-12">

@@ -34,7 +34,7 @@ async function OrderContent({ params }: Pick<PageProps<"/my-practice/orders/[ord
   const order = await getCheckoutOrderForUser(parsedOrderId.data, user.id);
   if (!order) notFound();
 
-  const productTitle = order.course?.title ?? order.pdfProgram?.title ?? "your purchase";
+  const productTitle = order.course?.title ?? order.pdfProgram?.title ?? order.sessionType?.title ?? "your purchase";
   const firstLessonId = order.course?.lessons[0]?.id;
   const nextStep = order.course
     ? firstLessonId
@@ -42,7 +42,10 @@ async function OrderContent({ params }: Pick<PageProps<"/my-practice/orders/[ord
       : { href: STUDENT_HOME_PATH, label: "Go to My practice" }
     : order.pdfProgram
       ? { href: `/api/pdf-programs/${order.pdfProgram.id}/download`, label: "Download the PDF" }
-      : { href: STUDENT_HOME_PATH, label: "Go to My practice" };
+      : order.sessionBooking
+        ? { href: `/my-practice/sessions/${order.sessionBooking.id}`, label: "Choose your time" }
+        : { href: STUDENT_HOME_PATH, label: "Go to My practice" };
+  const paidMessage = order.sessionType ? "is paid for. Now pick a time that suits you." : "is yours to keep.";
 
   return (
     <Container className="py-12 md:py-20">
@@ -54,7 +57,7 @@ async function OrderContent({ params }: Pick<PageProps<"/my-practice/orders/[ord
             </span>
             <h1 className="font-display text-3xl text-ink md:text-4xl">Thank you!</h1>
             <p className="text-muted">
-              Your payment is confirmed. <strong className="text-ink">{productTitle}</strong> is yours to keep.
+              Your payment is confirmed. <strong className="text-ink">{productTitle}</strong> {paidMessage}
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={nextStep.href}>{nextStep.label}</ButtonLink>

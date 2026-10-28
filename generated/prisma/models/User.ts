@@ -218,6 +218,7 @@ export type UserWhereInput = {
   checkoutOrders?: Prisma.CheckoutOrderListRelationFilter
   lessonProgress?: Prisma.LessonProgressListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
+  sessionBookings?: Prisma.SessionBookingListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -234,6 +235,7 @@ export type UserOrderByWithRelationInput = {
   checkoutOrders?: Prisma.CheckoutOrderOrderByRelationAggregateInput
   lessonProgress?: Prisma.LessonProgressOrderByRelationAggregateInput
   passwordResetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
+  sessionBookings?: Prisma.SessionBookingOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -253,6 +255,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   checkoutOrders?: Prisma.CheckoutOrderListRelationFilter
   lessonProgress?: Prisma.LessonProgressListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
+  sessionBookings?: Prisma.SessionBookingListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -299,6 +302,7 @@ export type UserCreateInput = {
   checkoutOrders?: Prisma.CheckoutOrderCreateNestedManyWithoutUserInput
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  sessionBookings?: Prisma.SessionBookingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -315,6 +319,7 @@ export type UserUncheckedCreateInput = {
   checkoutOrders?: Prisma.CheckoutOrderUncheckedCreateNestedManyWithoutUserInput
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  sessionBookings?: Prisma.SessionBookingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -331,6 +336,7 @@ export type UserUpdateInput = {
   checkoutOrders?: Prisma.CheckoutOrderUpdateManyWithoutUserNestedInput
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  sessionBookings?: Prisma.SessionBookingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -347,6 +353,7 @@ export type UserUncheckedUpdateInput = {
   checkoutOrders?: Prisma.CheckoutOrderUncheckedUpdateManyWithoutUserNestedInput
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  sessionBookings?: Prisma.SessionBookingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -488,6 +495,20 @@ export type UserUpdateOneRequiredWithoutLessonProgressNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLessonProgressInput, Prisma.UserUpdateWithoutLessonProgressInput>, Prisma.UserUncheckedUpdateWithoutLessonProgressInput>
 }
 
+export type UserCreateNestedOneWithoutSessionBookingsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionBookingsInput, Prisma.UserUncheckedCreateWithoutSessionBookingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionBookingsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSessionBookingsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionBookingsInput, Prisma.UserUncheckedCreateWithoutSessionBookingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionBookingsInput
+  upsert?: Prisma.UserUpsertWithoutSessionBookingsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionBookingsInput, Prisma.UserUpdateWithoutSessionBookingsInput>, Prisma.UserUncheckedUpdateWithoutSessionBookingsInput>
+}
+
 export type UserCreateNestedOneWithoutPasswordResetTokensInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokensInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokensInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasswordResetTokensInput
@@ -515,6 +536,7 @@ export type UserCreateWithoutPurchasesInput = {
   checkoutOrders?: Prisma.CheckoutOrderCreateNestedManyWithoutUserInput
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  sessionBookings?: Prisma.SessionBookingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPurchasesInput = {
@@ -530,6 +552,7 @@ export type UserUncheckedCreateWithoutPurchasesInput = {
   checkoutOrders?: Prisma.CheckoutOrderUncheckedCreateNestedManyWithoutUserInput
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  sessionBookings?: Prisma.SessionBookingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPurchasesInput = {
@@ -561,6 +584,7 @@ export type UserUpdateWithoutPurchasesInput = {
   checkoutOrders?: Prisma.CheckoutOrderUpdateManyWithoutUserNestedInput
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  sessionBookings?: Prisma.SessionBookingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPurchasesInput = {
@@ -576,6 +600,7 @@ export type UserUncheckedUpdateWithoutPurchasesInput = {
   checkoutOrders?: Prisma.CheckoutOrderUncheckedUpdateManyWithoutUserNestedInput
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  sessionBookings?: Prisma.SessionBookingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCheckoutOrdersInput = {
@@ -591,6 +616,7 @@ export type UserCreateWithoutCheckoutOrdersInput = {
   purchases?: Prisma.PurchaseCreateNestedManyWithoutUserInput
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  sessionBookings?: Prisma.SessionBookingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCheckoutOrdersInput = {
@@ -606,6 +632,7 @@ export type UserUncheckedCreateWithoutCheckoutOrdersInput = {
   purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  sessionBookings?: Prisma.SessionBookingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCheckoutOrdersInput = {
@@ -637,6 +664,7 @@ export type UserUpdateWithoutCheckoutOrdersInput = {
   purchases?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  sessionBookings?: Prisma.SessionBookingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCheckoutOrdersInput = {
@@ -652,6 +680,7 @@ export type UserUncheckedUpdateWithoutCheckoutOrdersInput = {
   purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  sessionBookings?: Prisma.SessionBookingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLessonProgressInput = {
@@ -667,6 +696,7 @@ export type UserCreateWithoutLessonProgressInput = {
   purchases?: Prisma.PurchaseCreateNestedManyWithoutUserInput
   checkoutOrders?: Prisma.CheckoutOrderCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  sessionBookings?: Prisma.SessionBookingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLessonProgressInput = {
@@ -682,6 +712,7 @@ export type UserUncheckedCreateWithoutLessonProgressInput = {
   purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
   checkoutOrders?: Prisma.CheckoutOrderUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  sessionBookings?: Prisma.SessionBookingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLessonProgressInput = {
@@ -713,6 +744,7 @@ export type UserUpdateWithoutLessonProgressInput = {
   purchases?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
   checkoutOrders?: Prisma.CheckoutOrderUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  sessionBookings?: Prisma.SessionBookingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLessonProgressInput = {
@@ -727,6 +759,87 @@ export type UserUncheckedUpdateWithoutLessonProgressInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
   checkoutOrders?: Prisma.CheckoutOrderUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  sessionBookings?: Prisma.SessionBookingUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSessionBookingsInput = {
+  id?: string
+  email: string
+  name?: string | null
+  passwordHash?: string | null
+  role?: $Enums.Role
+  passwordChangedAt?: Date | string | null
+  whatsapp?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutUserInput
+  checkoutOrders?: Prisma.CheckoutOrderCreateNestedManyWithoutUserInput
+  lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSessionBookingsInput = {
+  id?: string
+  email: string
+  name?: string | null
+  passwordHash?: string | null
+  role?: $Enums.Role
+  passwordChangedAt?: Date | string | null
+  whatsapp?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
+  checkoutOrders?: Prisma.CheckoutOrderUncheckedCreateNestedManyWithoutUserInput
+  lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSessionBookingsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionBookingsInput, Prisma.UserUncheckedCreateWithoutSessionBookingsInput>
+}
+
+export type UserUpsertWithoutSessionBookingsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSessionBookingsInput, Prisma.UserUncheckedUpdateWithoutSessionBookingsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionBookingsInput, Prisma.UserUncheckedCreateWithoutSessionBookingsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSessionBookingsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSessionBookingsInput, Prisma.UserUncheckedUpdateWithoutSessionBookingsInput>
+}
+
+export type UserUpdateWithoutSessionBookingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchases?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
+  checkoutOrders?: Prisma.CheckoutOrderUpdateManyWithoutUserNestedInput
+  lessonProgress?: Prisma.LessonProgressUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSessionBookingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
+  checkoutOrders?: Prisma.CheckoutOrderUncheckedUpdateManyWithoutUserNestedInput
+  lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -743,6 +856,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   purchases?: Prisma.PurchaseCreateNestedManyWithoutUserInput
   checkoutOrders?: Prisma.CheckoutOrderCreateNestedManyWithoutUserInput
   lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutUserInput
+  sessionBookings?: Prisma.SessionBookingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -758,6 +872,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
   checkoutOrders?: Prisma.CheckoutOrderUncheckedCreateNestedManyWithoutUserInput
   lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutUserInput
+  sessionBookings?: Prisma.SessionBookingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -789,6 +904,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   purchases?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
   checkoutOrders?: Prisma.CheckoutOrderUpdateManyWithoutUserNestedInput
   lessonProgress?: Prisma.LessonProgressUpdateManyWithoutUserNestedInput
+  sessionBookings?: Prisma.SessionBookingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -804,6 +920,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
   checkoutOrders?: Prisma.CheckoutOrderUncheckedUpdateManyWithoutUserNestedInput
   lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutUserNestedInput
+  sessionBookings?: Prisma.SessionBookingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -816,6 +933,7 @@ export type UserCountOutputType = {
   checkoutOrders: number
   lessonProgress: number
   passwordResetTokens: number
+  sessionBookings: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -823,6 +941,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   checkoutOrders?: boolean | UserCountOutputTypeCountCheckoutOrdersArgs
   lessonProgress?: boolean | UserCountOutputTypeCountLessonProgressArgs
   passwordResetTokens?: boolean | UserCountOutputTypeCountPasswordResetTokensArgs
+  sessionBookings?: boolean | UserCountOutputTypeCountSessionBookingsArgs
 }
 
 /**
@@ -863,6 +982,13 @@ export type UserCountOutputTypeCountPasswordResetTokensArgs<ExtArgs extends runt
   where?: Prisma.PasswordResetTokenWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSessionBookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SessionBookingWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -878,6 +1004,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   checkoutOrders?: boolean | Prisma.User$checkoutOrdersArgs<ExtArgs>
   lessonProgress?: boolean | Prisma.User$lessonProgressArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
+  sessionBookings?: boolean | Prisma.User$sessionBookingsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -923,6 +1050,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   checkoutOrders?: boolean | Prisma.User$checkoutOrdersArgs<ExtArgs>
   lessonProgress?: boolean | Prisma.User$lessonProgressArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
+  sessionBookings?: boolean | Prisma.User$sessionBookingsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -935,6 +1063,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     checkoutOrders: Prisma.$CheckoutOrderPayload<ExtArgs>[]
     lessonProgress: Prisma.$LessonProgressPayload<ExtArgs>[]
     passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
+    sessionBookings: Prisma.$SessionBookingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1344,6 +1473,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   checkoutOrders<T extends Prisma.User$checkoutOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$checkoutOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CheckoutOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   lessonProgress<T extends Prisma.User$lessonProgressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$lessonProgressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   passwordResetTokens<T extends Prisma.User$passwordResetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessionBookings<T extends Prisma.User$sessionBookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionBookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionBookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1868,6 +1998,30 @@ export type User$passwordResetTokensArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.PasswordResetTokenScalarFieldEnum | Prisma.PasswordResetTokenScalarFieldEnum[]
+}
+
+/**
+ * User.sessionBookings
+ */
+export type User$sessionBookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SessionBooking
+   */
+  select?: Prisma.SessionBookingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SessionBooking
+   */
+  omit?: Prisma.SessionBookingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionBookingInclude<ExtArgs> | null
+  where?: Prisma.SessionBookingWhereInput
+  orderBy?: Prisma.SessionBookingOrderByWithRelationInput | Prisma.SessionBookingOrderByWithRelationInput[]
+  cursor?: Prisma.SessionBookingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SessionBookingScalarFieldEnum | Prisma.SessionBookingScalarFieldEnum[]
 }
 
 /**

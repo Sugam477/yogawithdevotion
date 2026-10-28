@@ -39,6 +39,7 @@ export type PurchaseMinAggregateOutputType = {
   userId: string | null
   courseId: string | null
   pdfProgramId: string | null
+  sessionTypeId: string | null
   amountInSmallestUnit: number | null
   currency: $Enums.Currency | null
   provider: $Enums.PaymentProvider | null
@@ -53,6 +54,7 @@ export type PurchaseMaxAggregateOutputType = {
   userId: string | null
   courseId: string | null
   pdfProgramId: string | null
+  sessionTypeId: string | null
   amountInSmallestUnit: number | null
   currency: $Enums.Currency | null
   provider: $Enums.PaymentProvider | null
@@ -67,6 +69,7 @@ export type PurchaseCountAggregateOutputType = {
   userId: number
   courseId: number
   pdfProgramId: number
+  sessionTypeId: number
   amountInSmallestUnit: number
   currency: number
   provider: number
@@ -91,6 +94,7 @@ export type PurchaseMinAggregateInputType = {
   userId?: true
   courseId?: true
   pdfProgramId?: true
+  sessionTypeId?: true
   amountInSmallestUnit?: true
   currency?: true
   provider?: true
@@ -105,6 +109,7 @@ export type PurchaseMaxAggregateInputType = {
   userId?: true
   courseId?: true
   pdfProgramId?: true
+  sessionTypeId?: true
   amountInSmallestUnit?: true
   currency?: true
   provider?: true
@@ -119,6 +124,7 @@ export type PurchaseCountAggregateInputType = {
   userId?: true
   courseId?: true
   pdfProgramId?: true
+  sessionTypeId?: true
   amountInSmallestUnit?: true
   currency?: true
   provider?: true
@@ -220,6 +226,7 @@ export type PurchaseGroupByOutputType = {
   userId: string
   courseId: string | null
   pdfProgramId: string | null
+  sessionTypeId: string | null
   amountInSmallestUnit: number
   currency: $Enums.Currency
   provider: $Enums.PaymentProvider
@@ -257,6 +264,7 @@ export type PurchaseWhereInput = {
   userId?: Prisma.StringFilter<"Purchase"> | string
   courseId?: Prisma.StringNullableFilter<"Purchase"> | string | null
   pdfProgramId?: Prisma.StringNullableFilter<"Purchase"> | string | null
+  sessionTypeId?: Prisma.StringNullableFilter<"Purchase"> | string | null
   amountInSmallestUnit?: Prisma.IntFilter<"Purchase"> | number
   currency?: Prisma.EnumCurrencyFilter<"Purchase"> | $Enums.Currency
   provider?: Prisma.EnumPaymentProviderFilter<"Purchase"> | $Enums.PaymentProvider
@@ -267,6 +275,8 @@ export type PurchaseWhereInput = {
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
   pdfProgram?: Prisma.XOR<Prisma.PdfProgramNullableScalarRelationFilter, Prisma.PdfProgramWhereInput> | null
+  sessionType?: Prisma.XOR<Prisma.SessionTypeNullableScalarRelationFilter, Prisma.SessionTypeWhereInput> | null
+  sessionBooking?: Prisma.XOR<Prisma.SessionBookingNullableScalarRelationFilter, Prisma.SessionBookingWhereInput> | null
 }
 
 export type PurchaseOrderByWithRelationInput = {
@@ -274,6 +284,7 @@ export type PurchaseOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   courseId?: Prisma.SortOrderInput | Prisma.SortOrder
   pdfProgramId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sessionTypeId?: Prisma.SortOrderInput | Prisma.SortOrder
   amountInSmallestUnit?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   provider?: Prisma.SortOrder
@@ -284,6 +295,8 @@ export type PurchaseOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   course?: Prisma.CourseOrderByWithRelationInput
   pdfProgram?: Prisma.PdfProgramOrderByWithRelationInput
+  sessionType?: Prisma.SessionTypeOrderByWithRelationInput
+  sessionBooking?: Prisma.SessionBookingOrderByWithRelationInput
 }
 
 export type PurchaseWhereUniqueInput = Prisma.AtLeast<{
@@ -295,6 +308,7 @@ export type PurchaseWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.StringFilter<"Purchase"> | string
   courseId?: Prisma.StringNullableFilter<"Purchase"> | string | null
   pdfProgramId?: Prisma.StringNullableFilter<"Purchase"> | string | null
+  sessionTypeId?: Prisma.StringNullableFilter<"Purchase"> | string | null
   amountInSmallestUnit?: Prisma.IntFilter<"Purchase"> | number
   currency?: Prisma.EnumCurrencyFilter<"Purchase"> | $Enums.Currency
   provider?: Prisma.EnumPaymentProviderFilter<"Purchase"> | $Enums.PaymentProvider
@@ -304,6 +318,8 @@ export type PurchaseWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
   pdfProgram?: Prisma.XOR<Prisma.PdfProgramNullableScalarRelationFilter, Prisma.PdfProgramWhereInput> | null
+  sessionType?: Prisma.XOR<Prisma.SessionTypeNullableScalarRelationFilter, Prisma.SessionTypeWhereInput> | null
+  sessionBooking?: Prisma.XOR<Prisma.SessionBookingNullableScalarRelationFilter, Prisma.SessionBookingWhereInput> | null
 }, "id" | "providerPaymentId">
 
 export type PurchaseOrderByWithAggregationInput = {
@@ -311,6 +327,7 @@ export type PurchaseOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   courseId?: Prisma.SortOrderInput | Prisma.SortOrder
   pdfProgramId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sessionTypeId?: Prisma.SortOrderInput | Prisma.SortOrder
   amountInSmallestUnit?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   provider?: Prisma.SortOrder
@@ -333,6 +350,7 @@ export type PurchaseScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"Purchase"> | string
   courseId?: Prisma.StringNullableWithAggregatesFilter<"Purchase"> | string | null
   pdfProgramId?: Prisma.StringNullableWithAggregatesFilter<"Purchase"> | string | null
+  sessionTypeId?: Prisma.StringNullableWithAggregatesFilter<"Purchase"> | string | null
   amountInSmallestUnit?: Prisma.IntWithAggregatesFilter<"Purchase"> | number
   currency?: Prisma.EnumCurrencyWithAggregatesFilter<"Purchase"> | $Enums.Currency
   provider?: Prisma.EnumPaymentProviderWithAggregatesFilter<"Purchase"> | $Enums.PaymentProvider
@@ -354,6 +372,8 @@ export type PurchaseCreateInput = {
   user: Prisma.UserCreateNestedOneWithoutPurchasesInput
   course?: Prisma.CourseCreateNestedOneWithoutPurchasesInput
   pdfProgram?: Prisma.PdfProgramCreateNestedOneWithoutPurchasesInput
+  sessionType?: Prisma.SessionTypeCreateNestedOneWithoutPurchasesInput
+  sessionBooking?: Prisma.SessionBookingCreateNestedOneWithoutPurchaseInput
 }
 
 export type PurchaseUncheckedCreateInput = {
@@ -361,6 +381,7 @@ export type PurchaseUncheckedCreateInput = {
   userId: string
   courseId?: string | null
   pdfProgramId?: string | null
+  sessionTypeId?: string | null
   amountInSmallestUnit: number
   currency: $Enums.Currency
   provider: $Enums.PaymentProvider
@@ -368,6 +389,7 @@ export type PurchaseUncheckedCreateInput = {
   status?: $Enums.PurchaseStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  sessionBooking?: Prisma.SessionBookingUncheckedCreateNestedOneWithoutPurchaseInput
 }
 
 export type PurchaseUpdateInput = {
@@ -382,6 +404,8 @@ export type PurchaseUpdateInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutPurchasesNestedInput
   course?: Prisma.CourseUpdateOneWithoutPurchasesNestedInput
   pdfProgram?: Prisma.PdfProgramUpdateOneWithoutPurchasesNestedInput
+  sessionType?: Prisma.SessionTypeUpdateOneWithoutPurchasesNestedInput
+  sessionBooking?: Prisma.SessionBookingUpdateOneWithoutPurchaseNestedInput
 }
 
 export type PurchaseUncheckedUpdateInput = {
@@ -389,6 +413,7 @@ export type PurchaseUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pdfProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
@@ -396,6 +421,7 @@ export type PurchaseUncheckedUpdateInput = {
   status?: Prisma.EnumPurchaseStatusFieldUpdateOperationsInput | $Enums.PurchaseStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessionBooking?: Prisma.SessionBookingUncheckedUpdateOneWithoutPurchaseNestedInput
 }
 
 export type PurchaseCreateManyInput = {
@@ -403,6 +429,7 @@ export type PurchaseCreateManyInput = {
   userId: string
   courseId?: string | null
   pdfProgramId?: string | null
+  sessionTypeId?: string | null
   amountInSmallestUnit: number
   currency: $Enums.Currency
   provider: $Enums.PaymentProvider
@@ -428,6 +455,7 @@ export type PurchaseUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pdfProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
@@ -452,6 +480,7 @@ export type PurchaseCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
   pdfProgramId?: Prisma.SortOrder
+  sessionTypeId?: Prisma.SortOrder
   amountInSmallestUnit?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   provider?: Prisma.SortOrder
@@ -470,6 +499,7 @@ export type PurchaseMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
   pdfProgramId?: Prisma.SortOrder
+  sessionTypeId?: Prisma.SortOrder
   amountInSmallestUnit?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   provider?: Prisma.SortOrder
@@ -484,6 +514,7 @@ export type PurchaseMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
   pdfProgramId?: Prisma.SortOrder
+  sessionTypeId?: Prisma.SortOrder
   amountInSmallestUnit?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   provider?: Prisma.SortOrder
@@ -495,6 +526,11 @@ export type PurchaseMinOrderByAggregateInput = {
 
 export type PurchaseSumOrderByAggregateInput = {
   amountInSmallestUnit?: Prisma.SortOrder
+}
+
+export type PurchaseScalarRelationFilter = {
+  is?: Prisma.PurchaseWhereInput
+  isNot?: Prisma.PurchaseWhereInput
 }
 
 export type PurchaseCreateNestedManyWithoutUserInput = {
@@ -635,6 +671,62 @@ export type PurchaseUncheckedUpdateManyWithoutPdfProgramNestedInput = {
   deleteMany?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
 }
 
+export type PurchaseCreateNestedManyWithoutSessionTypeInput = {
+  create?: Prisma.XOR<Prisma.PurchaseCreateWithoutSessionTypeInput, Prisma.PurchaseUncheckedCreateWithoutSessionTypeInput> | Prisma.PurchaseCreateWithoutSessionTypeInput[] | Prisma.PurchaseUncheckedCreateWithoutSessionTypeInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutSessionTypeInput | Prisma.PurchaseCreateOrConnectWithoutSessionTypeInput[]
+  createMany?: Prisma.PurchaseCreateManySessionTypeInputEnvelope
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+}
+
+export type PurchaseUncheckedCreateNestedManyWithoutSessionTypeInput = {
+  create?: Prisma.XOR<Prisma.PurchaseCreateWithoutSessionTypeInput, Prisma.PurchaseUncheckedCreateWithoutSessionTypeInput> | Prisma.PurchaseCreateWithoutSessionTypeInput[] | Prisma.PurchaseUncheckedCreateWithoutSessionTypeInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutSessionTypeInput | Prisma.PurchaseCreateOrConnectWithoutSessionTypeInput[]
+  createMany?: Prisma.PurchaseCreateManySessionTypeInputEnvelope
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+}
+
+export type PurchaseUpdateManyWithoutSessionTypeNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseCreateWithoutSessionTypeInput, Prisma.PurchaseUncheckedCreateWithoutSessionTypeInput> | Prisma.PurchaseCreateWithoutSessionTypeInput[] | Prisma.PurchaseUncheckedCreateWithoutSessionTypeInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutSessionTypeInput | Prisma.PurchaseCreateOrConnectWithoutSessionTypeInput[]
+  upsert?: Prisma.PurchaseUpsertWithWhereUniqueWithoutSessionTypeInput | Prisma.PurchaseUpsertWithWhereUniqueWithoutSessionTypeInput[]
+  createMany?: Prisma.PurchaseCreateManySessionTypeInputEnvelope
+  set?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  disconnect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  delete?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  update?: Prisma.PurchaseUpdateWithWhereUniqueWithoutSessionTypeInput | Prisma.PurchaseUpdateWithWhereUniqueWithoutSessionTypeInput[]
+  updateMany?: Prisma.PurchaseUpdateManyWithWhereWithoutSessionTypeInput | Prisma.PurchaseUpdateManyWithWhereWithoutSessionTypeInput[]
+  deleteMany?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
+}
+
+export type PurchaseUncheckedUpdateManyWithoutSessionTypeNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseCreateWithoutSessionTypeInput, Prisma.PurchaseUncheckedCreateWithoutSessionTypeInput> | Prisma.PurchaseCreateWithoutSessionTypeInput[] | Prisma.PurchaseUncheckedCreateWithoutSessionTypeInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutSessionTypeInput | Prisma.PurchaseCreateOrConnectWithoutSessionTypeInput[]
+  upsert?: Prisma.PurchaseUpsertWithWhereUniqueWithoutSessionTypeInput | Prisma.PurchaseUpsertWithWhereUniqueWithoutSessionTypeInput[]
+  createMany?: Prisma.PurchaseCreateManySessionTypeInputEnvelope
+  set?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  disconnect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  delete?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  update?: Prisma.PurchaseUpdateWithWhereUniqueWithoutSessionTypeInput | Prisma.PurchaseUpdateWithWhereUniqueWithoutSessionTypeInput[]
+  updateMany?: Prisma.PurchaseUpdateManyWithWhereWithoutSessionTypeInput | Prisma.PurchaseUpdateManyWithWhereWithoutSessionTypeInput[]
+  deleteMany?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
+}
+
+export type PurchaseCreateNestedOneWithoutSessionBookingInput = {
+  create?: Prisma.XOR<Prisma.PurchaseCreateWithoutSessionBookingInput, Prisma.PurchaseUncheckedCreateWithoutSessionBookingInput>
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutSessionBookingInput
+  connect?: Prisma.PurchaseWhereUniqueInput
+}
+
+export type PurchaseUpdateOneRequiredWithoutSessionBookingNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseCreateWithoutSessionBookingInput, Prisma.PurchaseUncheckedCreateWithoutSessionBookingInput>
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutSessionBookingInput
+  upsert?: Prisma.PurchaseUpsertWithoutSessionBookingInput
+  connect?: Prisma.PurchaseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseUpdateToOneWithWhereWithoutSessionBookingInput, Prisma.PurchaseUpdateWithoutSessionBookingInput>, Prisma.PurchaseUncheckedUpdateWithoutSessionBookingInput>
+}
+
 export type PurchaseCreateWithoutUserInput = {
   id?: string
   amountInSmallestUnit: number
@@ -646,12 +738,15 @@ export type PurchaseCreateWithoutUserInput = {
   updatedAt?: Date | string
   course?: Prisma.CourseCreateNestedOneWithoutPurchasesInput
   pdfProgram?: Prisma.PdfProgramCreateNestedOneWithoutPurchasesInput
+  sessionType?: Prisma.SessionTypeCreateNestedOneWithoutPurchasesInput
+  sessionBooking?: Prisma.SessionBookingCreateNestedOneWithoutPurchaseInput
 }
 
 export type PurchaseUncheckedCreateWithoutUserInput = {
   id?: string
   courseId?: string | null
   pdfProgramId?: string | null
+  sessionTypeId?: string | null
   amountInSmallestUnit: number
   currency: $Enums.Currency
   provider: $Enums.PaymentProvider
@@ -659,6 +754,7 @@ export type PurchaseUncheckedCreateWithoutUserInput = {
   status?: $Enums.PurchaseStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  sessionBooking?: Prisma.SessionBookingUncheckedCreateNestedOneWithoutPurchaseInput
 }
 
 export type PurchaseCreateOrConnectWithoutUserInput = {
@@ -695,6 +791,7 @@ export type PurchaseScalarWhereInput = {
   userId?: Prisma.StringFilter<"Purchase"> | string
   courseId?: Prisma.StringNullableFilter<"Purchase"> | string | null
   pdfProgramId?: Prisma.StringNullableFilter<"Purchase"> | string | null
+  sessionTypeId?: Prisma.StringNullableFilter<"Purchase"> | string | null
   amountInSmallestUnit?: Prisma.IntFilter<"Purchase"> | number
   currency?: Prisma.EnumCurrencyFilter<"Purchase"> | $Enums.Currency
   provider?: Prisma.EnumPaymentProviderFilter<"Purchase"> | $Enums.PaymentProvider
@@ -715,12 +812,15 @@ export type PurchaseCreateWithoutCourseInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPurchasesInput
   pdfProgram?: Prisma.PdfProgramCreateNestedOneWithoutPurchasesInput
+  sessionType?: Prisma.SessionTypeCreateNestedOneWithoutPurchasesInput
+  sessionBooking?: Prisma.SessionBookingCreateNestedOneWithoutPurchaseInput
 }
 
 export type PurchaseUncheckedCreateWithoutCourseInput = {
   id?: string
   userId: string
   pdfProgramId?: string | null
+  sessionTypeId?: string | null
   amountInSmallestUnit: number
   currency: $Enums.Currency
   provider: $Enums.PaymentProvider
@@ -728,6 +828,7 @@ export type PurchaseUncheckedCreateWithoutCourseInput = {
   status?: $Enums.PurchaseStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  sessionBooking?: Prisma.SessionBookingUncheckedCreateNestedOneWithoutPurchaseInput
 }
 
 export type PurchaseCreateOrConnectWithoutCourseInput = {
@@ -767,12 +868,15 @@ export type PurchaseCreateWithoutPdfProgramInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPurchasesInput
   course?: Prisma.CourseCreateNestedOneWithoutPurchasesInput
+  sessionType?: Prisma.SessionTypeCreateNestedOneWithoutPurchasesInput
+  sessionBooking?: Prisma.SessionBookingCreateNestedOneWithoutPurchaseInput
 }
 
 export type PurchaseUncheckedCreateWithoutPdfProgramInput = {
   id?: string
   userId: string
   courseId?: string | null
+  sessionTypeId?: string | null
   amountInSmallestUnit: number
   currency: $Enums.Currency
   provider: $Enums.PaymentProvider
@@ -780,6 +884,7 @@ export type PurchaseUncheckedCreateWithoutPdfProgramInput = {
   status?: $Enums.PurchaseStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  sessionBooking?: Prisma.SessionBookingUncheckedCreateNestedOneWithoutPurchaseInput
 }
 
 export type PurchaseCreateOrConnectWithoutPdfProgramInput = {
@@ -808,10 +913,143 @@ export type PurchaseUpdateManyWithWhereWithoutPdfProgramInput = {
   data: Prisma.XOR<Prisma.PurchaseUpdateManyMutationInput, Prisma.PurchaseUncheckedUpdateManyWithoutPdfProgramInput>
 }
 
+export type PurchaseCreateWithoutSessionTypeInput = {
+  id?: string
+  amountInSmallestUnit: number
+  currency: $Enums.Currency
+  provider: $Enums.PaymentProvider
+  providerPaymentId: string
+  status?: $Enums.PurchaseStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPurchasesInput
+  course?: Prisma.CourseCreateNestedOneWithoutPurchasesInput
+  pdfProgram?: Prisma.PdfProgramCreateNestedOneWithoutPurchasesInput
+  sessionBooking?: Prisma.SessionBookingCreateNestedOneWithoutPurchaseInput
+}
+
+export type PurchaseUncheckedCreateWithoutSessionTypeInput = {
+  id?: string
+  userId: string
+  courseId?: string | null
+  pdfProgramId?: string | null
+  amountInSmallestUnit: number
+  currency: $Enums.Currency
+  provider: $Enums.PaymentProvider
+  providerPaymentId: string
+  status?: $Enums.PurchaseStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessionBooking?: Prisma.SessionBookingUncheckedCreateNestedOneWithoutPurchaseInput
+}
+
+export type PurchaseCreateOrConnectWithoutSessionTypeInput = {
+  where: Prisma.PurchaseWhereUniqueInput
+  create: Prisma.XOR<Prisma.PurchaseCreateWithoutSessionTypeInput, Prisma.PurchaseUncheckedCreateWithoutSessionTypeInput>
+}
+
+export type PurchaseCreateManySessionTypeInputEnvelope = {
+  data: Prisma.PurchaseCreateManySessionTypeInput | Prisma.PurchaseCreateManySessionTypeInput[]
+  skipDuplicates?: boolean
+}
+
+export type PurchaseUpsertWithWhereUniqueWithoutSessionTypeInput = {
+  where: Prisma.PurchaseWhereUniqueInput
+  update: Prisma.XOR<Prisma.PurchaseUpdateWithoutSessionTypeInput, Prisma.PurchaseUncheckedUpdateWithoutSessionTypeInput>
+  create: Prisma.XOR<Prisma.PurchaseCreateWithoutSessionTypeInput, Prisma.PurchaseUncheckedCreateWithoutSessionTypeInput>
+}
+
+export type PurchaseUpdateWithWhereUniqueWithoutSessionTypeInput = {
+  where: Prisma.PurchaseWhereUniqueInput
+  data: Prisma.XOR<Prisma.PurchaseUpdateWithoutSessionTypeInput, Prisma.PurchaseUncheckedUpdateWithoutSessionTypeInput>
+}
+
+export type PurchaseUpdateManyWithWhereWithoutSessionTypeInput = {
+  where: Prisma.PurchaseScalarWhereInput
+  data: Prisma.XOR<Prisma.PurchaseUpdateManyMutationInput, Prisma.PurchaseUncheckedUpdateManyWithoutSessionTypeInput>
+}
+
+export type PurchaseCreateWithoutSessionBookingInput = {
+  id?: string
+  amountInSmallestUnit: number
+  currency: $Enums.Currency
+  provider: $Enums.PaymentProvider
+  providerPaymentId: string
+  status?: $Enums.PurchaseStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPurchasesInput
+  course?: Prisma.CourseCreateNestedOneWithoutPurchasesInput
+  pdfProgram?: Prisma.PdfProgramCreateNestedOneWithoutPurchasesInput
+  sessionType?: Prisma.SessionTypeCreateNestedOneWithoutPurchasesInput
+}
+
+export type PurchaseUncheckedCreateWithoutSessionBookingInput = {
+  id?: string
+  userId: string
+  courseId?: string | null
+  pdfProgramId?: string | null
+  sessionTypeId?: string | null
+  amountInSmallestUnit: number
+  currency: $Enums.Currency
+  provider: $Enums.PaymentProvider
+  providerPaymentId: string
+  status?: $Enums.PurchaseStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PurchaseCreateOrConnectWithoutSessionBookingInput = {
+  where: Prisma.PurchaseWhereUniqueInput
+  create: Prisma.XOR<Prisma.PurchaseCreateWithoutSessionBookingInput, Prisma.PurchaseUncheckedCreateWithoutSessionBookingInput>
+}
+
+export type PurchaseUpsertWithoutSessionBookingInput = {
+  update: Prisma.XOR<Prisma.PurchaseUpdateWithoutSessionBookingInput, Prisma.PurchaseUncheckedUpdateWithoutSessionBookingInput>
+  create: Prisma.XOR<Prisma.PurchaseCreateWithoutSessionBookingInput, Prisma.PurchaseUncheckedCreateWithoutSessionBookingInput>
+  where?: Prisma.PurchaseWhereInput
+}
+
+export type PurchaseUpdateToOneWithWhereWithoutSessionBookingInput = {
+  where?: Prisma.PurchaseWhereInput
+  data: Prisma.XOR<Prisma.PurchaseUpdateWithoutSessionBookingInput, Prisma.PurchaseUncheckedUpdateWithoutSessionBookingInput>
+}
+
+export type PurchaseUpdateWithoutSessionBookingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+  providerPaymentId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPurchaseStatusFieldUpdateOperationsInput | $Enums.PurchaseStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPurchasesNestedInput
+  course?: Prisma.CourseUpdateOneWithoutPurchasesNestedInput
+  pdfProgram?: Prisma.PdfProgramUpdateOneWithoutPurchasesNestedInput
+  sessionType?: Prisma.SessionTypeUpdateOneWithoutPurchasesNestedInput
+}
+
+export type PurchaseUncheckedUpdateWithoutSessionBookingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pdfProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+  providerPaymentId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPurchaseStatusFieldUpdateOperationsInput | $Enums.PurchaseStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type PurchaseCreateManyUserInput = {
   id?: string
   courseId?: string | null
   pdfProgramId?: string | null
+  sessionTypeId?: string | null
   amountInSmallestUnit: number
   currency: $Enums.Currency
   provider: $Enums.PaymentProvider
@@ -832,12 +1070,15 @@ export type PurchaseUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   course?: Prisma.CourseUpdateOneWithoutPurchasesNestedInput
   pdfProgram?: Prisma.PdfProgramUpdateOneWithoutPurchasesNestedInput
+  sessionType?: Prisma.SessionTypeUpdateOneWithoutPurchasesNestedInput
+  sessionBooking?: Prisma.SessionBookingUpdateOneWithoutPurchaseNestedInput
 }
 
 export type PurchaseUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pdfProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
@@ -845,12 +1086,14 @@ export type PurchaseUncheckedUpdateWithoutUserInput = {
   status?: Prisma.EnumPurchaseStatusFieldUpdateOperationsInput | $Enums.PurchaseStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessionBooking?: Prisma.SessionBookingUncheckedUpdateOneWithoutPurchaseNestedInput
 }
 
 export type PurchaseUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pdfProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
@@ -864,6 +1107,7 @@ export type PurchaseCreateManyCourseInput = {
   id?: string
   userId: string
   pdfProgramId?: string | null
+  sessionTypeId?: string | null
   amountInSmallestUnit: number
   currency: $Enums.Currency
   provider: $Enums.PaymentProvider
@@ -884,12 +1128,15 @@ export type PurchaseUpdateWithoutCourseInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPurchasesNestedInput
   pdfProgram?: Prisma.PdfProgramUpdateOneWithoutPurchasesNestedInput
+  sessionType?: Prisma.SessionTypeUpdateOneWithoutPurchasesNestedInput
+  sessionBooking?: Prisma.SessionBookingUpdateOneWithoutPurchaseNestedInput
 }
 
 export type PurchaseUncheckedUpdateWithoutCourseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   pdfProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
@@ -897,12 +1144,14 @@ export type PurchaseUncheckedUpdateWithoutCourseInput = {
   status?: Prisma.EnumPurchaseStatusFieldUpdateOperationsInput | $Enums.PurchaseStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessionBooking?: Prisma.SessionBookingUncheckedUpdateOneWithoutPurchaseNestedInput
 }
 
 export type PurchaseUncheckedUpdateManyWithoutCourseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   pdfProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
@@ -916,6 +1165,7 @@ export type PurchaseCreateManyPdfProgramInput = {
   id?: string
   userId: string
   courseId?: string | null
+  sessionTypeId?: string | null
   amountInSmallestUnit: number
   currency: $Enums.Currency
   provider: $Enums.PaymentProvider
@@ -936,12 +1186,30 @@ export type PurchaseUpdateWithoutPdfProgramInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPurchasesNestedInput
   course?: Prisma.CourseUpdateOneWithoutPurchasesNestedInput
+  sessionType?: Prisma.SessionTypeUpdateOneWithoutPurchasesNestedInput
+  sessionBooking?: Prisma.SessionBookingUpdateOneWithoutPurchaseNestedInput
 }
 
 export type PurchaseUncheckedUpdateWithoutPdfProgramInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+  providerPaymentId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPurchaseStatusFieldUpdateOperationsInput | $Enums.PurchaseStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessionBooking?: Prisma.SessionBookingUncheckedUpdateOneWithoutPurchaseNestedInput
+}
+
+export type PurchaseUncheckedUpdateManyWithoutPdfProgramInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
@@ -951,10 +1219,55 @@ export type PurchaseUncheckedUpdateWithoutPdfProgramInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type PurchaseUncheckedUpdateManyWithoutPdfProgramInput = {
+export type PurchaseCreateManySessionTypeInput = {
+  id?: string
+  userId: string
+  courseId?: string | null
+  pdfProgramId?: string | null
+  amountInSmallestUnit: number
+  currency: $Enums.Currency
+  provider: $Enums.PaymentProvider
+  providerPaymentId: string
+  status?: $Enums.PurchaseStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PurchaseUpdateWithoutSessionTypeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+  providerPaymentId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPurchaseStatusFieldUpdateOperationsInput | $Enums.PurchaseStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPurchasesNestedInput
+  course?: Prisma.CourseUpdateOneWithoutPurchasesNestedInput
+  pdfProgram?: Prisma.PdfProgramUpdateOneWithoutPurchasesNestedInput
+  sessionBooking?: Prisma.SessionBookingUpdateOneWithoutPurchaseNestedInput
+}
+
+export type PurchaseUncheckedUpdateWithoutSessionTypeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pdfProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+  providerPaymentId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPurchaseStatusFieldUpdateOperationsInput | $Enums.PurchaseStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessionBooking?: Prisma.SessionBookingUncheckedUpdateOneWithoutPurchaseNestedInput
+}
+
+export type PurchaseUncheckedUpdateManyWithoutSessionTypeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  courseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pdfProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amountInSmallestUnit?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
@@ -971,6 +1284,7 @@ export type PurchaseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   userId?: boolean
   courseId?: boolean
   pdfProgramId?: boolean
+  sessionTypeId?: boolean
   amountInSmallestUnit?: boolean
   currency?: boolean
   provider?: boolean
@@ -981,6 +1295,8 @@ export type PurchaseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   course?: boolean | Prisma.Purchase$courseArgs<ExtArgs>
   pdfProgram?: boolean | Prisma.Purchase$pdfProgramArgs<ExtArgs>
+  sessionType?: boolean | Prisma.Purchase$sessionTypeArgs<ExtArgs>
+  sessionBooking?: boolean | Prisma.Purchase$sessionBookingArgs<ExtArgs>
 }, ExtArgs["result"]["purchase"]>
 
 export type PurchaseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -988,6 +1304,7 @@ export type PurchaseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   userId?: boolean
   courseId?: boolean
   pdfProgramId?: boolean
+  sessionTypeId?: boolean
   amountInSmallestUnit?: boolean
   currency?: boolean
   provider?: boolean
@@ -998,6 +1315,7 @@ export type PurchaseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   course?: boolean | Prisma.Purchase$courseArgs<ExtArgs>
   pdfProgram?: boolean | Prisma.Purchase$pdfProgramArgs<ExtArgs>
+  sessionType?: boolean | Prisma.Purchase$sessionTypeArgs<ExtArgs>
 }, ExtArgs["result"]["purchase"]>
 
 export type PurchaseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1005,6 +1323,7 @@ export type PurchaseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   userId?: boolean
   courseId?: boolean
   pdfProgramId?: boolean
+  sessionTypeId?: boolean
   amountInSmallestUnit?: boolean
   currency?: boolean
   provider?: boolean
@@ -1015,6 +1334,7 @@ export type PurchaseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   course?: boolean | Prisma.Purchase$courseArgs<ExtArgs>
   pdfProgram?: boolean | Prisma.Purchase$pdfProgramArgs<ExtArgs>
+  sessionType?: boolean | Prisma.Purchase$sessionTypeArgs<ExtArgs>
 }, ExtArgs["result"]["purchase"]>
 
 export type PurchaseSelectScalar = {
@@ -1022,6 +1342,7 @@ export type PurchaseSelectScalar = {
   userId?: boolean
   courseId?: boolean
   pdfProgramId?: boolean
+  sessionTypeId?: boolean
   amountInSmallestUnit?: boolean
   currency?: boolean
   provider?: boolean
@@ -1031,21 +1352,25 @@ export type PurchaseSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PurchaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "courseId" | "pdfProgramId" | "amountInSmallestUnit" | "currency" | "provider" | "providerPaymentId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["purchase"]>
+export type PurchaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "courseId" | "pdfProgramId" | "sessionTypeId" | "amountInSmallestUnit" | "currency" | "provider" | "providerPaymentId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["purchase"]>
 export type PurchaseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   course?: boolean | Prisma.Purchase$courseArgs<ExtArgs>
   pdfProgram?: boolean | Prisma.Purchase$pdfProgramArgs<ExtArgs>
+  sessionType?: boolean | Prisma.Purchase$sessionTypeArgs<ExtArgs>
+  sessionBooking?: boolean | Prisma.Purchase$sessionBookingArgs<ExtArgs>
 }
 export type PurchaseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   course?: boolean | Prisma.Purchase$courseArgs<ExtArgs>
   pdfProgram?: boolean | Prisma.Purchase$pdfProgramArgs<ExtArgs>
+  sessionType?: boolean | Prisma.Purchase$sessionTypeArgs<ExtArgs>
 }
 export type PurchaseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   course?: boolean | Prisma.Purchase$courseArgs<ExtArgs>
   pdfProgram?: boolean | Prisma.Purchase$pdfProgramArgs<ExtArgs>
+  sessionType?: boolean | Prisma.Purchase$sessionTypeArgs<ExtArgs>
 }
 
 export type $PurchasePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1054,12 +1379,15 @@ export type $PurchasePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     user: Prisma.$UserPayload<ExtArgs>
     course: Prisma.$CoursePayload<ExtArgs> | null
     pdfProgram: Prisma.$PdfProgramPayload<ExtArgs> | null
+    sessionType: Prisma.$SessionTypePayload<ExtArgs> | null
+    sessionBooking: Prisma.$SessionBookingPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
     courseId: string | null
     pdfProgramId: string | null
+    sessionTypeId: string | null
     amountInSmallestUnit: number
     currency: $Enums.Currency
     provider: $Enums.PaymentProvider
@@ -1464,6 +1792,8 @@ export interface Prisma__PurchaseClient<T, Null = never, ExtArgs extends runtime
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   course<T extends Prisma.Purchase$courseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Purchase$courseArgs<ExtArgs>>): Prisma.Prisma__CourseClient<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   pdfProgram<T extends Prisma.Purchase$pdfProgramArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Purchase$pdfProgramArgs<ExtArgs>>): Prisma.Prisma__PdfProgramClient<runtime.Types.Result.GetResult<Prisma.$PdfProgramPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  sessionType<T extends Prisma.Purchase$sessionTypeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Purchase$sessionTypeArgs<ExtArgs>>): Prisma.Prisma__SessionTypeClient<runtime.Types.Result.GetResult<Prisma.$SessionTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  sessionBooking<T extends Prisma.Purchase$sessionBookingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Purchase$sessionBookingArgs<ExtArgs>>): Prisma.Prisma__SessionBookingClient<runtime.Types.Result.GetResult<Prisma.$SessionBookingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1497,6 +1827,7 @@ export interface PurchaseFieldRefs {
   readonly userId: Prisma.FieldRef<"Purchase", 'String'>
   readonly courseId: Prisma.FieldRef<"Purchase", 'String'>
   readonly pdfProgramId: Prisma.FieldRef<"Purchase", 'String'>
+  readonly sessionTypeId: Prisma.FieldRef<"Purchase", 'String'>
   readonly amountInSmallestUnit: Prisma.FieldRef<"Purchase", 'Int'>
   readonly currency: Prisma.FieldRef<"Purchase", 'Currency'>
   readonly provider: Prisma.FieldRef<"Purchase", 'PaymentProvider'>
@@ -1940,6 +2271,44 @@ export type Purchase$pdfProgramArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.PdfProgramInclude<ExtArgs> | null
   where?: Prisma.PdfProgramWhereInput
+}
+
+/**
+ * Purchase.sessionType
+ */
+export type Purchase$sessionTypeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SessionType
+   */
+  select?: Prisma.SessionTypeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SessionType
+   */
+  omit?: Prisma.SessionTypeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionTypeInclude<ExtArgs> | null
+  where?: Prisma.SessionTypeWhereInput
+}
+
+/**
+ * Purchase.sessionBooking
+ */
+export type Purchase$sessionBookingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SessionBooking
+   */
+  select?: Prisma.SessionBookingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SessionBooking
+   */
+  omit?: Prisma.SessionBookingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionBookingInclude<ExtArgs> | null
+  where?: Prisma.SessionBookingWhereInput
 }
 
 /**

@@ -5,7 +5,14 @@ import { auth } from "@/lib/auth";
 import { getLessonAccessFields } from "@/lib/queries/lessons";
 import { getPdfProgramFileFields } from "@/lib/queries/pdf-programs";
 import { hasCompletedCoursePurchase, hasCompletedPdfProgramPurchase } from "@/lib/queries/purchases";
+import {
+  claimSessionBooking,
+  getSessionBookingForScheduling,
+  type ClaimResult,
+} from "@/lib/queries/session-bookings";
+import { getSessionTypeByCalEventSlug } from "@/lib/queries/session-types";
 import { getSessionUserById, getUserById } from "@/lib/queries/users";
+import { recordIdSchema } from "@/lib/validations/course";
 
 /*
  * Every access decision in the app lives in this file. If an access check
@@ -138,4 +145,54 @@ export async function canDownloadPdfProgram(pdfProgramId: string) {
     isAllowed: true as const,
     pdfProgram: { slug: pdfProgram.slug, fileStorageKey: pdfProgram.fileStorageKey },
   };
+}
+
+/**
+ * Who may open a paid session's booking page: only the student who paid for
+ * it. Not even the admin — the calendar would book in their name. The admin
+ * sees every paid session in Admin → Sessions instead.
+ */
+export async function canViewSessionBooking(sessionBookingId: string) {
+  const parsedSessionBookingId = recordIdSchema.safeParse(sessionBookingId);
+  if (!parsedSessionBookingId.success) return { isAllowed: false as const };
+
+  const user = await getCurrentUser();
+  if (!user) return { isAllowed: false as const };
+  const sessionBooking = await getSessionBookingForScheduling(parsedSessionBookingId.data);
+  if (!sessionBooking) return { isAllowed: false as const };
+  if (sessionBooking.userId !== user.id) return { isAllowed: false as const };
+
+  return { isAllowed: true as const, sessionBooking, user };
+}
+
+export type CalBookingDecision =
+  | { verdict: "not-a-paid-session" }
+  | { verdict: "allowed"; claimResult: Exclude<ClaimResult, "not-claimable"> }
+  | { verdict: "unpaid" };
+
+/**
+ * The rule for every Cal.com booking (CLAUDE.md §5: payment first, never the browser):
+ * a booking of a paid session's event type is allowed only if it carries the id
+ * of a paid, not-yet-scheduled session of that same type — and it claims it,
+ * once. Event types that aren't paid sessions (a free consultation) are left alone.
+ */
+export async function decideCalBooking(calBooking: {
+  eventSlug: string;
+  calBookingUid: string;
+  startsAt: Date;
+  sessionBookingId: string | null;
+}): Promise<CalBookingDecision> {
+  const sessionType = await getSessionTypeByCalEventSlug(calBooking.eventSlug);
+  if (!sessionType) return { verdict: "not-a-paid-session" };
+
+  const parsedSessionBookingId = recordIdSchema.safeParse(calBooking.sessionBookingId);
+  if (!parsedSessionBookingId.success) return { verdict: "unpaid" };
+
+  const claimResult = await claimSessionBooking({
+    sessionBookingId: parsedSessionBookingId.data,
+    sessionTypeId: sessionType.id,
+    calBookingUid: calBooking.calBookingUid,
+    startsAt: calBooking.startsAt,
+  });
+  return claimResult === "not-claimable" ? { verdict: "unpaid" } : { verdict: "allowed", claimResult };
 }

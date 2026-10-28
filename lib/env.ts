@@ -48,6 +48,10 @@ const environmentSchema = z
 
     // Phase 2 — optional: without it, "Book a session" falls back to the contact section
     NEXT_PUBLIC_CAL_USERNAME: z.string().min(1).optional(),
+    // Paid sessions. Chosen by us and typed into Cal.com → Settings → Developer → Webhooks.
+    CAL_WEBHOOK_SECRET: z.string().min(16).optional(),
+    // Cal.com → Settings → Developer → API keys. Lets the webhook cancel bookings nobody paid for.
+    CAL_API_KEY: z.string().min(1).optional(),
   })
   .refine(
     (environment) =>
@@ -115,3 +119,11 @@ export const isEmailSendingEnabled = Boolean(env.RESEND_API_KEY && env.EMAIL_FRO
 
 /** Checkout needs the API keys; fulfilment needs the webhook secret too. */
 export const isRazorpayCheckoutEnabled = Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);
+
+/**
+ * Paid sessions need Razorpay to take the money, a Cal.com username to book
+ * on, and the Cal.com webhook secret so a booking can claim what was paid for.
+ */
+export const isPaidSessionBookingEnabled = Boolean(
+  isRazorpayCheckoutEnabled && env.NEXT_PUBLIC_CAL_USERNAME && env.CAL_WEBHOOK_SECRET,
+);

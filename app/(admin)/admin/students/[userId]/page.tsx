@@ -73,6 +73,8 @@ export default async function AdminStudentPage({ params }: PageProps<"/admin/stu
                 ? { title: purchase.course.title, href: `/admin/courses/${purchase.course.id}` }
                 : purchase.pdfProgram
                   ? { title: purchase.pdfProgram.title, href: `/admin/pdf-programs/${purchase.pdfProgram.id}` }
+                  : purchase.sessionType
+                  ? { title: purchase.sessionType.title, href: "/admin/sessions" }
                   : null;
               const amount =
                 purchase.currency === "INR"

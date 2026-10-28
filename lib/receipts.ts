@@ -18,11 +18,16 @@ export async function sendPurchaseReceipt(providerPaymentId: string): Promise<vo
   const purchase = await getPurchaseReceiptDetails(providerPaymentId);
   if (!purchase) return;
 
-  const productTitle = purchase.course?.title ?? purchase.pdfProgram?.title ?? "Your purchase";
+  const productTitle =
+    purchase.course?.title ?? purchase.pdfProgram?.title ?? purchase.sessionType?.title ?? "Your purchase";
   const amount =
     purchase.currency === "INR" ? formatInr(purchase.amountInSmallestUnit) : formatUsd(purchase.amountInSmallestUnit);
   const accessUrl = toAbsoluteUrl("/my-practice");
-  const accessLabel = purchase.course ? "Start the course" : "Download your PDF";
+  const accessLabel = purchase.course
+    ? "Start the course"
+    : purchase.pdfProgram
+      ? "Download your PDF"
+      : "Choose your session time";
   const greeting = purchase.user.name ? `Hello ${purchase.user.name},` : "Hello,";
   const receiptLines = [
     `Item: ${productTitle}`,
@@ -30,7 +35,9 @@ export async function sendPurchaseReceipt(providerPaymentId: string): Promise<vo
     `Date: ${formatDate(purchase.createdAt)}`,
     `Payment reference: ${purchase.providerPaymentId}`,
   ];
-  const keepNote = "It's yours to keep — sign in any time to come back to it.";
+  const keepNote = purchase.sessionType
+    ? "Your session is paid for. Sign in any time to pick or change your time."
+    : "It's yours to keep — sign in any time to come back to it.";
 
   await sendEmail({
     to: purchase.user.email,

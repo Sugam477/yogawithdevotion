@@ -404,6 +404,8 @@ export const ModelName = {
   CheckoutOrder: 'CheckoutOrder',
   LessonProgress: 'LessonProgress',
   PdfProgram: 'PdfProgram',
+  SessionType: 'SessionType',
+  SessionBooking: 'SessionBooking',
   Event: 'Event',
   PasswordResetToken: 'PasswordResetToken',
   RateLimitBucket: 'RateLimitBucket',
@@ -423,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "course" | "lesson" | "purchase" | "checkoutOrder" | "lessonProgress" | "pdfProgram" | "event" | "passwordResetToken" | "rateLimitBucket" | "contentBlock"
+    modelProps: "user" | "course" | "lesson" | "purchase" | "checkoutOrder" | "lessonProgress" | "pdfProgram" | "sessionType" | "sessionBooking" | "event" | "passwordResetToken" | "rateLimitBucket" | "contentBlock"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -945,6 +947,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SessionType: {
+      payload: Prisma.$SessionTypePayload<ExtArgs>
+      fields: Prisma.SessionTypeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SessionTypeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionTypePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SessionTypeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionTypePayload>
+        }
+        findFirst: {
+          args: Prisma.SessionTypeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionTypePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SessionTypeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionTypePayload>
+        }
+        findMany: {
+          args: Prisma.SessionTypeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionTypePayload>[]
+        }
+        create: {
+          args: Prisma.SessionTypeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionTypePayload>
+        }
+        createMany: {
+          args: Prisma.SessionTypeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SessionTypeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionTypePayload>[]
+        }
+        delete: {
+          args: Prisma.SessionTypeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionTypePayload>
+        }
+        update: {
+          args: Prisma.SessionTypeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionTypePayload>
+        }
+        deleteMany: {
+          args: Prisma.SessionTypeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SessionTypeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SessionTypeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionTypePayload>[]
+        }
+        upsert: {
+          args: Prisma.SessionTypeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionTypePayload>
+        }
+        aggregate: {
+          args: Prisma.SessionTypeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSessionType>
+        }
+        groupBy: {
+          args: Prisma.SessionTypeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SessionTypeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SessionTypeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SessionTypeCountAggregateOutputType> | number
+        }
+      }
+    }
+    SessionBooking: {
+      payload: Prisma.$SessionBookingPayload<ExtArgs>
+      fields: Prisma.SessionBookingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SessionBookingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionBookingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SessionBookingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionBookingPayload>
+        }
+        findFirst: {
+          args: Prisma.SessionBookingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionBookingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SessionBookingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionBookingPayload>
+        }
+        findMany: {
+          args: Prisma.SessionBookingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionBookingPayload>[]
+        }
+        create: {
+          args: Prisma.SessionBookingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionBookingPayload>
+        }
+        createMany: {
+          args: Prisma.SessionBookingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SessionBookingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionBookingPayload>[]
+        }
+        delete: {
+          args: Prisma.SessionBookingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionBookingPayload>
+        }
+        update: {
+          args: Prisma.SessionBookingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionBookingPayload>
+        }
+        deleteMany: {
+          args: Prisma.SessionBookingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SessionBookingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SessionBookingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionBookingPayload>[]
+        }
+        upsert: {
+          args: Prisma.SessionBookingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessionBookingPayload>
+        }
+        aggregate: {
+          args: Prisma.SessionBookingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSessionBooking>
+        }
+        groupBy: {
+          args: Prisma.SessionBookingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SessionBookingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SessionBookingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SessionBookingCountAggregateOutputType> | number
+        }
+      }
+    }
     Event: {
       payload: Prisma.$EventPayload<ExtArgs>
       fields: Prisma.EventFieldRefs
@@ -1335,6 +1485,7 @@ export const PurchaseScalarFieldEnum = {
   userId: 'userId',
   courseId: 'courseId',
   pdfProgramId: 'pdfProgramId',
+  sessionTypeId: 'sessionTypeId',
   amountInSmallestUnit: 'amountInSmallestUnit',
   currency: 'currency',
   provider: 'provider',
@@ -1352,6 +1503,7 @@ export const CheckoutOrderScalarFieldEnum = {
   userId: 'userId',
   courseId: 'courseId',
   pdfProgramId: 'pdfProgramId',
+  sessionTypeId: 'sessionTypeId',
   amountInSmallestUnit: 'amountInSmallestUnit',
   currency: 'currency',
   provider: 'provider',
@@ -1394,6 +1546,40 @@ export const PdfProgramScalarFieldEnum = {
 } as const
 
 export type PdfProgramScalarFieldEnum = (typeof PdfProgramScalarFieldEnum)[keyof typeof PdfProgramScalarFieldEnum]
+
+
+export const SessionTypeScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  description: 'description',
+  durationMinutes: 'durationMinutes',
+  priceInPaise: 'priceInPaise',
+  priceInCents: 'priceInCents',
+  calEventSlug: 'calEventSlug',
+  isPublished: 'isPublished',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SessionTypeScalarFieldEnum = (typeof SessionTypeScalarFieldEnum)[keyof typeof SessionTypeScalarFieldEnum]
+
+
+export const SessionBookingScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  sessionTypeId: 'sessionTypeId',
+  purchaseId: 'purchaseId',
+  checkoutOrderId: 'checkoutOrderId',
+  status: 'status',
+  calBookingUid: 'calBookingUid',
+  startsAt: 'startsAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SessionBookingScalarFieldEnum = (typeof SessionBookingScalarFieldEnum)[keyof typeof SessionBookingScalarFieldEnum]
 
 
 export const EventScalarFieldEnum = {
@@ -1627,6 +1813,20 @@ export type ListEnumCheckoutOrderStatusFieldRefInput<$PrismaModel> = FieldRefInp
 
 
 /**
+ * Reference to a field of type 'SessionBookingStatus'
+ */
+export type EnumSessionBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SessionBookingStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'SessionBookingStatus[]'
+ */
+export type ListEnumSessionBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SessionBookingStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'EventKind'
  */
 export type EnumEventKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EventKind'>
@@ -1825,6 +2025,8 @@ export type GlobalOmitConfig = {
   checkoutOrder?: Prisma.CheckoutOrderOmit
   lessonProgress?: Prisma.LessonProgressOmit
   pdfProgram?: Prisma.PdfProgramOmit
+  sessionType?: Prisma.SessionTypeOmit
+  sessionBooking?: Prisma.SessionBookingOmit
   event?: Prisma.EventOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
   rateLimitBucket?: Prisma.RateLimitBucketOmit

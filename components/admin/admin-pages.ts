@@ -71,6 +71,12 @@ export const pdfProgramsPage: AdminPage = {
   description: "Downloadable guides: the PDF, its cover and price.",
 };
 
+export const sessionsPage: AdminPage = {
+  label: "Sessions",
+  href: "/admin/sessions",
+  description: "Paid one-to-one sessions: prices, Cal.com events and who has booked.",
+};
+
 export const studioEssentialsPage: AdminPage = {
   label: "Studio essentials",
   href: "/admin/studio-essentials",
