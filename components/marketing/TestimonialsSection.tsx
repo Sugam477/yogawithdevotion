@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Card } from "@/components/ui/Card";
-import { Carousel } from "@/components/ui/Carousel";
+import { CardRow, isCarouselRow, isPartialRow } from "@/components/ui/CardRow";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { TestimonialsContent } from "@/lib/validations/content";
@@ -9,9 +9,6 @@ type TestimonialsSectionProps = {
   content: TestimonialsContent;
 };
 
-// Up to a full row shows as a grid; more than that becomes a carousel.
-const MAXIMUM_TESTIMONIALS_IN_GRID = 3;
-
 type Testimonial = TestimonialsContent["items"][number];
 
 /** Renders nothing until there is genuine feedback to show. */
@@ -19,23 +16,8 @@ export function TestimonialsSection({ content }: TestimonialsSectionProps) {
   const testimonials = content.items;
   if (testimonials.length === 0) return null;
 
-  const isCarousel = testimonials.length > MAXIMUM_TESTIMONIALS_IN_GRID;
-  const testimonialItems = testimonials.map((testimonial, index) => (
-    <li
-      key={`${testimonial.studentName}-${index}`}
-      className={
-        isCarousel
-          ? // A sliver of the next card shows on phones, hinting that the row swipes.
-            "flex shrink-0 basis-[85%] snap-start sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"
-          : "flex"
-      }
-    >
-      <TestimonialCard testimonial={testimonial} />
-    </li>
-  ));
-
   return (
-    <section className="pb-24 md:pb-30">
+    <section className="pb-20 md:pb-24">
       <Container>
         <SectionHeading
           eyebrow="Kind words"
@@ -44,13 +26,16 @@ export function TestimonialsSection({ content }: TestimonialsSectionProps) {
               From my <em className="italic">students</em>
             </>
           }
-          className={isCarousel ? "mb-8 sm:-mb-14" : undefined}
+          isCentered={isPartialRow(testimonials.length)}
+          className={isCarouselRow(testimonials.length) ? "mb-8 sm:-mb-14" : undefined}
         />
-        {isCarousel ? (
-          <Carousel label="Student testimonials">{testimonialItems}</Carousel>
-        ) : (
-          <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{testimonialItems}</ul>
-        )}
+        <CardRow
+          label="Student testimonials"
+          items={testimonials.map((testimonial, index) => ({
+            key: `${testimonial.studentName}-${index}`,
+            card: <TestimonialCard testimonial={testimonial} />,
+          }))}
+        />
       </Container>
     </section>
   );

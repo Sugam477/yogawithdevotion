@@ -126,7 +126,7 @@ app/
     webhooks/       razorpay, stripe, cal
   layout.tsx        root layout: fonts, theme script, global metadata
 components/
-  ui/               primitives: Button, ActionButton, Card, Container, Eyebrow, SectionHeading, ThemeToggle,
+  ui/               primitives: Button, ActionButton, Card, CardRow, Carousel, Container, Eyebrow, SectionHeading, ThemeToggle,
                     TextField, PasswordField, TextAreaField, SelectField, EmphasisText, ErrorState
   marketing/        hero, course cards, pricing
   student/          player, progress, dashboard

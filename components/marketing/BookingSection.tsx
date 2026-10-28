@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { BookingCalendar } from "@/components/marketing/BookingCalendar";
 import { SessionTypeCard, type SessionTypeCardData } from "@/components/marketing/SessionTypeCard";
+import { CardRow, isCarouselRow, isPartialRow } from "@/components/ui/CardRow";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getCalBookingUrl } from "@/lib/booking";
@@ -34,16 +35,18 @@ export function BookingSection({ calUsername, sessionTypes }: BookingSectionProp
               ? "One-to-one sessions happen online. Pay securely by UPI or card, then pick a slot from my calendar — the video call link arrives by email."
               : "One-to-one sessions, sound healing and consultations happen online. Pick a slot and you will receive the video call link by email."
           }
+          isCentered={hasPaidSessions && isPartialRow(sessionTypes.length)}
+          className={hasPaidSessions && isCarouselRow(sessionTypes.length) ? "mb-8" : undefined}
         />
 
         {hasPaidSessions ? (
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {sessionTypes.map((sessionType) => (
-              <li key={sessionType.id}>
-                <SessionTypeCard sessionType={sessionType} />
-              </li>
-            ))}
-          </ul>
+          <CardRow
+            label="Session types"
+            items={sessionTypes.map((sessionType) => ({
+              key: sessionType.id,
+              card: <SessionTypeCard sessionType={sessionType} />,
+            }))}
+          />
         ) : (
           <>
             <div className="mt-12 overflow-hidden rounded-[22px] border border-line bg-surface p-2 md:p-4">

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import { CardRow, isCarouselRow, isPartialRow } from "@/components/ui/CardRow";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { NavigationLink } from "@/lib/content/navigation";
@@ -33,7 +34,7 @@ export function UpcomingEventsSection({ events, enquiryLink, structuredData }: U
   if (events.length === 0) return null;
 
   return (
-    <section id="upcoming" className="scroll-mt-24 pb-24 md:pb-30">
+    <section id="upcoming" className="scroll-mt-24 pb-20 md:pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
       <Container>
         <SectionHeading
@@ -44,15 +45,17 @@ export function UpcomingEventsSection({ events, enquiryLink, structuredData }: U
             </>
           }
           description="Workshops, retreats and live classes with dates set. Times are India time (IST)."
+          isCentered={isPartialRow(events.length)}
+          className={isCarouselRow(events.length) ? "mb-8" : undefined}
         />
 
-        <ul className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {events.map((event) => (
-            <li key={event.id}>
-              <EventCard event={event} enquiryHref={enquiryLink.href} />
-            </li>
-          ))}
-        </ul>
+        <CardRow
+          label="Upcoming events"
+          items={events.map((event) => ({
+            key: event.id,
+            card: <EventCard event={event} enquiryHref={enquiryLink.href} />,
+          }))}
+        />
       </Container>
     </section>
   );
@@ -65,14 +68,14 @@ function EventCard({ event, enquiryHref }: { event: UpcomingEventCard; enquiryHr
   const LocationIcon = event.isOnline ? MonitorPlay : MapPin;
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden p-0 transition-colors hover:border-saffron-line">
+    <Card className="flex h-full w-full flex-col overflow-hidden p-0 transition-colors hover:border-saffron-line">
       {event.imageUrl && (
         <div className="relative aspect-video bg-sand">
           <Image
             src={event.imageUrl}
             alt=""
             fill
-            sizes="(min-width: 1280px) 384px, (min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 1280px) 440px, (min-width: 768px) 50vw, 100vw"
             className="object-cover"
           />
         </div>
