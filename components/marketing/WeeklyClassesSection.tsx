@@ -28,7 +28,7 @@ export function WeeklyClassesSection({ content, enquiryLink }: WeeklyClassesSect
   const days = groupClassesByDay(content.classes);
 
   return (
-    <section id="classes" className="scroll-mt-24 py-24 md:py-30">
+    <section id="classes" className="scroll-mt-24 py-20 md:py-24">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <div>
           <SectionHeading

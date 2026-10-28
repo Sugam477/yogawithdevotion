@@ -9,17 +9,17 @@ import { navigationLinks } from "@/lib/content/navigation";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 header-elevate border-b border-line/70 bg-bg/95 backdrop-blur-md">
       <Container className="relative flex h-18 items-center justify-between gap-6">
         <Wordmark />
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-8">
             {navigationLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm font-medium text-muted transition-colors hover:text-ink"
+                  className="text-[15px] font-medium text-muted transition-colors hover:text-ink"
                 >
                   {link.label}
                 </Link>

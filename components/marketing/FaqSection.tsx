@@ -12,7 +12,7 @@ export function FaqSection({ content }: FaqSectionProps) {
   if (content.items.length === 0) return null;
 
   return (
-    <section id="faq" className="py-24 md:py-30">
+    <section id="faq" className="py-20 md:py-24">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <SectionHeading
           eyebrow="Questions"

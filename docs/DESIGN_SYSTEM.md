@@ -266,10 +266,10 @@ word per headline, no more.
 |---|---|---|---|---|
 | Hero h1 | 56–70px | display | 400 | -1.4px |
 | Page h1 | 44–52px | display | 400 | -1.4px |
-| Section h2 | 32–44px | display | 400 | -0.7px |
+| Section h2 | 36–60px | display | 400 | -0.7px |
 | Card title | 18–22px | body | 600 | -0.2px |
-| Body large | 17–18px | body | 400 | normal |
-| Body | 15–16px | body | 400 | normal |
+| Body large | 17–18px — default body size from 768px up | body | 400 | normal |
+| Body | 16px on phones | body | 400 | normal |
 | Small / meta | 13–14px | body | 400 | normal |
 | Eyebrow label | 12.5px | body | 700 | +2.2px, uppercase |
 
@@ -293,8 +293,10 @@ word per headline, no more.
 ## 5. Spacing, radius, layout
 
 - **Spacing:** multiples of 4 only — 4, 8, 12, 16, 24, 32, 48, 64, 96, 120
-- **Section padding:** `py-24` (96px) standard, `py-30` (120px) for breathing room
-- **Container:** `max-w-[1200px] mx-auto px-5 md:px-10`
+- **Section padding:** `py-20 md:py-24` (80px → 96px). Adjacent sections on the same background add up, so do not go larger.
+- **Container:** `max-w-[1400px] mx-auto px-5 md:px-10` — wide for grids and images; keep paragraphs to `max-w-2xl` or narrower (≈65 characters a line)
+- **Nav links:** 15px, `font-medium`
+- **Motion:** `.reveal` (scroll-in fade) and `.header-elevate` are pure CSS scroll-driven animations in `globals.css` — no JavaScript.
 - **Radius:** `rounded-xl` (14px) cards · `rounded-[22px]` large panels · `rounded-full` buttons/pills
 - **Breakpoints:** design at 390px first, then 768, then 1440
 

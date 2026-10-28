@@ -21,13 +21,13 @@ export function SectionHeading({
   return (
     <div
       className={joinClassNames(
-        "max-w-2xl",
+        "reveal max-w-2xl",
         isCentered && "mx-auto text-center",
         className,
       )}
     >
       <Eyebrow className="mb-4">{eyebrow}</Eyebrow>
-      <h2 className="font-display text-4xl leading-[1.05] text-ink md:text-5xl">
+      <h2 className="font-display text-4xl leading-[1.02] text-ink md:text-5xl lg:text-6xl">
         {title}
       </h2>
       {description && (

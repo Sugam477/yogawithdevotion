@@ -24,8 +24,8 @@ export function CourseCard({ course }: { course: CourseCardData }) {
             src={course.thumbnailUrl}
             alt=""
             fill
-            sizes="(min-width: 1280px) 384px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover"
+            sizes="(min-width: 1280px) 440px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <span className="grid h-full place-items-center text-saffron-ink">

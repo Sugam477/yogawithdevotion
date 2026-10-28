@@ -14,7 +14,7 @@ type ServicesSectionProps = {
 
 export function ServicesSection({ services, enquiryLink }: ServicesSectionProps) {
   return (
-    <section id="services" className="py-24 md:py-30">
+    <section id="services" className="py-20 md:py-24">
       <Container>
         <SectionHeading
           eyebrow="Services"

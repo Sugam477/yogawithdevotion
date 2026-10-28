@@ -15,7 +15,7 @@ export function AboutSection({ content }: AboutSectionProps) {
     : undefined;
 
   return (
-    <section id="about" className="py-24 md:py-30">
+    <section id="about" className="py-20 md:py-24">
       <Container className="grid items-center gap-14 md:grid-cols-[1fr_1.15fr] md:gap-10 lg:gap-20">
         <PhotoFrame
           photo={photo}

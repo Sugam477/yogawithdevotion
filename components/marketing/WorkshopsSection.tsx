@@ -13,8 +13,8 @@ type WorkshopsSectionProps = {
 
 export function WorkshopsSection({ content, enquiryLink }: WorkshopsSectionProps) {
   return (
-    <section id="workshops" className="px-5 py-24 md:px-10 md:py-30">
-      <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[22px] bg-cinema">
+    <section id="workshops" className="px-5 py-20 md:px-10 md:py-24">
+      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[22px] bg-cinema">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-32 -top-32 size-[520px] opacity-30"

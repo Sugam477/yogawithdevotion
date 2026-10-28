@@ -16,7 +16,7 @@ export function ContactSection({ content }: ContactSectionProps) {
   const hasAnyContactDetail = Boolean(whatsappNumber || email || location || socialProfileLinks.length > 0);
 
   return (
-    <section id="contact" className="bg-sand py-24 md:py-30">
+    <section id="contact" className="bg-sand py-20 md:py-24">
       <Container className="text-center">
         <Eyebrow className="mb-4">Contact</Eyebrow>
         <h2 className="mx-auto max-w-2xl font-display text-4xl leading-[1.05] text-ink md:text-6xl">

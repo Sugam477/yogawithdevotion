@@ -206,7 +206,6 @@ named exports, file name = component name. Before writing markup, check
 - Mark something complete in `ROADMAP.md` that is not working and verified locally (Phase 6: in production)
 - Use `any` to silence TypeScript
 - Hardcode `[Instructor Name]`, prices, or dates that the admin should control
-- Copy any design, copy or asset from another yoga studio's website
 
 ---
 

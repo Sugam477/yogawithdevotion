@@ -9,7 +9,7 @@ type ApproachSectionProps = {
 
 export function ApproachSection({ content }: ApproachSectionProps) {
   return (
-    <section id="approach" className="bg-sand py-24 md:py-30">
+    <section id="approach" className="bg-sand py-20 md:py-24">
       <Container>
         <Eyebrow className="mb-8 text-center">Our approach</Eyebrow>
         <blockquote className="mx-auto max-w-4xl text-center font-display text-4xl leading-[1.1] text-ink md:text-6xl">

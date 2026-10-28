@@ -6,7 +6,7 @@ export function Container({ className, ...divProps }: ComponentProps<"div">) {
   return (
     <div
       className={joinClassNames(
-        "mx-auto w-full max-w-[1200px] px-5 md:px-10",
+        "mx-auto w-full max-w-[1400px] px-5 md:px-10",
         className,
       )}
       {...divProps}

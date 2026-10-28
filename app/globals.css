@@ -173,7 +173,43 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
+  font-size: 1rem;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Body large on wider screens — calmer to read; phones keep 16px. */
+@media (min-width: 48rem) {
+  body {
+    font-size: 1.0625rem;
+  }
+}
+
+/*
+  Scroll-driven polish, pure CSS (no JavaScript shipped). Browsers without
+  scroll timelines simply show everything static.
+  - .reveal: content eases up as it scrolls into view.
+  - .header-elevate: the sticky header gains a soft shadow once the page scrolls.
+*/
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+
+  .header-elevate {
+    animation: header-elevate linear both;
+    animation-timeline: scroll();
+    animation-range: 0 120px;
+  }
+
+  @keyframes header-elevate {
+    to {
+      box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--ink) 45%, transparent);
+    }
+  }
 }
 
 /* Instrument Serif has no bold weight — never let the browser fake one. */

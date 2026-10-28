@@ -20,7 +20,7 @@ export function BookingSection({ calUsername, sessionTypes }: BookingSectionProp
   const hasPaidSessions = sessionTypes.length > 0;
 
   return (
-    <section id="book" className="py-24 md:py-30">
+    <section id="book" className="py-20 md:py-24">
       <Container>
         <SectionHeading
           eyebrow="Book a session"
