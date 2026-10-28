@@ -26,6 +26,11 @@ rebrands, and consistency between whoever writes the next component.
 <div className="bg-surface text-ink border border-line">
 ```
 
+**The one exception:** email HTML and the generated share image can't read
+CSS variables, so they take the light-theme values from `lib/brand-colors.ts`.
+Nothing else imports that file. Change a light token here and in
+`app/globals.css`, and update it there too.
+
 ---
 
 ## 2. The palette

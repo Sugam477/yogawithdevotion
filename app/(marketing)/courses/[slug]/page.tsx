@@ -18,7 +18,7 @@ import { formatDuration } from "@/lib/duration";
 import { isRazorpayCheckoutEnabled } from "@/lib/env";
 import { formatProductPriceLabels } from "@/lib/money";
 import { getPublishedCourseBySlug, getPublishedCourseSlugs } from "@/lib/queries/courses";
-import { baseOpenGraph, baseTwitter } from "@/lib/site-metadata";
+import { DEFAULT_SHARE_IMAGE, baseOpenGraph, baseTwitter } from "@/lib/site-metadata";
 import { getCourseStructuredData, serializeStructuredData } from "@/lib/structured-data";
 import { splitIntoParagraphs, summarizeText } from "@/lib/text";
 import { courseSlugSchema } from "@/lib/validations/course";
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: PageProps<"/courses/[slug]">)
 
   const description = summarizeText(course.description, META_DESCRIPTION_LENGTH);
   const path = `/courses/${course.slug}`;
-  const images = course.thumbnailUrl ? [{ url: course.thumbnailUrl }] : undefined;
+  const images = course.thumbnailUrl ? [{ url: course.thumbnailUrl }] : [DEFAULT_SHARE_IMAGE];
   return {
     title: course.title,
     description,

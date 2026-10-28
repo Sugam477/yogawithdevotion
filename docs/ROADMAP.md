@@ -77,11 +77,11 @@ student area and payments (Phases 4+) are added later without reworking it.*
 - [ ] `generateMetadata` on every public page *(home page done; repeat for each new public page)*
 - [x] `sitemap.ts`, `robots.ts`
 - [ ] **UI polish** (before launch):
-  - [ ] Booking calendar look — Cal.com embed (`BookingCalendar`) shows a dark frame in light mode
-  - [ ] Branded emails — receipt and password reset are plain text/HTML today (`lib/receipts.ts`, `lib/password-reset-actions.ts`)
-  - [ ] Logo and favicon — still the default Next.js icon (`app/favicon.ico`)
+  - [x] Booking calendar look — Cal.com embed (`BookingCalendar`) takes its background, border and brand colours from the tokens; checked in light, dark, and dark OS with light chosen
+  - [x] Branded emails — one layout for all (`lib/email-template.ts`): wordmark, heading, detail rows, button; receipt and password reset use it
+  - [x] Logo and favicon — lotus-and-sun mark (`app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`)
   - [ ] Every page checked at 390px and in dark mode in a real browser
-  - [ ] Default share image (WhatsApp/Instagram preview) for when no hero poster is uploaded
+  - [x] Default share image (WhatsApp/Instagram preview) — `/share-image.png`, used by every page without its own photo
   - [ ] Course library filters — once there are enough courses to need them
   - [ ] Currency switch on prices (₹ for India, $ abroad) — with international payments
   - [ ] Paid 1:1 sessions — booking + payment in one flow *(decided: our own Razorpay checkout, then Cal.com. Built: Admin → Sessions (price, length, linked hidden Cal.com event) → home page "Pay and choose a time" → Razorpay webhook creates a `SessionBooking` with the purchase → `/my-practice/sessions/[id]` embeds that event with the booking id in its metadata → `/api/webhooks/cal` lets the booking claim the paid session once (`decideCalBooking` in `lib/entitlements.ts`), cancels unpaid ones via the Cal.com API, follows reschedules and frees the session on cancellation. Tested with signed payloads locally; tick after a real test-mode payment and Cal.com booking in the browser)*

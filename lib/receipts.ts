@@ -1,5 +1,6 @@
 import { formatDate } from "@/lib/dates";
-import { escapeHtml, sendEmail } from "@/lib/email";
+import { sendEmail } from "@/lib/email";
+import { renderBrandedEmail } from "@/lib/email-template";
 import { env } from "@/lib/env";
 import { formatInr, formatUsd } from "@/lib/money";
 import { getPurchaseReceiptDetails } from "@/lib/queries/checkout-orders";
@@ -29,12 +30,6 @@ export async function sendPurchaseReceipt(providerPaymentId: string): Promise<vo
       ? "Download your PDF"
       : "Choose your session time";
   const greeting = purchase.user.name ? `Hello ${purchase.user.name},` : "Hello,";
-  const receiptLines = [
-    `Item: ${productTitle}`,
-    `Amount paid: ${amount}`,
-    `Date: ${formatDate(purchase.createdAt)}`,
-    `Payment reference: ${purchase.providerPaymentId}`,
-  ];
   const keepNote = purchase.sessionType
     ? "Your session is paid for. Sign in any time to pick or change your time."
     : "It's yours to keep — sign in any time to come back to it.";
@@ -42,15 +37,18 @@ export async function sendPurchaseReceipt(providerPaymentId: string): Promise<vo
   await sendEmail({
     to: purchase.user.email,
     subject: `Your receipt: ${productTitle}`,
-    text: [greeting, "Thank you for your purchase.", receiptLines.join("\n"), `${accessLabel}: ${accessUrl}`, keepNote].join(
-      "\n\n",
-    ),
-    html: [
-      `<p>${escapeHtml(greeting)}</p>`,
-      "<p>Thank you for your purchase.</p>",
-      `<p>${receiptLines.map(escapeHtml).join("<br>")}</p>`,
-      `<p><a href="${escapeHtml(accessUrl)}">${escapeHtml(accessLabel)}</a></p>`,
-      `<p>${escapeHtml(keepNote)}</p>`,
-    ].join(""),
+    ...renderBrandedEmail({
+      previewText: `Payment received for ${productTitle}.`,
+      heading: "Thank you for your purchase",
+      paragraphs: [greeting, `Your payment for ${productTitle} is confirmed. Here is your receipt.`],
+      details: [
+        { label: "Item", value: productTitle },
+        { label: "Amount paid", value: amount },
+        { label: "Date", value: formatDate(purchase.createdAt) },
+        { label: "Payment reference", value: purchase.providerPaymentId },
+      ],
+      action: { label: accessLabel, url: accessUrl },
+      closingNote: keepNote,
+    }),
   });
 }

@@ -8,9 +8,21 @@ const CAL_NAMESPACE = "booking";
 // Start loading a little before the calendar scrolls into view.
 const PRELOAD_MARGIN = "400px";
 
-/** The brand colour from the design tokens, so the calendar matches without a hex in code. */
-function readBrandColor(): string {
-  return getComputedStyle(document.documentElement).getPropertyValue("--saffron").trim();
+/**
+ * Cal.com's colour variables, filled from our design tokens for the theme now
+ * showing, so the calendar matches the page without a hex in code.
+ */
+function readCalColors(): Record<string, string> {
+  const tokens = getComputedStyle(document.documentElement);
+  const readToken = (name: string) => tokens.getPropertyValue(name).trim();
+  return {
+    "cal-brand": readToken("--saffron"),
+    "cal-bg": readToken("--surface"),
+    "cal-bg-muted": readToken("--sand"),
+    "cal-bg-subtle": readToken("--sand"),
+    "cal-border": readToken("--line"),
+    "cal-border-subtle": readToken("--line"),
+  };
 }
 
 type BookingCalendarProps = {
@@ -55,12 +67,13 @@ export function BookingCalendar({ calLink, attendee, bookingMetadata, onBookingS
     let isCancelled = false;
     getCalApi({ namespace: CAL_NAMESPACE }).then((calApi) => {
       if (isCancelled) return;
-      const brandColor = readBrandColor();
+      // Read after the theme switch, so they are the tokens of the theme now showing.
+      const calColors = readCalColors();
       calApi("ui", {
         theme: activeTheme,
         layout: "month_view",
         hideEventTypeDetails: false,
-        cssVarsPerTheme: { light: { "cal-brand": brandColor }, dark: { "cal-brand": brandColor } },
+        cssVarsPerTheme: { light: calColors, dark: calColors },
       });
       if (onBookingSuccessful) {
         calApi("on", { action: "bookingSuccessfulV2", callback: onBookingSuccessful });

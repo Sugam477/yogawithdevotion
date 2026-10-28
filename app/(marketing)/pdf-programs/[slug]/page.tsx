@@ -19,7 +19,7 @@ import {
   getPublishedPdfProgramBySlug,
   getPublishedPdfProgramSlugs,
 } from "@/lib/queries/pdf-programs";
-import { baseOpenGraph, baseTwitter } from "@/lib/site-metadata";
+import { DEFAULT_SHARE_IMAGE, baseOpenGraph, baseTwitter } from "@/lib/site-metadata";
 import { getPdfProgramStructuredData, serializeStructuredData } from "@/lib/structured-data";
 import { splitIntoParagraphs, summarizeText } from "@/lib/text";
 import { courseSlugSchema } from "@/lib/validations/course";
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps<"/pdf-programs/[slu
 
   const description = summarizeText(pdfProgram.description, META_DESCRIPTION_LENGTH);
   const path = `/pdf-programs/${pdfProgram.slug}`;
-  const images = pdfProgram.coverImageUrl ? [{ url: pdfProgram.coverImageUrl }] : undefined;
+  const images = pdfProgram.coverImageUrl ? [{ url: pdfProgram.coverImageUrl }] : [DEFAULT_SHARE_IMAGE];
   return {
     title: pdfProgram.title,
     description,

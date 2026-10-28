@@ -6,7 +6,8 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
 import type { AuthFormState } from "@/lib/auth-actions";
-import { escapeHtml, sendEmail } from "@/lib/email";
+import { sendEmail } from "@/lib/email";
+import { renderBrandedEmail } from "@/lib/email-template";
 import { env } from "@/lib/env";
 import { hashPassword } from "@/lib/password";
 import { hashPasswordResetToken } from "@/lib/password-reset-tokens";
@@ -35,13 +36,18 @@ export type ResetPasswordState = {
 };
 
 function buildResetEmail(resetUrl: string, name: string | null) {
-  const greeting = name ? `Hello ${name},` : "Hello,";
-  const intro = `Someone asked to reset the password for your YogaWithDevotion account. The link works once, for ${RESET_LINK_LIFETIME_MINUTES} minutes.`;
-  const ignore = "If it wasn't you, ignore this email — your password stays the same.";
   return {
     subject: "Reset your YogaWithDevotion password",
-    text: `${greeting}\n\n${intro}\n\n${resetUrl}\n\n${ignore}`,
-    html: `<p>${escapeHtml(greeting)}</p><p>${escapeHtml(intro)}</p><p><a href="${escapeHtml(resetUrl)}">Set a new password</a></p><p>${escapeHtml(ignore)}</p>`,
+    ...renderBrandedEmail({
+      previewText: `Your link to set a new password works for ${RESET_LINK_LIFETIME_MINUTES} minutes.`,
+      heading: "Set a new password",
+      paragraphs: [
+        name ? `Hello ${name},` : "Hello,",
+        `Someone asked to reset the password for your YogaWithDevotion account. The link works once, for ${RESET_LINK_LIFETIME_MINUTES} minutes.`,
+      ],
+      action: { label: "Set a new password", url: resetUrl },
+      closingNote: "If it wasn't you, ignore this email — your password stays the same.",
+    }),
   };
 }
 

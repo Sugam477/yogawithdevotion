@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
     // where R2_ENDPOINT is unset (SSRF risk on a private network).
     dangerouslyAllowLocalIP: Boolean(env.R2_ENDPOINT),
   },
+  // The share image reads its font files from disk; ship them with that route.
+  outputFileTracingIncludes: { "/share-image.png": ["./assets/fonts/**"] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

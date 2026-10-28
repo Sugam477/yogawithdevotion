@@ -22,7 +22,7 @@ import { formatInr, formatInrAndUsd, formatUsd } from "@/lib/money";
 import { getContentBlock } from "@/lib/queries/content-blocks";
 import { getUpcomingEvents, type UpcomingEvent } from "@/lib/queries/events";
 import { getPublishedSessionTypes, type PublicSessionType } from "@/lib/queries/session-types";
-import { baseOpenGraph, baseTwitter } from "@/lib/site-metadata";
+import { DEFAULT_SHARE_IMAGE, baseOpenGraph, baseTwitter } from "@/lib/site-metadata";
 import {
   getEventsStructuredData,
   getOrganizationStructuredData,
@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const hero = await getContentBlock("home.hero");
   const previewImages = hero.posterSource
     ? [{ url: hero.posterSource, alt: hero.posterAlternativeText || undefined }]
-    : undefined;
+    : [DEFAULT_SHARE_IMAGE];
 
   return {
     title: { absolute: HOME_TITLE },
