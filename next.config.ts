@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   images: {
+    // AVIF first: roughly a fifth smaller than WebP for the same photo — less mobile data.
+    formats: ["image/avif", "image/webp"],
     // Only uploaded media may be optimised as a remote image; every other host is refused.
     remotePatterns: env.R2_PUBLIC_URL ? [new URL(`${env.R2_PUBLIC_URL.replace(/\/$/, "")}/**`)] : [],
     // The local storage server lives on localhost. Never true in production,

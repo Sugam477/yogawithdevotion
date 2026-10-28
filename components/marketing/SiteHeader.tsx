@@ -9,7 +9,7 @@ import { navigationLinks } from "@/lib/content/navigation";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 header-elevate border-b border-line/70 bg-bg/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 header-elevate border-b border-line/70 bg-bg md:bg-bg/95 md:backdrop-blur-md">
       <Container className="relative flex h-18 items-center justify-between gap-6">
         <Wordmark />
 

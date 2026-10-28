@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import Image from "next/image";
+import { HeroVideo } from "@/components/marketing/HeroVideo";
 import { SoundRings } from "@/components/marketing/SoundRings";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -32,7 +33,8 @@ export function HeroSection({ content, bookSessionLink }: HeroSectionProps) {
         className="absolute inset-0 -z-10 hidden bg-linear-to-r from-cinema/80 via-cinema/25 to-transparent md:block"
       />
 
-      <Container className="animate-rise pb-16 pt-32 md:pb-24">
+      {/* No entrance fade here: this copy is the phone LCP, and a fade delays it. */}
+      <Container className="pb-16 pt-32 md:pb-24">
         <p className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-on-cinema-2">
           {content.eyebrow}
         </p>
@@ -88,20 +90,7 @@ function HeroBackground({ content }: { content: HeroContent }) {
         />
       )}
       {content.videoSource && (
-        // Muted + playsInline is what lets mobile browsers autoplay.
-        // Hidden for reduced-motion users, who see the still poster instead.
-        <video
-          className="absolute inset-0 size-full object-cover motion-reduce:hidden"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster={content.posterSource || undefined}
-          aria-hidden="true"
-        >
-          <source src={content.videoSource} type="video/mp4" />
-        </video>
+        <HeroVideo source={content.videoSource} mobileSource={content.mobileVideoSource} />
       )}
     </div>
   );

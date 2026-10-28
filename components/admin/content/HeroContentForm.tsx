@@ -65,6 +65,16 @@ export function HeroContentForm({ initialValue, isUploadEnabled }: HeroContentFo
           errorMessages={getErrors("videoSource")}
         />
         <MediaField
+          label="Phone video (optional)"
+          name="mobileVideoSource"
+          kind="video"
+          hint="A smaller copy of the same loop for phones — 720p or less, under 5 MB — so it starts quickly on mobile data. Vertical works well here. Without it, phones play the main video."
+          value={value.mobileVideoSource}
+          onChange={(mobileVideoSource) => updateValue({ mobileVideoSource })}
+          isUploadEnabled={isUploadEnabled}
+          errorMessages={getErrors("mobileVideoSource")}
+        />
+        <MediaField
           label="Still image (shown while the video loads)"
           name="posterSource"
           kind="image"

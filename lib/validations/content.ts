@@ -40,6 +40,8 @@ export const heroContentSchema = z.object({
   description: requiredText(300),
   assurances: z.array(requiredText(50)).max(4),
   videoSource: mediaSourceSchema,
+  // Optional lighter cut for phones; added later, so older saved rows default to "".
+  mobileVideoSource: mediaSourceSchema.default(""),
   posterSource: mediaSourceSchema,
   posterAlternativeText: optionalText(200),
 });

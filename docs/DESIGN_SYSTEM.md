@@ -296,7 +296,7 @@ word per headline, no more.
 - **Section padding:** `py-20 md:py-24` (80px → 96px). Adjacent sections on the same background add up, so do not go larger.
 - **Container:** `max-w-[1400px] mx-auto px-5 md:px-10` — wide for grids and images; keep paragraphs to `max-w-2xl` or narrower (≈65 characters a line)
 - **Nav links:** 15px, `font-medium`
-- **Motion:** `.reveal` (scroll-in fade) and `.header-elevate` are pure CSS scroll-driven animations in `globals.css` — no JavaScript.
+- **Motion:** `reveal` (scroll-in fade) and `header-elevate` are Tailwind `@utility` classes in `globals.css` — pure CSS scroll-driven animations, no JavaScript. The hero copy has no entrance fade: it is the phone LCP.
 - **Radius:** `rounded-xl` (14px) cards · `rounded-[22px]` large panels · `rounded-full` buttons/pills
 - **Breakpoints:** design at 390px first, then 768, then 1440
 

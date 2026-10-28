@@ -1,4 +1,13 @@
-const RING_RADII = [46, 82, 118, 154, 190];
+import { joinClassNames } from "@/lib/class-names";
+
+/** Inner to outer: each ring fades a little more. */
+const RINGS = [
+  { radius: 46, className: "opacity-100" },
+  { radius: 82, className: "opacity-[0.84]" },
+  { radius: 118, className: "opacity-[0.68]" },
+  { radius: 154, className: "opacity-[0.52]" },
+  { radius: 190, className: "opacity-[0.36]" },
+];
 
 /** Concentric rings — a nod to sound healing. Decorative stand-in until real photographs exist. */
 export function SoundRings() {
@@ -9,16 +18,15 @@ export function SoundRings() {
       fill="none"
       aria-hidden="true"
     >
-      {RING_RADII.map((radius, index) => (
+      {RINGS.map((ring, index) => (
         <circle
-          key={radius}
+          key={ring.radius}
           cx="200"
           cy="200"
-          r={radius}
+          r={ring.radius}
           stroke="currentColor"
           strokeWidth={index === 0 ? 1.5 : 1}
-          className="text-saffron"
-          style={{ opacity: 1 - index * 0.16 }}
+          className={joinClassNames("text-saffron", ring.className)}
         />
       ))}
       <circle cx="200" cy="200" r="10" className="fill-saffron" />
