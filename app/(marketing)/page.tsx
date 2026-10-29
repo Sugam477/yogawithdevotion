@@ -111,8 +111,9 @@ export default async function HomePage() {
     isPaidSessionBookingEnabled ? getPublishedSessionTypes() : [],
   ]);
 
+  // One wrapping element: with a fragment, Next scrolled past the hero after navigating here.
   return (
-    <>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -145,6 +146,6 @@ export default async function HomePage() {
       )}
       <FaqSection content={faq} />
       <ContactSection content={contact} />
-    </>
+    </div>
   );
 }

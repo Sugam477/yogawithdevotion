@@ -19,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: toAbsoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
+    { url: toAbsoluteUrl("/about"), changeFrequency: "monthly", priority: 0.8 },
+    { url: toAbsoluteUrl("/contact"), changeFrequency: "monthly", priority: 0.7 },
     ...SERVICE_PAGE_NAMES.map((servicePageName) => ({
       url: toAbsoluteUrl(SERVICE_PAGES[servicePageName].path),
       changeFrequency: "monthly" as const,

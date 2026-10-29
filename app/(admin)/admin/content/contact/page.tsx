@@ -15,7 +15,7 @@ export default async function ContactContentPage() {
       <AdminPageHeading
         title="Contact details"
         description="Shown in the contact section and the footer of every page."
-        viewOnSiteHref="/#contact"
+        viewOnSiteHref="/contact"
       />
       <ContactContentForm initialValue={content} />
     </>

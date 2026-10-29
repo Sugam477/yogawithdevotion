@@ -2,9 +2,10 @@ import { Check } from "lucide-react";
 import Image from "next/image";
 import { HeroVideo } from "@/components/marketing/HeroVideo";
 import { SoundRings } from "@/components/marketing/SoundRings";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink, getButtonClassName } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { EmphasisText } from "@/components/ui/EmphasisText";
+import { SectionScrollLink } from "@/components/ui/SectionScrollLink";
 import type { NavigationLink } from "@/lib/content/navigation";
 import type { HeroContent } from "@/lib/validations/content";
 
@@ -46,7 +47,9 @@ export function HeroSection({ content, bookSessionLink }: HeroSectionProps) {
         </p>
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/#services">Explore my services</ButtonLink>
+          <SectionScrollLink sectionId="services" className={getButtonClassName("primary")}>
+            Explore my services
+          </SectionScrollLink>
           <ButtonLink href={bookSessionLink.href} variant="onCinema">
             {bookSessionLink.label}
           </ButtonLink>

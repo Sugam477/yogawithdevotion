@@ -7,9 +7,11 @@ import type { AboutContent } from "@/lib/validations/content";
 
 type AboutSectionProps = {
   content: AboutContent;
+  /** h1 on the /about page, h2 where it is one section of the home page. */
+  headingLevel?: "h1" | "h2";
 };
 
-export function AboutSection({ content }: AboutSectionProps) {
+export function AboutSection({ content, headingLevel: Heading = "h2" }: AboutSectionProps) {
   const photo = content.photoSource
     ? { src: content.photoSource, alt: content.photoAlternativeText }
     : undefined;
@@ -30,9 +32,9 @@ export function AboutSection({ content }: AboutSectionProps) {
 
         <div>
           <Eyebrow className="mb-4">About me</Eyebrow>
-          <h2 className="font-display text-4xl leading-[1.05] text-ink md:text-5xl">
+          <Heading className="font-display text-4xl leading-[1.05] text-ink md:text-5xl">
             <EmphasisText text={content.headline} emphasisClassName="text-saffron-ink" />
-          </h2>
+          </Heading>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
             {content.biography.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

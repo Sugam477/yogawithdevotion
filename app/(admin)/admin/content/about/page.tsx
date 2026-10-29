@@ -16,7 +16,7 @@ export default async function AboutContentPage() {
       <AdminPageHeading
         title="About"
         description="Your introduction, what you teach and your portrait."
-        viewOnSiteHref="/#about"
+        viewOnSiteHref="/about"
       />
       <AboutContentForm initialValue={content} isUploadEnabled={isMediaUploadEnabled} />
     </>

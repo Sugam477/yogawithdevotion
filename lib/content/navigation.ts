@@ -9,16 +9,16 @@ import { SERVICE_PAGES } from "@/lib/content/service-pages";
 export type NavigationLink = { label: string; href: string };
 
 export const navigationLinks: NavigationLink[] = [
-  { label: "About me", href: "/#about" },
+  { label: "About me", href: "/about" },
   { label: "Yoga", href: SERVICE_PAGES.yoga.path },
   { label: "Mat Pilates", href: SERVICE_PAGES["mat-pilates"].path },
   { label: "Sound healing", href: SERVICE_PAGES["sound-healing"].path },
   { label: "Workshops & retreats", href: SERVICE_PAGES["workshops-and-retreats"].path },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /** Where "Enquire now" and workshop enquiries go. Booking lives in lib/booking.ts. */
-export const contactLink: NavigationLink = { label: "Contact", href: "/#contact" };
+export const contactLink: NavigationLink = { label: "Contact", href: "/contact" };
 
 export const coursesLink: NavigationLink = { label: "Video courses", href: "/courses" };
 
