@@ -38,3 +38,11 @@ export function getYoutubeWatchUrl(videoId: string): string {
 export function getYoutubeThumbnailUrl(videoId: string): string {
   return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 }
+
+/**
+ * The player shown in the pop-up. youtube-nocookie sets no tracking cookies
+ * until the visitor plays; autoplay starts it, as they already pressed play.
+ */
+export function getYoutubeEmbedUrl(videoId: string): string {
+  return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
+}
