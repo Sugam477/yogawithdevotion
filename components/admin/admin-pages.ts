@@ -27,6 +27,11 @@ export const contentEditorPages: AdminPage[] = [
     description: "The quote and the principles behind your teaching.",
   },
   {
+    label: "Free practice",
+    href: "/admin/content/free-practice",
+    description: "Your free YouTube videos, shown as cards. Hidden until there is at least one.",
+  },
+  {
     label: "Weekly classes",
     href: "/admin/content/timetable",
     description: "Your regular classes: days, times and where. Hidden until there is at least one.",

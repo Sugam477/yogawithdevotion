@@ -48,7 +48,7 @@ export default async function AdminStudentsPage({ searchParams }: PageProps<"/ad
     <>
       <AdminPageHeading
         title="Students"
-        description="Everyone with an account, newest first: their contact details and what they've bought. People who signed up but haven't bought yet are worth a hello."
+        description="Everyone with an account, newest first: their contact details and what they've bought."
       />
 
       <nav aria-label="Which students" className="mb-6 flex flex-wrap gap-2">

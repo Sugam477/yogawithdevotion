@@ -3,6 +3,7 @@ import type {
   ApproachContent,
   ContactContent,
   FaqContent,
+  FreePracticeContent,
   HeroContent,
   LegalDocumentContent,
   ServicesContent,
@@ -108,6 +109,14 @@ export const defaultWorkshopsContent: WorkshopsContent = {
     "Private groups & celebrations",
     "Sound healing circles",
   ],
+};
+
+// No videos until she adds her own; the section stays hidden while the list is empty.
+export const defaultFreePracticeContent: FreePracticeContent = {
+  headline: "Begin with a practice that's *completely free*",
+  description:
+    "Short, beginner-friendly sessions to experience my teaching, learn the foundations and start practising with confidence.",
+  videos: [],
 };
 
 // Genuine student feedback only. The section stays hidden while this is empty.

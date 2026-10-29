@@ -4,6 +4,7 @@ import {
   defaultApproachContent,
   defaultContactContent,
   defaultFaqContent,
+  defaultFreePracticeContent,
   defaultHeroContent,
   defaultPrivacyPolicyContent,
   defaultRefundPolicyContent,
@@ -26,6 +27,7 @@ import {
   type ApproachContent,
   type ContactContent,
   type FaqContent,
+  type FreePracticeContent,
   type HeroContent,
   type LegalDocumentContent,
   type ServicePageContent,
@@ -37,6 +39,7 @@ import {
   approachContentSchema,
   contactContentSchema,
   faqContentSchema,
+  freePracticeContentSchema,
   heroContentSchema,
   legalDocumentContentSchema,
   servicePageContentSchema,
@@ -52,6 +55,7 @@ type ContentBlockValues = {
   "home.services": ServicesContent;
   "home.about": AboutContent;
   "home.approach": ApproachContent;
+  "home.free-practice": FreePracticeContent;
   "home.timetable": TimetableContent;
   "home.workshops": WorkshopsContent;
   "home.testimonials": TestimonialsContent;
@@ -87,6 +91,7 @@ export const contentBlockDefinitions: {
   "home.services": { schema: servicesContentSchema, defaultValue: defaultServicesContent },
   "home.about": { schema: aboutContentSchema, defaultValue: defaultAboutContent },
   "home.approach": { schema: approachContentSchema, defaultValue: defaultApproachContent },
+  "home.free-practice": { schema: freePracticeContentSchema, defaultValue: defaultFreePracticeContent },
   "home.timetable": { schema: timetableContentSchema, defaultValue: defaultTimetableContent },
   "home.workshops": { schema: workshopsContentSchema, defaultValue: defaultWorkshopsContent },
   "home.testimonials": {

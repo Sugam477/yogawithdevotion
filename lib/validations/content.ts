@@ -2,6 +2,7 @@ import { z } from "zod";
 import { SERVICE_ICON_NAMES } from "@/lib/content/service-icons";
 import { CLOCK_TIME_PATTERN, WEEKDAYS, endsBeforeMidnight } from "@/lib/timetable";
 import { mediaSourceSchema } from "@/lib/validations/media-source";
+import { getYoutubeVideoId } from "@/lib/youtube";
 
 /*
  * The shape of every admin-editable content block. The same schema validates
@@ -145,6 +146,25 @@ export const testimonialsContentSchema = z.object({
     .max(24),
 });
 
+/** Free YouTube practices on the home page. The thumbnail comes from YouTube, so only the link is stored. */
+export const freePracticeContentSchema = z.object({
+  headline: requiredText(90),
+  description: optionalText(300),
+  videos: z
+    .array(
+      z.object({
+        youtubeUrl: z
+          .string()
+          .trim()
+          .max(300)
+          .refine((url) => getYoutubeVideoId(url) !== null, "Paste the link to a YouTube video."),
+        title: requiredText(90),
+        description: optionalText(240),
+      }),
+    )
+    .max(12),
+});
+
 export const studioEssentialsContentSchema = z.object({
   introduction: requiredText(300),
   // Shown above the products, before any link: affiliate disclosure must come first.
@@ -226,6 +246,8 @@ export type WorkshopsContent = z.infer<typeof workshopsContentSchema>;
 export type TimetableContent = z.infer<typeof timetableContentSchema>;
 export type WeeklyClass = TimetableContent["classes"][number];
 export type TestimonialsContent = z.infer<typeof testimonialsContentSchema>;
+export type FreePracticeContent = z.infer<typeof freePracticeContentSchema>;
+export type FreePracticeVideo = FreePracticeContent["videos"][number];
 export type StudioEssentialsContent = z.infer<typeof studioEssentialsContentSchema>;
 export type StudioEssential = StudioEssentialsContent["items"][number];
 export type LegalDocumentContent = z.infer<typeof legalDocumentContentSchema>;

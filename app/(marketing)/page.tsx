@@ -5,6 +5,7 @@ import { BookingSection } from "@/components/marketing/BookingSection";
 import type { SessionTypeCardData } from "@/components/marketing/SessionTypeCard";
 import { ContactSection } from "@/components/marketing/ContactSection";
 import { FaqSection } from "@/components/marketing/FaqSection";
+import { FreePracticeSection } from "@/components/marketing/FreePracticeSection";
 import { HeroSection } from "@/components/marketing/HeroSection";
 import { ServicesSection } from "@/components/marketing/ServicesSection";
 import { TestimonialsSection } from "@/components/marketing/TestimonialsSection";
@@ -96,6 +97,7 @@ export default async function HomePage() {
     services,
     about,
     approach,
+    freePractice,
     timetable,
     workshops,
     testimonials,
@@ -108,6 +110,7 @@ export default async function HomePage() {
     getContentBlock("home.services"),
     getContentBlock("home.about"),
     getContentBlock("home.approach"),
+    getContentBlock("home.free-practice"),
     getContentBlock("home.timetable"),
     getContentBlock("home.workshops"),
     getContentBlock("home.testimonials"),
@@ -136,6 +139,7 @@ export default async function HomePage() {
       <ServicesSection services={services.items} enquiryLink={contactLink} />
       <AboutSection content={about} />
       <ApproachSection content={approach} />
+      <FreePracticeSection content={freePractice} youtubeChannelUrl={contact.youtubeUrl} />
       <WeeklyClassesSection content={timetable} enquiryLink={contactLink} />
       <WorkshopsSection content={workshops} enquiryLink={contactLink} />
       <UpcomingEventsSection
