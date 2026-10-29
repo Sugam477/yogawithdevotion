@@ -72,6 +72,20 @@ Video is dark by nature. These do not flip with the theme.
 Use these **only** for: the hero video band, video players, lesson thumbnails,
 and the dashboard "continue watching" card. Nowhere else.
 
+### Brand marks (same in both themes)
+
+The real colours of the social networks, so their logos are recognised at a glance.
+
+| Token | Value |
+|---|---|
+| `instagram-start` / `instagram-middle` / `instagram-end` | `#FEDA75` / `#D62976` / `#4F5BD5` (gradient) |
+| `youtube` | `#FF0000` |
+| `facebook` | `#0866FF` |
+| `on-brand` | `#FFFFFF` |
+
+Use these **only** for social logos (the "Join my community" cards). Never for
+buttons, text or anything else.
+
 ### Dark mode
 
 Same token names, different values. Components never need to know.

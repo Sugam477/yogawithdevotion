@@ -44,6 +44,14 @@
   --cinema-line: #3a2c24;
   --on-cinema: #fbf6ef;
   --on-cinema-2: #c7b5a5;
+
+  /* brand marks — social logos only, the same in both themes */
+  --instagram-start: #feda75;
+  --instagram-middle: #d62976;
+  --instagram-end: #4f5bd5;
+  --youtube: #ff0000;
+  --facebook: #0866ff;
+  --on-brand: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -141,6 +149,13 @@
   --color-cinema-line: var(--cinema-line);
   --color-on-cinema: var(--on-cinema);
   --color-on-cinema-2: var(--on-cinema-2);
+
+  --color-instagram-start: var(--instagram-start);
+  --color-instagram-middle: var(--instagram-middle);
+  --color-instagram-end: var(--instagram-end);
+  --color-youtube: var(--youtube);
+  --color-facebook: var(--facebook);
+  --color-on-brand: var(--on-brand);
 
   --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
   --font-body: var(--font-figtree), system-ui, -apple-system, sans-serif;
