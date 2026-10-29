@@ -67,6 +67,26 @@ export async function getSessionBookingsForAdmin(pageNumber: number) {
   };
 }
 
+/** Booked sessions still to come, soonest first, and how many there are — for the overview. */
+export async function getUpcomingSessionBookings(limit: number, now: Date = new Date()) {
+  const where = { status: "SCHEDULED", startsAt: { gte: now } } as const;
+  const [sessionBookings, upcomingSessionBookingCount] = await db.$transaction([
+    db.sessionBooking.findMany({
+      where,
+      orderBy: [{ startsAt: "asc" }, { id: "asc" }],
+      take: limit,
+      select: {
+        id: true,
+        startsAt: true,
+        sessionType: { select: { title: true } },
+        user: { select: { id: true, name: true, email: true } },
+      },
+    }),
+    db.sessionBooking.count({ where }),
+  ]);
+  return { sessionBookings, upcomingSessionBookingCount };
+}
+
 export type ClaimResult = "claimed" | "already-claimed-by-this-booking" | "not-claimable";
 
 /**

@@ -207,3 +207,25 @@ export async function getStudentForAdmin(userId: string) {
     },
   });
 }
+
+/** The overview's sign-up count. Students only: the admin's own account isn't a sign-up. */
+export async function countStudentsJoinedSince(since: Date) {
+  return db.user.count({ where: { role: "STUDENT", createdAt: { gte: since } } });
+}
+
+/** Students with an account but no completed purchase: people to say hello to. */
+export async function countStudentsWithoutPurchase() {
+  return db.user.count({
+    where: { role: "STUDENT", NOT: { purchases: { some: { status: "COMPLETED" } } } },
+  });
+}
+
+/** The overview's "New sign-ups" list. */
+export async function getNewestStudents(limit: number) {
+  return db.user.findMany({
+    where: { role: "STUDENT" },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: limit,
+    select: { id: true, name: true, email: true, whatsapp: true, createdAt: true },
+  });
+}

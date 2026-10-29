@@ -128,3 +128,22 @@ export async function getSalesTotals(since?: Date) {
     saleCount: total._count._all,
   }));
 }
+
+/** The overview's "Recent sales" list: confirmed payments only. */
+export async function getRecentCompletedSales(limit: number) {
+  return db.purchase.findMany({
+    where: { status: "COMPLETED" },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: limit,
+    select: {
+      id: true,
+      amountInSmallestUnit: true,
+      currency: true,
+      createdAt: true,
+      user: { select: { id: true, name: true, email: true } },
+      course: { select: { title: true } },
+      pdfProgram: { select: { title: true } },
+      sessionType: { select: { title: true } },
+    },
+  });
+}

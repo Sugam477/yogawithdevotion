@@ -295,6 +295,8 @@ model SessionBooking {
   @@index([sessionTypeId])
   // The admin bookings list, newest first.
   @@index([createdAt])
+  // The admin overview's upcoming sessions.
+  @@index([status, startsAt])
   @@map("session_bookings")
 }
 
