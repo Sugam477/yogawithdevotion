@@ -35,10 +35,18 @@ export function ContactContentForm({ initialValue }: { initialValue: ContactCont
         label="Instagram link"
         name="instagramUrl"
         type="url"
-        hint="The full link, e.g. https://instagram.com/yourname"
+        hint="The full link, e.g. https://instagram.com/yourname. Visitors also get a “Message me” button that opens your Instagram DMs."
         value={value.instagramUrl}
         onChange={(event) => updateValue({ instagramUrl: event.target.value })}
         errorMessages={getErrors("instagramUrl")}
+      />
+      <TextField
+        label="Instagram followers (optional)"
+        name="instagramFollowersLabel"
+        hint="Shown on the website, e.g. “12K+”. Leave empty while the number is small."
+        value={value.instagramFollowersLabel}
+        onChange={(event) => updateValue({ instagramFollowersLabel: event.target.value })}
+        errorMessages={getErrors("instagramFollowersLabel")}
       />
       <TextField
         label="YouTube link"
@@ -49,12 +57,28 @@ export function ContactContentForm({ initialValue }: { initialValue: ContactCont
         errorMessages={getErrors("youtubeUrl")}
       />
       <TextField
+        label="YouTube subscribers (optional)"
+        name="youtubeSubscribersLabel"
+        hint="Shown on the website, e.g. “12K+”. Leave empty while the number is small."
+        value={value.youtubeSubscribersLabel}
+        onChange={(event) => updateValue({ youtubeSubscribersLabel: event.target.value })}
+        errorMessages={getErrors("youtubeSubscribersLabel")}
+      />
+      <TextField
         label="Facebook link"
         name="facebookUrl"
         type="url"
         value={value.facebookUrl}
         onChange={(event) => updateValue({ facebookUrl: event.target.value })}
         errorMessages={getErrors("facebookUrl")}
+      />
+      <TextField
+        label="Facebook followers (optional)"
+        name="facebookFollowersLabel"
+        hint="Shown on the website, e.g. “12K+”. Leave empty while the number is small."
+        value={value.facebookFollowersLabel}
+        onChange={(event) => updateValue({ facebookFollowersLabel: event.target.value })}
+        errorMessages={getErrors("facebookFollowersLabel")}
       />
       <TextField
         label="Location"

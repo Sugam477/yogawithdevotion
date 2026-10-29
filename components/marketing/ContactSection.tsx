@@ -1,5 +1,5 @@
 import { Mail, MapPin, MessageCircle } from "lucide-react";
-import { SocialLinks } from "@/components/marketing/SocialLinks";
+import { SocialCommunityCards } from "@/components/marketing/SocialCommunityCards";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -47,10 +47,10 @@ export function ContactSection({ content }: ContactSectionProps) {
           </p>
         )}
 
-        <SocialLinks profiles={content} className="mt-6 justify-center" />
+        <SocialCommunityCards contact={content} />
 
         {!hasAnyContactDetail && (
-          <p className="text-sm text-faint">Contact details coming soon.</p>
+          <p className="mt-6 text-sm text-faint">Contact details coming soon.</p>
         )}
       </Container>
     </section>

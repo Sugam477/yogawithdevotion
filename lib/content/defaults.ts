@@ -164,6 +164,9 @@ export const defaultContactContent: ContactContent = {
   instagramUrl: "",
   youtubeUrl: "",
   facebookUrl: "",
+  instagramFollowersLabel: "",
+  youtubeSubscribersLabel: "",
+  facebookFollowersLabel: "",
   location: "",
 };
 

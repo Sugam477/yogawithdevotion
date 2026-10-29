@@ -8,6 +8,22 @@ export function getWhatsappUrl(
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+/**
+ * ig.me opens a direct-message chat with her in the Instagram app (or on the
+ * web). Null when the profile link has no username to message.
+ */
+export function getInstagramDirectMessageUrl(instagramUrl: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(instagramUrl);
+  } catch {
+    return null;
+  }
+  if (!["instagram.com", "www.instagram.com"].includes(url.hostname)) return null;
+  const username = url.pathname.split("/").filter(Boolean)[0];
+  return username && /^[A-Za-z0-9._]{1,30}$/.test(username) ? `https://ig.me/m/${username}` : null;
+}
+
 type SocialProfiles = { instagramUrl: string; youtubeUrl: string; facebookUrl: string };
 
 /** Her social profiles that are filled in, in display order. Shared by the contact section and footer. */
