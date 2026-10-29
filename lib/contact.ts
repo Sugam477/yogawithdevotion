@@ -24,6 +24,21 @@ export function getInstagramDirectMessageUrl(instagramUrl: string): string | nul
   return username && /^[A-Za-z0-9._]{1,30}$/.test(username) ? `https://ig.me/m/${username}` : null;
 }
 
+/**
+ * Where "Ask a question" should go: straight into a chat with her — WhatsApp
+ * first, as most students use it, then Instagram DMs. Null when neither is set.
+ */
+export function getDirectMessageLink(
+  contact: { whatsappNumber: string; instagramUrl: string },
+  whatsappMessage?: string,
+): { network: "whatsapp" | "instagram"; href: string } | null {
+  if (contact.whatsappNumber) {
+    return { network: "whatsapp", href: getWhatsappUrl(contact.whatsappNumber, whatsappMessage) };
+  }
+  const instagramDirectMessageUrl = getInstagramDirectMessageUrl(contact.instagramUrl);
+  return instagramDirectMessageUrl ? { network: "instagram", href: instagramDirectMessageUrl } : null;
+}
+
 type SocialProfiles = { instagramUrl: string; youtubeUrl: string; facebookUrl: string };
 
 /** Her social profiles that are filled in, in display order. Shared by the contact section and footer. */

@@ -1,11 +1,13 @@
-import { Check } from "lucide-react";
+import { Check, MessageCircle } from "lucide-react";
+import { BrandSocialIcon } from "@/components/marketing/BrandSocialIcon";
 import { FaqList } from "@/components/marketing/FaqList";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { EmphasisText } from "@/components/ui/EmphasisText";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { bookSessionLink } from "@/lib/booking";
-import { contactLink, type NavigationLink } from "@/lib/content/navigation";
+import { getDirectMessageLink } from "@/lib/contact";
+import { contactLink } from "@/lib/content/navigation";
 import type { ServicePageDefinition } from "@/lib/content/service-pages";
 import { getContentBlock } from "@/lib/queries/content-blocks";
 import {
@@ -15,17 +17,30 @@ import {
 } from "@/lib/structured-data";
 import { splitIntoParagraphs } from "@/lib/text";
 
-const enquiryLink: NavigationLink = { label: "Enquire now", href: contactLink.href };
-const questionLink: NavigationLink = { label: "Ask a question", href: contactLink.href };
-
 /**
  * One service page (/yoga, /sound-healing, …), every word from its content
  * block. Static HTML with no client JavaScript, so it is fast and fully indexable.
  */
 export async function ServicePageArticle({ servicePage }: { servicePage: ServicePageDefinition }) {
-  const content = await getContentBlock(servicePage.blockKey);
+  const [content, contact] = await Promise.all([
+    getContentBlock(servicePage.blockKey),
+    getContentBlock("site.contact"),
+  ]);
   const isBookable = servicePage.callToAction === "book";
-  const primaryLink = isBookable ? bookSessionLink : enquiryLink;
+  // Questions open a chat with her rather than leaving for the home page's contact section.
+  const directMessageLink = getDirectMessageLink(
+    contact,
+    `Hello! I have a question about ${servicePage.title.toLowerCase()}.`,
+  );
+  const enquiryLinkProps = directMessageLink
+    ? { href: directMessageLink.href, target: "_blank", rel: "noopener noreferrer" }
+    : { href: contactLink.href };
+  const enquiryIcon =
+    directMessageLink?.network === "instagram" ? (
+      <BrandSocialIcon network="instagram" className="size-6" />
+    ) : (
+      <MessageCircle size={18} aria-hidden />
+    );
 
   const structuredData = [
     getServiceStructuredData({
@@ -38,10 +53,16 @@ export async function ServicePageArticle({ servicePage }: { servicePage: Service
 
   const callsToAction = (
     <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-      <ButtonLink href={primaryLink.href}>{primaryLink.label}</ButtonLink>
-      {isBookable && (
-        <ButtonLink href={questionLink.href} variant="outline">
-          {questionLink.label}
+      {isBookable ? (
+        <>
+          <ButtonLink href={bookSessionLink.href}>{bookSessionLink.label}</ButtonLink>
+          <ButtonLink {...enquiryLinkProps} variant="outline">
+            {enquiryIcon} Ask a question
+          </ButtonLink>
+        </>
+      ) : (
+        <ButtonLink {...enquiryLinkProps}>
+          {enquiryIcon} Enquire now
         </ButtonLink>
       )}
     </div>

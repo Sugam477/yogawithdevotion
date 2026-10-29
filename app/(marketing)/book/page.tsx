@@ -2,7 +2,7 @@ import { Flower2, Mail, MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { BookingOptions } from "@/components/marketing/BookingOptions";
-import { SocialIcon } from "@/components/marketing/SocialIcon";
+import { BrandSocialIcon } from "@/components/marketing/BrandSocialIcon";
 import { toSessionTypeCardData } from "@/components/marketing/SessionTypeCard";
 import { Container } from "@/components/ui/Container";
 import { EmphasisText } from "@/components/ui/EmphasisText";
@@ -83,7 +83,7 @@ export default async function BookPage() {
               <div className="mt-3 flex flex-wrap justify-center gap-2">
                 {instagramDirectMessageUrl && (
                   <a href={instagramDirectMessageUrl} target="_blank" rel="noopener noreferrer" className={quickContactClassName}>
-                    <SocialIcon network="instagram" size={16} /> Message on Instagram
+                    <BrandSocialIcon network="instagram" className="size-6" /> Message on Instagram
                   </a>
                 )}
                 {contact.whatsappNumber && (
