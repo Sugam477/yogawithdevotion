@@ -50,7 +50,8 @@ export const servicesContentSchema = z.object({
   items: z
     .array(
       z.object({
-        // Also the in-page anchor the menu links to (/#yoga), so it stays stable.
+        // Also the in-page anchor (/#yoga) and the key of the card's service page
+        // (lib/content/service-pages.ts), so it stays stable.
         slug: z
           .string()
           .trim()
@@ -175,10 +176,31 @@ export const legalDocumentContentSchema = z.object({
     .max(30),
 });
 
+const faqItemSchema = z.object({ question: requiredText(160), answer: requiredText(1000) });
+
 export const faqContentSchema = z.object({
-  items: z
-    .array(z.object({ question: requiredText(160), answer: requiredText(1000) }))
-    .max(20),
+  items: z.array(faqItemSchema).max(20),
+});
+
+/** A service page (/yoga, /sound-healing, …): search snippet, introduction, lists and questions. */
+export const servicePageContentSchema = z.object({
+  // What Google shows: the blue link (about 60 characters) and the grey text (about 155).
+  seoTitle: requiredText(70),
+  metaDescription: requiredText(170),
+  headline: requiredText(90),
+  // Paragraphs separated by blank lines.
+  introduction: requiredText(3000),
+  sections: z
+    .array(
+      z.object({
+        heading: requiredText(80),
+        points: z.array(requiredText(300)).min(1, "Add at least one point.").max(10),
+      }),
+    )
+    .max(6),
+  // A short line under the lists, e.g. "not a substitute for medical treatment".
+  note: optionalText(300),
+  questions: z.array(faqItemSchema).max(10),
 });
 
 export const contactContentSchema = z.object({
@@ -208,4 +230,6 @@ export type StudioEssentialsContent = z.infer<typeof studioEssentialsContentSche
 export type StudioEssential = StudioEssentialsContent["items"][number];
 export type LegalDocumentContent = z.infer<typeof legalDocumentContentSchema>;
 export type FaqContent = z.infer<typeof faqContentSchema>;
+export type FaqItem = FaqContent["items"][number];
+export type ServicePageContent = z.infer<typeof servicePageContentSchema>;
 export type ContactContent = z.infer<typeof contactContentSchema>;

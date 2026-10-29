@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { NavigationLink } from "@/lib/content/navigation";
+import { findServicePage } from "@/lib/content/service-pages";
 import type { Service } from "@/lib/validations/content";
 
 type ServicesSectionProps = {
@@ -38,6 +39,9 @@ export function ServicesSection({ services, enquiryLink }: ServicesSectionProps)
   );
 }
 
+const cardLinkClassName =
+  "inline-flex min-h-11 items-center gap-2 font-semibold text-saffron-ink hover:gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron";
+
 function ServiceCard({
   service,
   enquiryHref,
@@ -45,6 +49,8 @@ function ServiceCard({
   service: Service;
   enquiryHref: string;
 }) {
+  const servicePage = findServicePage(service.slug);
+
   return (
     <Card className="flex h-full flex-col p-7 transition-colors hover:border-saffron-line">
       <span className="grid size-12 place-items-center rounded-full bg-saffron-soft text-saffron-ink">
@@ -54,13 +60,18 @@ function ServiceCard({
         {service.title}
       </h3>
       <p className="mt-3 flex-1 leading-relaxed text-muted">{service.description}</p>
-      <Link
-        href={enquiryHref}
-        className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-saffron-ink hover:gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
-      >
-        Enquire now <ArrowRight size={16} aria-hidden />
-        <span className="sr-only">about {service.title}</span>
-      </Link>
+      <div className="mt-6 flex flex-wrap gap-x-6">
+        {servicePage && (
+          <Link href={servicePage.path} className={cardLinkClassName}>
+            Learn more <ArrowRight size={16} aria-hidden />
+            <span className="sr-only">about {service.title}</span>
+          </Link>
+        )}
+        <Link href={enquiryHref} className={cardLinkClassName}>
+          Enquire now {!servicePage && <ArrowRight size={16} aria-hidden />}
+          <span className="sr-only">about {service.title}</span>
+        </Link>
+      </div>
     </Card>
   );
 }

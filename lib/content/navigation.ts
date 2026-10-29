@@ -1,17 +1,19 @@
 /*
  * Site navigation. Kept in code, not the database: structure changes rarely
- * and with a deploy (ARCHITECTURE_PLAN.md §4). The anchors match the service
- * slugs in the "home.services" content block.
+ * and with a deploy (ARCHITECTURE_PLAN.md §4). Services link to their own
+ * pages: real URLs are what search engines rank.
  */
+
+import { SERVICE_PAGES } from "@/lib/content/service-pages";
 
 export type NavigationLink = { label: string; href: string };
 
 export const navigationLinks: NavigationLink[] = [
   { label: "About me", href: "/#about" },
-  { label: "Yoga", href: "/#yoga" },
-  { label: "Mat Pilates", href: "/#mat-pilates" },
-  { label: "Sound healing", href: "/#sound-healing" },
-  { label: "Workshops & retreats", href: "/#workshops" },
+  { label: "Yoga", href: SERVICE_PAGES.yoga.path },
+  { label: "Mat Pilates", href: SERVICE_PAGES["mat-pilates"].path },
+  { label: "Sound healing", href: SERVICE_PAGES["sound-healing"].path },
+  { label: "Workshops & retreats", href: SERVICE_PAGES["workshops-and-retreats"].path },
   { label: "Contact", href: "/#contact" },
 ];
 

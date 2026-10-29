@@ -4,7 +4,7 @@ import type { PublicCourse } from "@/lib/queries/courses";
 import type { UpcomingEvent } from "@/lib/queries/events";
 import type { PublicPdfProgram } from "@/lib/queries/pdf-programs";
 import { SITE_NAME } from "@/lib/site-metadata";
-import type { ContactContent } from "@/lib/validations/content";
+import type { ContactContent, FaqItem } from "@/lib/validations/content";
 
 /*
  * schema.org JSON-LD, so search engines can show events and courses as rich
@@ -64,6 +64,32 @@ export function getOrganizationStructuredData(contact: ContactContent) {
     ...(contact.email ? { email: contact.email } : {}),
     ...(contact.whatsappNumber ? { telephone: `+${contact.whatsappNumber}` } : {}),
     ...(profileUrls.length > 0 ? { sameAs: profileUrls } : {}),
+  };
+}
+
+/** Questions and answers, so search results can show them under the link. */
+export function getFaqStructuredData(questions: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: questions.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
+/** One service (yoga classes, sound healing…) offered by the site. */
+export function getServiceStructuredData(service: { name: string; description: string; path: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    description: service.description,
+    url: toAbsoluteUrl(service.path),
+    areaServed: "Worldwide",
+    provider: { "@type": "Organization", name: SITE_NAME, url: toAbsoluteUrl("/") },
   };
 }
 

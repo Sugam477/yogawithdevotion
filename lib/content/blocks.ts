@@ -15,6 +15,12 @@ import {
   defaultWorkshopsContent,
 } from "@/lib/content/defaults";
 import {
+  defaultMatPilatesPageContent,
+  defaultSoundHealingPageContent,
+  defaultWorkshopsAndRetreatsPageContent,
+  defaultYogaPageContent,
+} from "@/lib/content/service-page-defaults";
+import {
   aboutContentSchema,
   type AboutContent,
   type ApproachContent,
@@ -22,6 +28,7 @@ import {
   type FaqContent,
   type HeroContent,
   type LegalDocumentContent,
+  type ServicePageContent,
   type ServicesContent,
   type StudioEssentialsContent,
   type TestimonialsContent,
@@ -32,6 +39,7 @@ import {
   faqContentSchema,
   heroContentSchema,
   legalDocumentContentSchema,
+  servicePageContentSchema,
   servicesContentSchema,
   studioEssentialsContentSchema,
   testimonialsContentSchema,
@@ -53,6 +61,10 @@ type ContentBlockValues = {
   "legal.privacy": LegalDocumentContent;
   "legal.terms": LegalDocumentContent;
   "legal.refunds": LegalDocumentContent;
+  "service.yoga": ServicePageContent;
+  "service.mat-pilates": ServicePageContent;
+  "service.sound-healing": ServicePageContent;
+  "service.workshops-and-retreats": ServicePageContent;
 };
 
 export type ContentBlockKey = keyof ContentBlockValues;
@@ -90,6 +102,13 @@ export const contentBlockDefinitions: {
   "legal.privacy": { schema: legalDocumentContentSchema, defaultValue: defaultPrivacyPolicyContent },
   "legal.terms": { schema: legalDocumentContentSchema, defaultValue: defaultTermsContent },
   "legal.refunds": { schema: legalDocumentContentSchema, defaultValue: defaultRefundPolicyContent },
+  "service.yoga": { schema: servicePageContentSchema, defaultValue: defaultYogaPageContent },
+  "service.mat-pilates": { schema: servicePageContentSchema, defaultValue: defaultMatPilatesPageContent },
+  "service.sound-healing": { schema: servicePageContentSchema, defaultValue: defaultSoundHealingPageContent },
+  "service.workshops-and-retreats": {
+    schema: servicePageContentSchema,
+    defaultValue: defaultWorkshopsAndRetreatsPageContent,
+  },
 };
 
 /** The definition for one key, typed to that key's value. */

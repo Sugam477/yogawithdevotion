@@ -85,7 +85,7 @@ export function ServicesContentForm({ initialValue }: { initialValue: ServicesCo
               <TextField
                 label="Link name"
                 name={`${path}.slug`}
-                hint="Used in the menu link, e.g. yoga → /#yoga. Change it only if the menu is changed too."
+                hint="Links the card to its page, e.g. yoga → /yoga. Change it only if the page is changed too."
                 value={service.slug}
                 onChange={(event) => updateService({ ...service, slug: event.target.value })}
                 errorMessages={getErrors(`${path}.slug`)}

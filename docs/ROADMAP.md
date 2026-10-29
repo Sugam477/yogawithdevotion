@@ -74,6 +74,7 @@ student area and payments (Phases 4+) are added later without reworking it.*
 - [ ] PDF programs + studio essentials (with affiliate disclosure) *(PDF programs built: `/pdf-programs` + detail pages with Product JSON-LD, "Enquire to buy" until Phase 4. Studio essentials built: `/admin/studio-essentials` → `/studio-essentials`, disclosure above links, `rel="sponsored"`)*
 - [x] Sign in / create account screens
 - [x] `ContentBlock` powering all home page copy and contact details (`lib/content/blocks.ts`)
+- [x] Service pages — `/yoga`, `/mat-pilates`, `/sound-healing`, `/workshops-and-retreats`, each a content block edited at Admin → Service pages (Google title and description, lists, questions); Service + FAQPage JSON-LD, in the sitemap, linked from the menu and the service cards *(starter text says 6 years of teaching; her certification and class length still to add)*
 - [ ] `generateMetadata` on every public page *(home page done; repeat for each new public page)*
 - [x] `sitemap.ts`, `robots.ts`
 - [ ] **UI polish** (before launch):

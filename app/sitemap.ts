@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { LEGAL_DOCUMENTS, LEGAL_DOCUMENT_NAMES } from "@/lib/content/legal-documents";
+import { SERVICE_PAGES, SERVICE_PAGE_NAMES } from "@/lib/content/service-pages";
 import { env } from "@/lib/env";
 import { getPublishedCourseSlugs } from "@/lib/queries/courses";
 import { getPublishedPdfProgramSlugs } from "@/lib/queries/pdf-programs";
@@ -17,6 +18,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: toAbsoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
+    ...SERVICE_PAGE_NAMES.map((servicePageName) => ({
+      url: toAbsoluteUrl(SERVICE_PAGES[servicePageName].path),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     { url: toAbsoluteUrl("/courses"), changeFrequency: "weekly", priority: 0.8 },
     ...courses.map((course) => ({
       url: toAbsoluteUrl(`/courses/${course.slug}`),

@@ -95,6 +95,12 @@ export const salesPage: AdminPage = {
   description: "Money in: totals this month and every purchase.",
 };
 
+export const servicePagesPage: AdminPage = {
+  label: "Service pages",
+  href: "/admin/service-pages",
+  description: "The yoga, Pilates, sound healing and workshops pages — what Google shows and what they say.",
+};
+
 export const legalPagesPage: AdminPage = {
   label: "Legal pages",
   href: "/admin/legal",

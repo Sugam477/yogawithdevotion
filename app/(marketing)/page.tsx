@@ -25,6 +25,7 @@ import { getPublishedSessionTypes, type PublicSessionType } from "@/lib/queries/
 import { DEFAULT_SHARE_IMAGE, baseOpenGraph, baseTwitter } from "@/lib/site-metadata";
 import {
   getEventsStructuredData,
+  getFaqStructuredData,
   getOrganizationStructuredData,
   serializeStructuredData,
 } from "@/lib/structured-data";
@@ -125,6 +126,12 @@ export default async function HomePage() {
           __html: serializeStructuredData(getOrganizationStructuredData(contact)),
         }}
       />
+      {faq.items.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeStructuredData(getFaqStructuredData(faq.items)) }}
+        />
+      )}
       <HeroSection content={hero} bookSessionLink={bookSessionLink} />
       <ServicesSection services={services.items} enquiryLink={contactLink} />
       <AboutSection content={about} />
