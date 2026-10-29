@@ -1,6 +1,8 @@
 import { Clock } from "lucide-react";
 import { BuyButton } from "@/components/marketing/BuyButton";
 import { Card } from "@/components/ui/Card";
+import { formatInrAndUsd } from "@/lib/money";
+import type { PublicSessionType } from "@/lib/queries/session-types";
 
 export type SessionTypeCardData = {
   id: string;
@@ -10,7 +12,17 @@ export type SessionTypeCardData = {
   priceLabel: string;
 };
 
-/** One paid session on the home page: pay first, then the student picks a time in Cal.com. */
+export function toSessionTypeCardData(sessionType: PublicSessionType): SessionTypeCardData {
+  return {
+    id: sessionType.id,
+    title: sessionType.title,
+    description: sessionType.description,
+    durationMinutes: sessionType.durationMinutes,
+    priceLabel: formatInrAndUsd(sessionType.priceInPaise, sessionType.priceInCents),
+  };
+}
+
+/** One paid session on the home and /book pages: pay first, then the student picks a time in Cal.com. */
 export function SessionTypeCard({ sessionType }: { sessionType: SessionTypeCardData }) {
   return (
     <Card className="flex h-full w-full flex-col p-7">

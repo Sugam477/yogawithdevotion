@@ -21,10 +21,10 @@ export function getCalProfileUrlForDisplay(username: string): string {
 }
 
 /**
- * "Book a session" goes to the embedded calendar once Cal.com is set up, and to
- * the contact section until then — so the button never leads nowhere.
+ * "Book a session" goes to the /book page once Cal.com is set up, and to the
+ * contact section until then — so the button never leads nowhere.
  */
 export const bookSessionLink: NavigationLink = {
   label: "Book a session",
-  href: calUsername ? "/#book" : "/#contact",
+  href: calUsername ? "/book" : "/#contact",
 };

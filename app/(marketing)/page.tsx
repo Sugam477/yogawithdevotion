@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AboutSection } from "@/components/marketing/AboutSection";
 import { ApproachSection } from "@/components/marketing/ApproachSection";
 import { BookingSection } from "@/components/marketing/BookingSection";
-import type { SessionTypeCardData } from "@/components/marketing/SessionTypeCard";
+import { toSessionTypeCardData } from "@/components/marketing/SessionTypeCard";
 import { ContactSection } from "@/components/marketing/ContactSection";
 import { FaqSection } from "@/components/marketing/FaqSection";
 import { FreePracticeSection } from "@/components/marketing/FreePracticeSection";
@@ -19,10 +19,10 @@ import { bookSessionLink, calUsername } from "@/lib/booking";
 import { contactLink } from "@/lib/content/navigation";
 import { isPaidSessionBookingEnabled } from "@/lib/env";
 import { eventKindLabels, formatEventDates } from "@/lib/events";
-import { formatInr, formatInrAndUsd, formatUsd } from "@/lib/money";
+import { formatInr, formatUsd } from "@/lib/money";
 import { getContentBlock } from "@/lib/queries/content-blocks";
 import { getUpcomingEvents, type UpcomingEvent } from "@/lib/queries/events";
-import { getPublishedSessionTypes, type PublicSessionType } from "@/lib/queries/session-types";
+import { getPublishedSessionTypes } from "@/lib/queries/session-types";
 import { DEFAULT_SHARE_IMAGE, baseOpenGraph, baseTwitter } from "@/lib/site-metadata";
 import {
   getEventsStructuredData,
@@ -77,16 +77,6 @@ function toUpcomingEventCard(event: UpcomingEvent): UpcomingEventCard {
     priceLabel: formatEventPrice(event),
     registrationUrl: event.registrationUrl,
     imageUrl: event.imageUrl,
-  };
-}
-
-function toSessionTypeCard(sessionType: PublicSessionType): SessionTypeCardData {
-  return {
-    id: sessionType.id,
-    title: sessionType.title,
-    description: sessionType.description,
-    durationMinutes: sessionType.durationMinutes,
-    priceLabel: formatInrAndUsd(sessionType.priceInPaise, sessionType.priceInCents),
   };
 }
 
@@ -151,7 +141,7 @@ export default async function HomePage() {
       />
       <TestimonialsSection content={testimonials} />
       {calUsername && (
-        <BookingSection calUsername={calUsername} sessionTypes={sessionTypes.map(toSessionTypeCard)} />
+        <BookingSection calUsername={calUsername} sessionTypes={sessionTypes.map(toSessionTypeCardData)} />
       )}
       <FaqSection content={faq} />
       <ContactSection content={contact} />

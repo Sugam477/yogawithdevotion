@@ -39,7 +39,7 @@ export default async function AdminSessionsPage({ searchParams }: PageProps<"/ad
       <AdminPageHeading
         title="Sessions"
         description="Paid one-to-one sessions. Students pay here first, then pick a time in your Cal.com calendar."
-        viewOnSiteHref="/#book"
+        viewOnSiteHref="/book"
       />
 
       {!isPaidSessionBookingEnabled && (

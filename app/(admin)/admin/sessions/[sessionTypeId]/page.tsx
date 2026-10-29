@@ -33,7 +33,7 @@ export default async function EditSessionTypePage({ params }: PageProps<"/admin/
             ? "Published — visitors can pay for and book this session."
             : "Draft — only you can see this session."
         }
-        viewOnSiteHref={sessionType.isPublished ? "/#book" : undefined}
+        viewOnSiteHref={sessionType.isPublished ? "/book" : undefined}
       />
 
       <div className="mb-12 flex flex-wrap items-start gap-3">

@@ -1,10 +1,8 @@
-import { ArrowUpRight } from "lucide-react";
-import { BookingCalendar } from "@/components/marketing/BookingCalendar";
-import { SessionTypeCard, type SessionTypeCardData } from "@/components/marketing/SessionTypeCard";
-import { CardRow, isCarouselRow, isPartialRow } from "@/components/ui/CardRow";
+import { BookingOptions } from "@/components/marketing/BookingOptions";
+import type { SessionTypeCardData } from "@/components/marketing/SessionTypeCard";
+import { isCarouselRow, isPartialRow } from "@/components/ui/CardRow";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { getCalBookingUrl } from "@/lib/booking";
 
 type BookingSectionProps = {
   calUsername: string;
@@ -13,9 +11,8 @@ type BookingSectionProps = {
 };
 
 /**
- * One-to-one sessions, sound healing and consultations. With paid sessions set
- * up, visitors pay first and then pick a time; until then, Cal.com's calendar
- * is shown directly. The calendar loads only when the visitor scrolls near it.
+ * One-to-one sessions, sound healing and consultations on the home page. The
+ * focused version, for Instagram visitors, is the /book page.
  */
 export function BookingSection({ calUsername, sessionTypes }: BookingSectionProps) {
   const hasPaidSessions = sessionTypes.length > 0;
@@ -39,31 +36,7 @@ export function BookingSection({ calUsername, sessionTypes }: BookingSectionProp
           className={hasPaidSessions && isCarouselRow(sessionTypes.length) ? "mb-8" : undefined}
         />
 
-        {hasPaidSessions ? (
-          <CardRow
-            label="Session types"
-            items={sessionTypes.map((sessionType) => ({
-              key: sessionType.id,
-              card: <SessionTypeCard sessionType={sessionType} />,
-            }))}
-          />
-        ) : (
-          <>
-            <div className="mt-12 overflow-hidden rounded-[22px] border border-line bg-surface p-2 md:p-4">
-              <BookingCalendar calLink={calUsername} />
-            </div>
-
-            <a
-              href={getCalBookingUrl(calUsername)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-saffron-ink hover:underline"
-            >
-              Calendar not loading? Open the booking page
-              <ArrowUpRight size={16} aria-hidden />
-            </a>
-          </>
-        )}
+        <BookingOptions calUsername={calUsername} sessionTypes={sessionTypes} />
       </Container>
     </section>
   );

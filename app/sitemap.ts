@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { calUsername } from "@/lib/booking";
 import { LEGAL_DOCUMENTS, LEGAL_DOCUMENT_NAMES } from "@/lib/content/legal-documents";
 import { SERVICE_PAGES, SERVICE_PAGE_NAMES } from "@/lib/content/service-pages";
 import { env } from "@/lib/env";
@@ -23,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
+    ...(calUsername ? [{ url: toAbsoluteUrl("/book"), changeFrequency: "weekly" as const, priority: 0.9 }] : []),
     { url: toAbsoluteUrl("/courses"), changeFrequency: "weekly", priority: 0.8 },
     ...courses.map((course) => ({
       url: toAbsoluteUrl(`/courses/${course.slug}`),
