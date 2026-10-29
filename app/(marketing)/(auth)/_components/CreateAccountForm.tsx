@@ -35,6 +35,16 @@ export function CreateAccountForm() {
         defaultValue={formState.submittedValues?.email}
         errorMessages={formState.fieldErrors?.email}
       />
+      <TextField
+        label="WhatsApp number (optional)"
+        name="whatsapp"
+        type="tel"
+        inputMode="tel"
+        autoComplete="tel"
+        hint="With the country code, e.g. 919812345678. Only used to message you about your classes."
+        defaultValue={formState.submittedValues?.whatsapp}
+        errorMessages={formState.fieldErrors?.whatsapp}
+      />
       <PasswordField
         label="Password"
         name="password"

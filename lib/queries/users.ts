@@ -50,6 +50,7 @@ export async function hasUserWithEmail(email: string) {
 export async function createUserWithPassword(input: {
   name: string;
   email: string;
+  whatsapp: string | null;
   passwordHash: string;
 }) {
   return db.user.create({
@@ -99,16 +100,27 @@ export async function updateUserPasswordHash(userId: string, passwordHash: strin
   await db.user.update({ where: { id: userId }, data: { passwordHash, passwordChangedAt: new Date() } });
 }
 
-/** Newest first. `searchText` matches part of the name or email, ignoring case. */
-export async function getStudentsForAdmin(pageNumber: number, searchText: string) {
-  const where: Prisma.UserWhereInput = searchText
-    ? {
-        OR: [
-          { email: { contains: searchText, mode: "insensitive" } },
-          { name: { contains: searchText, mode: "insensitive" } },
-        ],
-      }
-    : {};
+/** "buyers" have at least one completed purchase; "not-bought" have an account but nothing paid for yet. */
+export type StudentFilter = "all" | "buyers" | "not-bought";
+
+function getStudentsWhere(searchText: string, studentFilter: StudentFilter): Prisma.UserWhereInput {
+  const completedPurchase = { some: { status: "COMPLETED" } } as const;
+  return {
+    ...(searchText && {
+      OR: [
+        { email: { contains: searchText, mode: "insensitive" } },
+        { name: { contains: searchText, mode: "insensitive" } },
+        { whatsapp: { contains: searchText } },
+      ],
+    }),
+    ...(studentFilter === "buyers" && { purchases: completedPurchase }),
+    ...(studentFilter === "not-bought" && { role: "STUDENT", NOT: { purchases: completedPurchase } }),
+  };
+}
+
+/** Newest first. `searchText` matches part of the name, email or WhatsApp number (name and email ignore case). */
+export async function getStudentsForAdmin(pageNumber: number, searchText: string, studentFilter: StudentFilter) {
+  const where = getStudentsWhere(searchText, studentFilter);
 
   const [students, totalStudentCount] = await db.$transaction([
     db.user.findMany({
@@ -120,6 +132,7 @@ export async function getStudentsForAdmin(pageNumber: number, searchText: string
         id: true,
         name: true,
         email: true,
+        whatsapp: true,
         role: true,
         createdAt: true,
         _count: { select: { purchases: { where: { status: "COMPLETED" } } } },
@@ -132,6 +145,37 @@ export async function getStudentsForAdmin(pageNumber: number, searchText: string
     totalStudentCount,
     pageCount: Math.max(1, Math.ceil(totalStudentCount / ADMIN_STUDENTS_PAGE_SIZE)),
   };
+}
+
+const STUDENT_EXPORT_BATCH_SIZE = 1000;
+
+/**
+ * Every matching student's contact details, newest first, for the admin's CSV
+ * download. Read in batches by cursor so a large list never sits in memory at once.
+ */
+export async function* getStudentContactBatchesForExport(searchText: string, studentFilter: StudentFilter) {
+  const where = getStudentsWhere(searchText, studentFilter);
+  let cursorId: string | undefined;
+  while (true) {
+    const batch = await db.user.findMany({
+      where,
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      take: STUDENT_EXPORT_BATCH_SIZE,
+      ...(cursorId && { cursor: { id: cursorId }, skip: 1 }),
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        whatsapp: true,
+        createdAt: true,
+        _count: { select: { purchases: { where: { status: "COMPLETED" } } } },
+      },
+    });
+    if (batch.length === 0) return;
+    yield batch;
+    if (batch.length < STUDENT_EXPORT_BATCH_SIZE) return;
+    cursorId = batch[batch.length - 1].id;
+  }
 }
 
 /** One student with their purchases, newest first, in a single query. */

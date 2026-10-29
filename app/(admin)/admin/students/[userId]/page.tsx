@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminPageHeading } from "@/components/admin/AdminPageHeading";
+import { StudentContactLinks } from "@/components/admin/StudentContactLinks";
 import { Badge, type BadgeTone } from "@/components/ui/Badge";
 import type { PurchaseStatus } from "@/generated/prisma/enums";
 import { formatDate } from "@/lib/dates";
@@ -38,6 +39,10 @@ export default async function AdminStudentPage({ params }: PageProps<"/admin/stu
         description={`Joined ${formatDate(student.createdAt)}.`}
       />
 
+      <div className="mb-6">
+        <StudentContactLinks name={student.name} email={student.email} whatsapp={student.whatsapp} />
+      </div>
+
       <dl className="mb-12 grid gap-4 rounded-xl border border-line bg-surface p-6 sm:grid-cols-2">
         <div>
           <dt className="text-sm text-faint">Email</dt>
@@ -49,7 +54,7 @@ export default async function AdminStudentPage({ params }: PageProps<"/admin/stu
         </div>
         <div>
           <dt className="text-sm text-faint">WhatsApp</dt>
-          <dd className="mt-1 text-ink">{student.whatsapp || "Not given"}</dd>
+          <dd className="mt-1 text-ink">{student.whatsapp ? `+${student.whatsapp}` : "Not given"}</dd>
         </div>
         <div>
           <dt className="text-sm text-faint">Account type</dt>

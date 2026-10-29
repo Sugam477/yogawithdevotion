@@ -23,9 +23,17 @@ export const newPasswordSchema = z
 
 export const personNameSchema = z.string().trim().min(1, "Enter your name.").max(100);
 
+// Digits only, with country code, so the teacher can message from WhatsApp directly. Optional.
+export const whatsappNumberSchema = z
+  .string()
+  .trim()
+  .transform((number) => number.replace(/[\s()+-]/g, ""))
+  .refine((number) => /^(\d{8,15})?$/.test(number), "Digits only, with the country code, e.g. 919812345678.");
+
 export const createAccountSchema = z.object({
   name: personNameSchema,
   email: emailSchema,
+  whatsapp: whatsappNumberSchema,
   password: newPasswordSchema,
 });
 
@@ -62,12 +70,7 @@ export const resetPasswordSchema = z
 
 export const profileSchema = z.object({
   name: personNameSchema,
-  // Digits only, with country code, so the teacher can message from WhatsApp directly.
-  whatsapp: z
-    .string()
-    .trim()
-    .transform((number) => number.replace(/[\s()+-]/g, ""))
-    .refine((number) => /^(\d{8,15})?$/.test(number), "Digits only, with the country code, e.g. 919812345678."),
+  whatsapp: whatsappNumberSchema,
 });
 
 /**

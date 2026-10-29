@@ -28,9 +28,9 @@ import {
 
 export type AuthFormState = {
   errorMessage?: string;
-  fieldErrors?: Partial<Record<"name" | "email" | "password", string[]>>;
+  fieldErrors?: Partial<Record<"name" | "email" | "whatsapp" | "password", string[]>>;
   // Echoed back so a failed submit does not clear what the visitor typed.
-  submittedValues?: { name?: string; email?: string };
+  submittedValues?: { name?: string; email?: string; whatsapp?: string };
 };
 
 function getOptionalRedirectPath(formData: FormData): string | null {
@@ -87,6 +87,7 @@ export async function createAccountWithPassword(
   const submittedValues = {
     name: String(formData.get("name") ?? ""),
     email: String(formData.get("email") ?? ""),
+    whatsapp: String(formData.get("whatsapp") ?? ""),
   };
   const parsedInput = createAccountSchema.safeParse({
     ...submittedValues,
@@ -110,7 +111,7 @@ export async function createAccountWithPassword(
     };
   }
 
-  const { name, email, password } = parsedInput.data;
+  const { name, email, whatsapp, password } = parsedInput.data;
   if (await hasUserWithEmail(email)) {
     return {
       fieldErrors: { email: ["That email already has an account. Sign in instead."] },
@@ -121,6 +122,7 @@ export async function createAccountWithPassword(
   await createUserWithPassword({
     name,
     email,
+    whatsapp: whatsapp || null,
     passwordHash: await hashPassword(password),
   });
   await signIn("credentials", { email, password, redirect: false });
