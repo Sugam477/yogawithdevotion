@@ -111,6 +111,9 @@ export const defaultWorkshopsContent: WorkshopsContent = {
     "Private groups & celebrations",
     "Sound healing circles",
   ],
+  photoSource: "",
+  photoAlternativeText: "",
+  photoFraming: "",
 };
 
 // No videos until she adds her own; the section stays hidden while the list is empty.

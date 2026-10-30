@@ -102,6 +102,10 @@ export const workshopsContentSchema = z.object({
   headline: requiredText(90),
   description: requiredText(300),
   formats: z.array(requiredText(60)).max(8),
+  // Optional background photo; added later, so older saved rows default to none.
+  photoSource: mediaSourceSchema.default(""),
+  photoAlternativeText: optionalText(200).default(""),
+  photoFraming: imageFramingSchema.default(""),
 });
 
 export const timetableContentSchema = z.object({
