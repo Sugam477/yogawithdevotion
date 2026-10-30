@@ -15,6 +15,9 @@ declare module "next-auth" {
 export const authConfig = {
   pages: {
     signIn: "/sign-in",
+    // A cancelled or failed Google sign-in comes back to our page with ?error=,
+    // not to Auth.js's own unbranded "server configuration" page.
+    error: "/sign-in",
   },
   // Credentials sign-in requires JWT sessions. The token holds only the user
   // ID; role is read from the database on every request (lib/entitlements.ts).

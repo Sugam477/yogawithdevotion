@@ -154,7 +154,7 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
   - **Given:** AUTH_GOOGLE_ID/SECRET set
   - **Steps:** 1) Click Continue with Google 2) Choose account
   - **Expected:** Account created/linked, signed in, role STUDENT
-  - **Result:** Blocked — Needs Google OAuth keys
+  - **Result:** Partly — 2026-10-30 (Claude, automated). Keys work: Google accepts the client ID and redirect URI; the request uses PKCE and the account chooser; a forged callback creates no session. Code review: a first Google sign-in creates a STUDENT, and a later one joins the existing account with that email (no duplicate, role untouched); unverified Google emails are refused. Found and fixed BUG-009. Still needed: one real sign-in with a Google account in the browser.
 
 ### Sign out
 
@@ -1124,6 +1124,7 @@ Add one row per failure. Link the test ID, fix it, then set the test to Retest.
 | BUG-006 | QA-093 | P2 | The footer showed an empty "Connect" heading on every page while no contact details were saved | `SiteFooter` leaves the column out until there is an email or a social link | Fixed, retested |
 | BUG-007 | QA-097 | P1 | No "Skip to content" link, so keyboard users had to tab through 9 header links on every page (WCAG 2.4.1, level A) | `SkipLink` is the first thing in `<body>`; every layout's `<main>` is `#main-content` | Fixed, retested |
 | BUG-008 | QA-098 | P2 | `/about` went from h1 straight to h3 ("Our approach" had no heading) | A screen-reader-only h2 in `ApproachSection` | Fixed, retested |
+| BUG-009 | QA-019 | P1 | A cancelled or failed Google sign-in landed on Auth.js's own unbranded page saying "Server error — problem with the server configuration" | `pages.error: "/sign-in"` in `lib/auth.config.ts`; the sign-in page shows a fixed, friendly message for `?error=` | Fixed, retested |
 | PERF-002 | QA-096 | P2 | Only on slow 3G in a short, wide window (800×600): the hero's decorative rings move as the page arrives in pieces (layout shift 0.55). Phones 0.036; desktop Lighthouse 100 with no shift | Option: anchor the rings to the top of the hero instead of its middle | Open — improvement |
 | PERF-001 | QA-099 | P2 | `/courses` re-renders on every request because it reads `?page=` (about 15 ms of CPU each). Under 50 users on one process the slowest requests take 3–5 s. Course pages come from the prebuilt cache instead | Option: path-based pages (`/courses/page/2`) so the list is cached like the course pages. Low urgency on Vercel, which scales out | Open — improvement |
 | RISK-002 | PT-042 | P2 | The per-IP rate limit trusts `X-Forwarded-For` / `X-Real-IP` | Fine on Vercel. If you self-host (Lightsail), make the proxy overwrite these headers | Accepted — no change (2026-10-30) |

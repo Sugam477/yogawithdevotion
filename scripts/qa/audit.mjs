@@ -170,6 +170,26 @@ check(
   wrongPassword.text.includes(signInError) && unknownEmail.text.includes(signInError),
 );
 
+// Only when Google keys are in .env.local; without them there is no Google button to test.
+const providers = JSON.parse((await request("/api/auth/providers")).text);
+if (providers.google) {
+  const { csrfToken } = JSON.parse((await request("/api/auth/csrf")).text);
+  const googleStart = await request("/api/auth/signin/google", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ csrfToken, callbackUrl: `${QA_BASE_URL}/my-practice` }),
+  });
+  const googleUrl = new URL(googleStart.location ?? "http://invalid");
+  check(
+    "QA-019",
+    "Google sign-in asks Google with PKCE and the account chooser",
+    googleUrl.hostname === "accounts.google.com" && googleUrl.searchParams.get("code_challenge_method") === "S256" && googleUrl.searchParams.get("prompt") === "select_account",
+  );
+  const cancelledAtGoogle = await request("/api/auth/callback/google?error=access_denied");
+  check("QA-019", "A cancelled Google sign-in returns to our sign-in page", cancelledAtGoogle.location?.includes("/sign-in?error=") ?? false, `went to ${cancelledAtGoogle.location}`);
+  jars.visitor = new Map();
+}
+
 // ── T2 Access control ───────────────────────────────────────────────────────
 
 for (const protectedPath of ["/my-practice", "/admin", "/admin/students"]) {

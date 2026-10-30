@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { AuthFormMessage } from "@/app/(marketing)/(auth)/_components/AuthFormMessage";
 import { AuthHeading } from "@/app/(marketing)/(auth)/_components/AuthHeading";
 import { GoogleSignInButton } from "@/app/(marketing)/(auth)/_components/GoogleSignInButton";
 import { SignInForm } from "@/app/(marketing)/(auth)/_components/SignInForm";
@@ -12,6 +13,19 @@ export const metadata: Metadata = {
   description: "Sign in to continue your practice with YogaWithDevotion.",
   alternates: { canonical: "/sign-in" },
 };
+
+/**
+ * What to say when Auth.js sends someone back with ?error=. Only these fixed
+ * messages are shown — never the parameter itself, which anyone can type.
+ */
+function getSignInErrorMessage(errorCode: string | string[] | undefined): string | undefined {
+  if (errorCode === undefined) return undefined;
+  if (errorCode === "AccessDenied") {
+    return "Google couldn't confirm that email address, so you weren't signed in. Try another Google account, or sign in with your email.";
+  }
+  if (errorCode === "CredentialsSignin") return "That email and password don't match. Check them and try again.";
+  return "Signing in with Google didn't finish. Try again, or sign in with your email and password.";
+}
 
 export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   return (
@@ -53,9 +67,10 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
 async function SignInFormWithCallback({
   searchParams,
 }: Pick<PageProps<"/sign-in">, "searchParams">) {
-  const { callbackUrl, passwordReset } = await searchParams;
+  const { callbackUrl, passwordReset, error } = await searchParams;
   return (
     <>
+      <AuthFormMessage message={getSignInErrorMessage(error)} />
       {passwordReset === "done" && (
         <p role="status" className="rounded-lg border border-line bg-green-soft px-4 py-3 text-sm text-green-ink">
           Your password is changed. Sign in with the new one.
