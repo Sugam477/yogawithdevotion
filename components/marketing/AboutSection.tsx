@@ -1,28 +1,43 @@
-import { Flower2 } from "lucide-react";
+import { ArrowRight, Flower2 } from "lucide-react";
+import Link from "next/link";
 import { PhotoFrame } from "@/components/marketing/PhotoFrame";
+import { BackLink } from "@/components/ui/BackLink";
 import { Container } from "@/components/ui/Container";
 import { EmphasisText } from "@/components/ui/EmphasisText";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { joinClassNames } from "@/lib/class-names";
 import type { AboutContent } from "@/lib/validations/content";
 
 type AboutSectionProps = {
   content: AboutContent;
-  /** h1 on the /about page, h2 where it is one section of the home page. */
-  headingLevel?: "h1" | "h2";
+  /**
+   * "teaser" on the home page: the first paragraph and a link to the rest, so
+   * the page stays short on phones. "page" is the full /about page.
+   */
+  variant?: "teaser" | "page";
 };
 
-export function AboutSection({ content, headingLevel: Heading = "h2" }: AboutSectionProps) {
+export function AboutSection({ content, variant = "teaser" }: AboutSectionProps) {
+  const isPage = variant === "page";
+  const Heading = isPage ? "h1" : "h2";
+  const paragraphs = isPage ? content.biography : content.biography.slice(0, 1);
   const photo = content.photoSource
     ? { src: content.photoSource, alt: content.photoAlternativeText }
     : undefined;
 
   return (
-    <section id="about" className="py-20 md:py-24">
-      <Container className="grid items-center gap-14 md:grid-cols-[1fr_1.15fr] md:gap-10 lg:gap-20">
+    <section id="about" className={isPage ? "pb-20 pt-6 md:pb-24 md:pt-10" : "py-16 md:py-24"}>
+      {isPage && (
+        <Container>
+          <BackLink href="/" label="Home" className="mb-8" />
+        </Container>
+      )}
+      <Container className="grid items-center gap-10 md:grid-cols-[1fr_1.15fr] md:gap-10 lg:gap-20">
         <PhotoFrame
           photo={photo}
           sizes="(min-width: 768px) 45vw, 100vw"
-          className="aspect-[4/5] w-full bg-sand"
+          // A shorter crop on phones keeps the home page from becoming one long photo.
+          className={joinClassNames("w-full bg-sand md:aspect-[4/5]", isPage ? "aspect-[4/5]" : "aspect-[4/3]")}
           placeholder={
             <div className="absolute inset-0 grid place-items-center text-saffron-line">
               <Flower2 size={120} strokeWidth={0.75} aria-hidden />
@@ -36,7 +51,7 @@ export function AboutSection({ content, headingLevel: Heading = "h2" }: AboutSec
             <EmphasisText text={content.headline} emphasisClassName="text-saffron-ink" />
           </Heading>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
-            {content.biography.map((paragraph) => (
+            {paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
@@ -51,6 +66,15 @@ export function AboutSection({ content, headingLevel: Heading = "h2" }: AboutSec
               </li>
             ))}
           </ul>
+
+          {!isPage && (
+            <Link
+              href="/about"
+              className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-saffron-ink hover:gap-3"
+            >
+              More about me <ArrowRight size={16} aria-hidden />
+            </Link>
+          )}
         </div>
       </Container>
     </section>

@@ -21,7 +21,7 @@ export default async function AboutPage() {
   // One wrapping element: with a fragment, Next scrolled to the second section after navigating here.
   return (
     <div>
-      <AboutSection content={about} headingLevel="h1" />
+      <AboutSection content={about} variant="page" />
       <ApproachSection content={approach} />
     </div>
   );

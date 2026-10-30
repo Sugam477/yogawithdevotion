@@ -2,6 +2,7 @@ import { Check, MessageCircle } from "lucide-react";
 import { BrandSocialIcon } from "@/components/marketing/BrandSocialIcon";
 import { FaqList } from "@/components/marketing/FaqList";
 import { ButtonLink } from "@/components/ui/Button";
+import { BackLink } from "@/components/ui/BackLink";
 import { Container } from "@/components/ui/Container";
 import { EmphasisText } from "@/components/ui/EmphasisText";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -69,12 +70,13 @@ export async function ServicePageArticle({ servicePage }: { servicePage: Service
   );
 
   return (
-    <article className="py-16 md:py-24">
+    <article className="pb-16 pt-6 md:pb-24 md:pt-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeStructuredData(structuredData) }}
       />
       <Container className="max-w-3xl">
+        <BackLink href="/" label="Home" className="mb-8" />
         <Eyebrow className="mb-4">{servicePage.title}</Eyebrow>
         <h1 className="font-display text-4xl leading-[1.05] text-ink md:text-6xl">
           <EmphasisText text={content.headline} emphasisClassName="text-saffron-ink" />

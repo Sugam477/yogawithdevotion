@@ -1,5 +1,6 @@
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { SocialCommunityCards } from "@/components/marketing/SocialCommunityCards";
+import { BackLink } from "@/components/ui/BackLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -8,17 +9,24 @@ import type { ContactContent } from "@/lib/validations/content";
 
 type ContactSectionProps = {
   content: ContactContent;
-  /** h1 on the /contact page, h2 where it is one section of the home page. */
-  headingLevel?: "h1" | "h2";
+  /** "page" is the /contact page: an h1 and a way back home. */
+  variant?: "section" | "page";
 };
 
-export function ContactSection({ content, headingLevel: Heading = "h2" }: ContactSectionProps) {
+export function ContactSection({ content, variant = "section" }: ContactSectionProps) {
+  const isPage = variant === "page";
+  const Heading = isPage ? "h1" : "h2";
   const { whatsappNumber, email, location } = content;
   const socialProfileLinks = getSocialProfileLinks(content);
   const hasAnyContactDetail = Boolean(whatsappNumber || email || location || socialProfileLinks.length > 0);
 
   return (
-    <section id="contact" className="bg-sand py-20 md:py-24">
+    <section id="contact" className={isPage ? "bg-sand pb-20 pt-6 md:pb-24 md:pt-10" : "bg-sand py-20 md:py-24"}>
+      {isPage && (
+        <Container>
+          <BackLink href="/" label="Home" className="mb-8" />
+        </Container>
+      )}
       <Container className="text-center">
         <Eyebrow className="mb-4">Contact</Eyebrow>
         <Heading className="mx-auto max-w-2xl font-display text-4xl leading-[1.05] text-ink md:text-6xl">

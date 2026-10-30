@@ -4,6 +4,7 @@ import Image from "next/image";
 import { BookingOptions } from "@/components/marketing/BookingOptions";
 import { BrandSocialIcon } from "@/components/marketing/BrandSocialIcon";
 import { toSessionTypeCardData } from "@/components/marketing/SessionTypeCard";
+import { BackLink } from "@/components/ui/BackLink";
 import { Container } from "@/components/ui/Container";
 import { EmphasisText } from "@/components/ui/EmphasisText";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -48,8 +49,9 @@ export default async function BookPage() {
   const instagramDirectMessageUrl = getInstagramDirectMessageUrl(contact.instagramUrl);
 
   return (
-    <section className="py-14 md:py-20">
+    <section className="pb-14 pt-6 md:pb-20 md:pt-10">
       <Container>
+        <BackLink href="/" label="Home" />
         <div className="mx-auto max-w-2xl text-center">
           <div className="relative mx-auto size-28 overflow-hidden rounded-full bg-sand ring-4 ring-saffron-soft md:size-32">
             {about.photoSource ? (

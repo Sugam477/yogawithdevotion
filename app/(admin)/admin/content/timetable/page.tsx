@@ -15,7 +15,7 @@ export default async function TimetableContentPage() {
       <AdminPageHeading
         title="Weekly classes"
         description="Your regular classes, repeated every week. Times are India time (IST). For one-off dates, use Schedule."
-        viewOnSiteHref="/#classes"
+        viewOnSiteHref="/classes"
       />
       <TimetableContentForm initialValue={content} />
     </>

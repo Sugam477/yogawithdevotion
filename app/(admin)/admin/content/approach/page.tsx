@@ -15,7 +15,7 @@ export default async function ApproachContentPage() {
       <AdminPageHeading
         title="Approach"
         description="The quote and the principles behind your teaching."
-        viewOnSiteHref="/#approach"
+        viewOnSiteHref="/about"
       />
       <ApproachContentForm initialValue={content} />
     </>

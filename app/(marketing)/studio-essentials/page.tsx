@@ -1,6 +1,7 @@
 import { Info } from "lucide-react";
 import type { Metadata } from "next";
 import { StudioEssentialCard } from "@/components/marketing/StudioEssentialCard";
+import { BackLink } from "@/components/ui/BackLink";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getContentBlock } from "@/lib/queries/content-blocks";
@@ -36,8 +37,9 @@ export default async function StudioEssentialsPage() {
   const hasOneGroup = categoryGroups.length === 1;
 
   return (
-    <section className="py-16 md:py-24">
+    <section className="pb-16 pt-6 md:pb-24 md:pt-10">
       <Container>
+        <BackLink href="/" label="Home" className="mb-8" />
         <SectionHeading
           eyebrow="Studio essentials"
           title={

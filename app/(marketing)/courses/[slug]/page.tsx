@@ -1,7 +1,6 @@
-import { ArrowLeft, ArrowRight, Infinity as InfinityIcon, PlayCircle } from "lucide-react";
+import { ArrowRight, Infinity as InfinityIcon, PlayCircle } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CourseCurriculum } from "@/components/marketing/CourseCurriculum";
@@ -9,6 +8,7 @@ import { BuyButton } from "@/components/marketing/BuyButton";
 import { PriceTag } from "@/components/marketing/PriceTag";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { BackLink } from "@/components/ui/BackLink";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PageLoading } from "@/components/ui/PageLoading";
@@ -80,12 +80,7 @@ async function CourseContent({ params }: Pick<PageProps<"/courses/[slug]">, "par
         }}
       />
       <Container>
-        <Link
-          href={coursesLink.href}
-          className="mb-10 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-saffron-ink"
-        >
-          <ArrowLeft size={16} aria-hidden /> All video courses
-        </Link>
+        <BackLink href={coursesLink.href} label="All video courses" className="mb-10" />
 
         <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
           <div>

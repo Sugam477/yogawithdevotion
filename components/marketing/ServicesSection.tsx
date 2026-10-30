@@ -15,7 +15,7 @@ type ServicesSectionProps = {
 
 export function ServicesSection({ services, enquiryLink }: ServicesSectionProps) {
   return (
-    <section id="services" className="py-20 md:py-24">
+    <section id="services" className="py-16 md:py-24">
       <Container>
         <SectionHeading
           eyebrow="Services"
@@ -27,9 +27,10 @@ export function ServicesSection({ services, enquiryLink }: ServicesSectionProps)
           description="Begin wherever feels right. Each path leads back to the same steady, attentive practice."
         />
 
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {/* A swipeable row on phones — four stacked cards were a long scroll — and a grid from tablet up. */}
+        <ul className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
           {services.map((service) => (
-            <li key={service.slug} id={service.slug}>
+            <li key={service.slug} id={service.slug} className="flex w-[82%] shrink-0 snap-start sm:w-auto">
               <ServiceCard service={service} enquiryHref={enquiryLink.href} />
             </li>
           ))}
@@ -52,11 +53,11 @@ function ServiceCard({
   const servicePage = findServicePage(service.slug);
 
   return (
-    <Card className="flex h-full flex-col p-7 transition-colors hover:border-saffron-line">
+    <Card className="flex h-full w-full flex-col p-6 transition-colors hover:border-saffron-line md:p-7">
       <span className="grid size-12 place-items-center rounded-full bg-saffron-soft text-saffron-ink">
         <ServiceIcon iconName={service.iconName} />
       </span>
-      <h3 className="mt-8 text-xl font-semibold tracking-tight text-ink">
+      <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink md:mt-8">
         {service.title}
       </h3>
       <p className="mt-3 flex-1 leading-relaxed text-muted">{service.description}</p>

@@ -33,7 +33,7 @@ export default async function EditEventPage({ params }: PageProps<"/admin/schedu
             ? "Published — shown on the home page until it ends."
             : "Draft — only you can see this event."
         }
-        viewOnSiteHref={event.isPublished ? "/#upcoming" : undefined}
+        viewOnSiteHref={event.isPublished ? "/classes" : undefined}
       />
 
       <div className="mb-12 flex flex-wrap items-start gap-3">

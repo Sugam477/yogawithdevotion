@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { z } from "zod";
 import { PdfProgramCard, type PdfProgramCardData } from "@/components/marketing/PdfProgramCard";
+import { BackLink } from "@/components/ui/BackLink";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { formatProductPriceLabels } from "@/lib/money";
@@ -39,8 +40,9 @@ export default async function PdfProgramsPage({ searchParams }: PageProps<"/pdf-
   const { pdfPrograms, pageCount } = await getPublishedPdfPrograms(pageNumber);
 
   return (
-    <section className="py-16 md:py-24">
+    <section className="pb-16 pt-6 md:pb-24 md:pt-10">
       <Container>
+        <BackLink href="/" label="Home" className="mb-8" />
         <SectionHeading
           eyebrow="PDF programs"
           title={

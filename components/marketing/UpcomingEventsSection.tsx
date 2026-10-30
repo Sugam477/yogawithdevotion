@@ -7,6 +7,9 @@ import { CardRow, isCarouselRow, isPartialRow } from "@/components/ui/CardRow";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { NavigationLink } from "@/lib/content/navigation";
+import { eventKindLabels, formatEventDates } from "@/lib/events";
+import { formatInr, formatUsd } from "@/lib/money";
+import type { UpcomingEvent } from "@/lib/queries/events";
 
 export type UpcomingEventCard = {
   id: string;
@@ -21,6 +24,29 @@ export type UpcomingEventCard = {
   registrationUrl: string | null;
   imageUrl: string | null;
 };
+
+function formatEventPrice(event: UpcomingEvent): string | null {
+  const prices = [
+    event.priceInPaise === null ? null : formatInr(event.priceInPaise),
+    event.priceInCents === null ? null : formatUsd(event.priceInCents),
+  ].filter((price) => price !== null);
+  return prices.length > 0 ? prices.join(" · ") : null;
+}
+
+export function toUpcomingEventCard(event: UpcomingEvent): UpcomingEventCard {
+  return {
+    id: event.id,
+    kindLabel: eventKindLabels[event.kind],
+    title: event.title,
+    description: event.description,
+    datesLabel: formatEventDates(event.startsAt, event.endsAt),
+    isOnline: event.isOnline,
+    location: event.location,
+    priceLabel: formatEventPrice(event),
+    registrationUrl: event.registrationUrl,
+    imageUrl: event.imageUrl,
+  };
+}
 
 type UpcomingEventsSectionProps = {
   events: UpcomingEventCard[];

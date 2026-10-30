@@ -18,5 +18,5 @@ export const metadata: Metadata = {
 /** Its own page, so "Contact" links always land here — a hash link to the home page can silently do nothing. */
 export default async function ContactPage() {
   const contact = await getContentBlock("site.contact");
-  return <ContactSection content={contact} headingLevel="h1" />;
+  return <ContactSection content={contact} variant="page" />;
 }

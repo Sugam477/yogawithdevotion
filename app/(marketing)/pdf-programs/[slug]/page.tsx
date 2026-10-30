@@ -1,13 +1,13 @@
-import { ArrowLeft, ArrowRight, Download, FileText } from "lucide-react";
+import { ArrowRight, Download, FileText } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BuyButton } from "@/components/marketing/BuyButton";
 import { PriceTag } from "@/components/marketing/PriceTag";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { BackLink } from "@/components/ui/BackLink";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PageLoading } from "@/components/ui/PageLoading";
@@ -80,12 +80,7 @@ async function PdfProgramContent({ params }: Pick<PageProps<"/pdf-programs/[slug
         dangerouslySetInnerHTML={{ __html: serializeStructuredData(structuredData) }}
       />
       <Container>
-        <Link
-          href={pdfProgramsLink.href}
-          className="mb-10 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-saffron-ink"
-        >
-          <ArrowLeft size={16} aria-hidden /> All PDF programs
-        </Link>
+        <BackLink href={pdfProgramsLink.href} label="All PDF programs" className="mb-10" />
 
         <div className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16">
           <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-line bg-sand">

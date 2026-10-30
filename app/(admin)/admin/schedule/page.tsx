@@ -37,7 +37,7 @@ export default async function AdminSchedulePage({ searchParams }: PageProps<"/ad
       <AdminPageHeading
         title="Schedule"
         description="Workshops, retreats and live classes. Published upcoming events appear on the home page."
-        viewOnSiteHref="/#upcoming"
+        viewOnSiteHref="/classes"
       />
       <ButtonLink href="/admin/schedule/new" className="mb-8">
         <Plus size={18} aria-hidden /> New event

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { z } from "zod";
 import { CourseCard, type CourseCardData } from "@/components/marketing/CourseCard";
+import { BackLink } from "@/components/ui/BackLink";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { formatCourseLength } from "@/lib/course-display";
@@ -41,8 +42,9 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
   const { courses, pageCount } = await getPublishedCourses(pageNumber);
 
   return (
-    <section className="py-16 md:py-24">
+    <section className="pb-16 pt-6 md:pb-24 md:pt-10">
       <Container>
+        <BackLink href="/" label="Home" className="mb-8" />
         <SectionHeading
           eyebrow="Video courses"
           title={

@@ -24,7 +24,7 @@ export type AdminPage = {
   icon: LucideIcon;
 };
 
-/** Every home page section editor, in the order the sections appear on the page. */
+/** Every section editor: the home page in page order, then sections shown on /about and /classes. */
 export const contentEditorPages: AdminPage[] = [
   {
     label: "Hero",
@@ -47,7 +47,7 @@ export const contentEditorPages: AdminPage[] = [
   {
     label: "Approach",
     href: "/admin/content/approach",
-    description: "The quote and the principles behind your teaching.",
+    description: "The quote and the principles behind your teaching, on your About page.",
     icon: House,
   },
   {
@@ -59,7 +59,7 @@ export const contentEditorPages: AdminPage[] = [
   {
     label: "Weekly classes",
     href: "/admin/content/timetable",
-    description: "Your regular classes: days, times and where. Hidden until there is at least one.",
+    description: "Your regular classes: days, times and where, on the Classes page.",
     icon: House,
   },
   {
@@ -197,6 +197,6 @@ export const adminPageGroups: AdminPageGroup[] = [
     summary: "Every word and picture on the site. Edits go live as soon as you save.",
     icon: BookOpen,
     pages: [contactDetailsPage, servicePagesPage, legalPagesPage],
-    subsection: { title: "Home page sections", pages: contentEditorPages },
+    subsection: { title: "Page sections", pages: contentEditorPages },
   },
 ];
