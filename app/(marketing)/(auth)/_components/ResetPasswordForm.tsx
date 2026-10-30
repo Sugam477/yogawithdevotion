@@ -30,7 +30,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
         required
         errorMessages={formState.fieldErrors?.confirmPassword}
       />
-      <Button type="submit" disabled={isPending} className="mt-2 w-full">
+      <Button type="submit" isLoading={isPending} className="mt-2 w-full">
         {isPending ? "Saving…" : "Set new password"}
       </Button>
     </form>

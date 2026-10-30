@@ -17,7 +17,7 @@ export type CourseCardData = {
 
 export function CourseCard({ course }: { course: CourseCardData }) {
   return (
-    <Card className="group relative flex h-full flex-col overflow-hidden p-0 transition-colors hover:border-saffron-line">
+    <Card className="group relative flex h-full flex-col overflow-hidden p-0 hover-lift">
       <div className="relative aspect-video bg-sand">
         {course.thumbnailUrl ? (
           <Image

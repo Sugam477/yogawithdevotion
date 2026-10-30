@@ -1,9 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { brandColors } from "@/lib/brand-colors";
 import { env } from "@/lib/env";
 import { bodyFont, displayFont } from "@/lib/fonts";
 import { baseOpenGraph, baseTwitter, SITE_NAME } from "@/lib/site-metadata";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
+
+/** Tints the phone's browser bar to match the page, in light and dark. */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: brandColors.background },
+    { media: "(prefers-color-scheme: dark)", color: brandColors.darkBackground },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),

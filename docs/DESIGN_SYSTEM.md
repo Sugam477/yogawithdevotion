@@ -72,6 +72,12 @@ Video is dark by nature. These do not flip with the theme.
 Use these **only** for: the hero video band, video players, lesson thumbnails,
 and the dashboard "continue watching" card. Nowhere else.
 
+### Loading placeholders
+
+`shimmer-base` (`#EDE3D4` light, `#221C17` dark) is the placeholder block and
+`shimmer-highlight` (`#FAF4EA` light, `#2E2620` dark) the band that sweeps across it,
+in the `shimmer` utility (`components/ui/Skeleton.tsx`). Use them nowhere else.
+
 ### Brand marks (same in both themes)
 
 The real colours of the social networks, so their logos are recognised at a glance.

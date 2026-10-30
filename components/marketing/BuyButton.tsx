@@ -1,6 +1,6 @@
 "use client";
 
-import { LoaderCircle, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -102,12 +102,8 @@ export function BuyButton({ productType, productId, label }: BuyButtonProps) {
 
   return (
     <div>
-      <Button onClick={handleClick} disabled={isWorking} className="w-full">
-        {isWorking ? (
-          <LoaderCircle size={18} className="animate-spin" aria-hidden />
-        ) : (
-          <ShoppingBag size={18} aria-hidden />
-        )}
+      <Button onClick={handleClick} isLoading={isWorking} className="w-full">
+        {!isWorking && <ShoppingBag size={18} aria-hidden />}
         {label}
       </Button>
       <p aria-live="polite" className="mt-2 text-sm text-danger">

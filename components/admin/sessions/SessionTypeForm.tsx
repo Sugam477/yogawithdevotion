@@ -122,7 +122,7 @@ export function SessionTypeForm({ sessionTypeId, initialValues, calProfileUrl }:
           errorMessage={formState.errorMessage}
           savedMessage="Session saved."
         />
-        <Button type="submit" disabled={isPending}>
+        <Button type="submit" isLoading={isPending}>
           {isPending ? "Saving…" : isNewSessionType ? "Create session" : "Save session"}
         </Button>
       </div>

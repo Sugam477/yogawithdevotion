@@ -15,7 +15,7 @@ export type PdfProgramCardData = {
 
 export function PdfProgramCard({ pdfProgram }: { pdfProgram: PdfProgramCardData }) {
   return (
-    <Card className="group relative flex h-full flex-col overflow-hidden p-0 transition-colors hover:border-saffron-line">
+    <Card className="group relative flex h-full flex-col overflow-hidden p-0 hover-lift">
       <div className="relative aspect-[3/4] bg-sand">
         {pdfProgram.coverImageUrl ? (
           <Image

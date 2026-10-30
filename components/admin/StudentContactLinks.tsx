@@ -9,15 +9,11 @@ type StudentContactLinksProps = {
   isCompact?: boolean;
 };
 
-const contactLinkClassName =
-  "inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-ink hover:border-saffron-line hover:text-saffron-ink";
-const compactContactLinkClassName =
-  "grid size-11 place-items-center rounded-full border border-line text-muted hover:border-saffron-line hover:text-saffron-ink";
 
 /** One-tap ways for the teacher to reach a student: email, WhatsApp chat and a phone call. */
 export function StudentContactLinks({ name, email, whatsapp, isCompact = false }: StudentContactLinksProps) {
   const greeting = name ? `Hello ${name.split(" ")[0]}!` : "Hello!";
-  const className = isCompact ? compactContactLinkClassName : contactLinkClassName;
+  const className = isCompact ? "icon-button" : "chip";
   const personName = name || email;
 
   function renderLabel(label: string) {

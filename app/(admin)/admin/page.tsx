@@ -33,7 +33,7 @@ function StatTile({ label, value, hint, href, icon: Icon }: StatTileProps) {
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-saffron-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
+      className="group flex flex-col rounded-xl border border-line bg-surface p-5 hover-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
     >
       <span className="flex items-center justify-between gap-2 text-sm text-muted">
         {label}
@@ -258,7 +258,7 @@ export default async function AdminHomePage() {
                           <Link
                             href={page.href}
                             title={page.description}
-                            className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-sm text-muted transition-colors hover:border-saffron-line hover:bg-saffron-soft hover:text-saffron-ink"
+                            className="chip min-h-9 px-3 font-medium text-muted"
                           >
                             {page.label}
                           </Link>

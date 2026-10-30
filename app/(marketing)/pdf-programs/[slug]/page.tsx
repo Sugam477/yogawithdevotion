@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/Card";
 import { BackLink } from "@/components/ui/BackLink";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { PageLoading } from "@/components/ui/PageLoading";
+import { ProductDetailLoading } from "@/components/ui/loading/ProductDetailLoading";
 import { contactLink, pdfProgramsLink } from "@/lib/content/navigation";
 import { isRazorpayCheckoutEnabled } from "@/lib/env";
 import { formatFileSize } from "@/lib/file-size";
@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: PageProps<"/pdf-programs/[slu
 // slugs still ship as complete static HTML.
 export default function PdfProgramPage({ params }: PageProps<"/pdf-programs/[slug]">) {
   return (
-    <Suspense fallback={<PageLoading />}>
+    <Suspense fallback={<ProductDetailLoading />}>
       <PdfProgramContent params={params} />
     </Suspense>
   );

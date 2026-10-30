@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { LoaderCircle, X } from "lucide-react";
 import { useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { getYoutubeEmbedUrl, getYoutubeWatchUrl } from "@/lib/youtube";
 
@@ -55,14 +55,20 @@ export function YoutubeLightboxLink({ videoId, title, className, children }: You
             <X size={20} aria-hidden />
           </button>
         </div>
-        <div className="aspect-video overflow-hidden rounded-xl bg-cinema">
+        <div className="relative aspect-video overflow-hidden rounded-xl bg-cinema">
+          {/* Shows until YouTube's player paints over it. */}
+          <LoaderCircle
+            size={32}
+            aria-hidden
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 animate-spin text-on-cinema-2"
+          />
           {isOpen && (
             <iframe
               src={getYoutubeEmbedUrl(videoId)}
               title={title}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
-              className="size-full"
+              className="relative size-full"
             />
           )}
         </div>

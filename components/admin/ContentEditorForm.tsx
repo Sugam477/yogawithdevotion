@@ -33,7 +33,7 @@ export function ContentEditorForm<Value>({ editor, children }: ContentEditorForm
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-8">
       {children}
 
-      <div className="sticky bottom-0 -mx-5 flex flex-col gap-3 border-t border-line bg-bg/95 px-5 py-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between md:mx-0 md:rounded-xl md:border md:px-6">
+      <div className="sticky bottom-0 -mx-5 flex flex-col gap-3 border-t border-line bg-bg/95 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:flex-row sm:items-center sm:justify-between md:mx-0 md:rounded-xl md:border md:px-6">
         <div aria-live="polite" className="text-sm">
           <SaveStatus
             hasUnsavedChanges={hasUnsavedChanges}
@@ -41,7 +41,7 @@ export function ContentEditorForm<Value>({ editor, children }: ContentEditorForm
             saveResult={saveResult}
           />
         </div>
-        <Button type="submit" disabled={isSaving || !hasUnsavedChanges}>
+        <Button type="submit" isLoading={isSaving} disabled={!hasUnsavedChanges}>
           {isSaving ? "Saving…" : "Save changes"}
         </Button>
       </div>

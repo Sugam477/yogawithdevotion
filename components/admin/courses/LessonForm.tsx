@@ -75,7 +75,7 @@ export function LessonForm({ courseId, lessonId, initialValues }: LessonFormProp
           errorMessage={formState.errorMessage}
           savedMessage="Lesson saved."
         />
-        <Button type="submit" disabled={isPending}>
+        <Button type="submit" isLoading={isPending}>
           {isPending ? "Saving…" : lessonId === null ? "Add lesson" : "Save lesson"}
         </Button>
       </div>

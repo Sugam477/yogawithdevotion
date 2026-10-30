@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageUp, LoaderCircle, X } from "lucide-react";
+import { ImageUp, X } from "lucide-react";
 import Image from "next/image";
 import { useId, useRef, useState, type ChangeEvent } from "react";
 import { Button } from "@/components/ui/Button";
@@ -150,14 +150,10 @@ export function MediaField({
         <Button
           variant="outline"
           onClick={() => fileInputRef.current?.click()}
-          disabled={isUploading}
+          isLoading={isUploading}
           aria-describedby={statusId}
         >
-          {isUploading ? (
-            <LoaderCircle size={18} className="animate-spin" aria-hidden />
-          ) : (
-            <ImageUp size={18} aria-hidden />
-          )}
+          {!isUploading && <ImageUp size={18} aria-hidden />}
           {value ? `Replace ${kind}` : `Upload ${kind}`}
         </Button>
         {value && !isUploading && (

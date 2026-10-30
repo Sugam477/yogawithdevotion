@@ -10,9 +10,6 @@ type CarouselProps = {
   children: ReactNode;
 };
 
-const arrowButtonClassName =
-  "grid size-11 place-items-center rounded-full border border-line text-ink transition-colors hover:border-saffron-line hover:text-saffron-ink disabled:pointer-events-none disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron";
-
 /**
  * A horizontal row of slides the browser scrolls natively: swipe on phones,
  * arrows on larger screens. No autoplay — readers move at their own pace.
@@ -61,7 +58,7 @@ export function Carousel({ label, children }: CarouselProps) {
           onClick={() => scrollByOnePage("back")}
           disabled={!canScrollBack}
           aria-label="Previous"
-          className={arrowButtonClassName}
+          className="icon-button text-ink"
         >
           <ArrowLeft size={18} aria-hidden />
         </button>
@@ -70,7 +67,7 @@ export function Carousel({ label, children }: CarouselProps) {
           onClick={() => scrollByOnePage("forward")}
           disabled={!canScrollForward}
           aria-label="Next"
-          className={arrowButtonClassName}
+          className="icon-button text-ink"
         >
           <ArrowRight size={18} aria-hidden />
         </button>

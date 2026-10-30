@@ -22,7 +22,7 @@ export function SocialLinks({ profiles, className }: SocialLinksProps) {
             rel="noopener noreferrer"
             aria-label={`${link.label} (opens in a new tab)`}
             title={link.label}
-            className="grid size-11 place-items-center rounded-full border border-line text-muted transition-colors hover:border-saffron-line hover:bg-saffron-soft hover:text-saffron-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
+            className="icon-button"
           >
             <SocialIcon network={link.network} />
           </a>

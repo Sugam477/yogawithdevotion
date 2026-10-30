@@ -132,7 +132,7 @@ export function CourseForm({ courseId, initialValues, isUploadEnabled }: CourseF
           errorMessage={formState.errorMessage}
           savedMessage="Course saved."
         />
-        <Button type="submit" disabled={isPending}>
+        <Button type="submit" isLoading={isPending}>
           {isPending ? "Saving…" : isNewCourse ? "Create course" : "Save course"}
         </Button>
       </div>

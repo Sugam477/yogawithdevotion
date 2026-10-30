@@ -171,7 +171,7 @@ export function EventForm({ eventId, initialValues, isUploadEnabled }: EventForm
           errorMessage={formState.errorMessage}
           savedMessage="Event saved."
         />
-        <Button type="submit" disabled={isPending}>
+        <Button type="submit" isLoading={isPending}>
           {isPending ? "Saving…" : eventId === null ? "Create event" : "Save event"}
         </Button>
       </div>

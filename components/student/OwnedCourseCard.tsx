@@ -17,7 +17,7 @@ export function OwnedCourseCard({ course }: { course: OwnedCourseCardData }) {
     course.lessonCount === 0 ? 0 : Math.round((course.completedLessonCount / course.lessonCount) * 100);
 
   return (
-    <Card className="relative flex h-full flex-col overflow-hidden p-0 transition-colors hover:border-saffron-line">
+    <Card className="relative flex h-full flex-col overflow-hidden p-0 hover-lift">
       <div className="relative aspect-video bg-sand">
         {course.thumbnailUrl ? (
           <Image src={course.thumbnailUrl} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />

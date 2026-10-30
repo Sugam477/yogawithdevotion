@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
-import { PageLoading } from "@/components/ui/PageLoading";
+import { PageLoading } from "@/components/ui/loading/PageLoading";
 import { SignedInHeader } from "@/components/ui/SignedInHeader";
 import { requireAdminOrRedirect, STUDENT_HOME_PATH } from "@/lib/entitlements";
 

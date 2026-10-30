@@ -11,7 +11,7 @@ import { Card } from "@/components/ui/Card";
 import { BackLink } from "@/components/ui/BackLink";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { PageLoading } from "@/components/ui/PageLoading";
+import { PageLoading } from "@/components/ui/loading/PageLoading";
 import { formatCourseLength } from "@/lib/course-display";
 import { contactLink, coursesLink } from "@/lib/content/navigation";
 import { formatDuration } from "@/lib/duration";

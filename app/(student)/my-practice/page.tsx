@@ -44,7 +44,7 @@ export default async function MyPracticePage() {
       {lastOpened && (
         <Link
           href={`/my-practice/courses/${lastOpened.lesson.course.slug}/${lastOpened.lesson.id}`}
-          className="group mt-10 flex max-w-xl items-center gap-4 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-saffron-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
+          className="group mt-10 flex max-w-xl items-center gap-4 rounded-xl border border-line bg-surface p-5 hover-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
         >
           <span className="grid size-12 shrink-0 place-items-center rounded-full bg-saffron-soft text-saffron-ink">
             <PlayCircle size={22} aria-hidden />

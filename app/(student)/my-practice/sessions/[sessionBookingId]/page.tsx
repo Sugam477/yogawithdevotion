@@ -7,7 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { PageLoading } from "@/components/ui/PageLoading";
+import { PageLoading } from "@/components/ui/loading/PageLoading";
 import { calUsername, getCalEventLink } from "@/lib/booking";
 import { SESSION_BOOKING_METADATA_KEY } from "@/lib/cal";
 import { formatDateTime } from "@/lib/dates";

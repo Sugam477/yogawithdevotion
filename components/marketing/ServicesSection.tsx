@@ -53,7 +53,7 @@ function ServiceCard({
   const servicePage = findServicePage(service.slug);
 
   return (
-    <Card className="flex h-full w-full flex-col p-6 transition-colors hover:border-saffron-line md:p-7">
+    <Card className="flex h-full w-full flex-col p-6 hover-lift md:p-7">
       <span className="grid size-12 place-items-center rounded-full bg-saffron-soft text-saffron-ink">
         <ServiceIcon iconName={service.iconName} />
       </span>

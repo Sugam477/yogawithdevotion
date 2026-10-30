@@ -1,11 +1,13 @@
 import { Download, Search } from "lucide-react";
 import type { Metadata } from "next";
+import Form from "next/form";
 import Link from "next/link";
 import { z } from "zod";
 import { AdminPageHeading } from "@/components/admin/AdminPageHeading";
 import { StudentContactLinks } from "@/components/admin/StudentContactLinks";
 import { Badge } from "@/components/ui/Badge";
-import { Button, getButtonClassName } from "@/components/ui/Button";
+import { getButtonClassName } from "@/components/ui/Button";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 import { TextField } from "@/components/ui/TextField";
 import { joinClassNames } from "@/lib/class-names";
 import { formatDate } from "@/lib/dates";
@@ -69,8 +71,9 @@ export default async function AdminStudentsPage({ searchParams }: PageProps<"/ad
         ))}
       </nav>
 
-      {/* A plain GET form: the search lives in the URL, so it works without JavaScript and can be bookmarked. */}
-      <form action="/admin/students" className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end">
+      {/* A GET form: the search lives in the URL, so it works without JavaScript and can be bookmarked.
+          next/form navigates without a full reload and shows the button busy meanwhile. */}
+      <Form action="/admin/students" className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end">
         {studentFilter !== "all" && <input type="hidden" name="filter" value={studentFilter} />}
         <TextField
           label="Search by name, email or WhatsApp"
@@ -79,10 +82,10 @@ export default async function AdminStudentsPage({ searchParams }: PageProps<"/ad
           defaultValue={searchText}
           className="flex-1"
         />
-        <Button type="submit" variant="outline">
+        <SubmitButton variant="outline">
           <Search size={18} aria-hidden /> Search
-        </Button>
-      </form>
+        </SubmitButton>
+      </Form>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted" aria-live="polite">

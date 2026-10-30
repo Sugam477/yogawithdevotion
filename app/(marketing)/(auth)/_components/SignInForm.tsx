@@ -39,7 +39,7 @@ export function SignInForm({ callbackUrl }: SignInFormProps) {
         required
         errorMessages={formState.fieldErrors?.password}
       />
-      <Button type="submit" disabled={isPending} className="mt-2 w-full">
+      <Button type="submit" isLoading={isPending} className="mt-2 w-full">
         {isPending ? "Signing in…" : "Sign in"}
       </Button>
     </form>

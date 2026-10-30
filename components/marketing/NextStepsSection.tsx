@@ -81,7 +81,7 @@ export function NextStepsSection({ bookingHref, weeklyClassCount, directMessageH
               <Link
                 href={step.href}
                 {...(step.isExternal && { target: "_blank", rel: "noopener noreferrer" })}
-                className="group flex h-full items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition duration-300 hover:-translate-y-0.5 hover:border-saffron-line hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron md:flex-col md:items-start md:p-6"
+                className="group flex h-full items-center gap-4 rounded-2xl border border-line bg-surface p-4 hover-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron md:flex-col md:items-start md:p-6"
               >
                 {step.icon}
                 <span className="min-w-0 flex-1">

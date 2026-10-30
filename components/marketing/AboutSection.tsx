@@ -5,7 +5,6 @@ import { BackLink } from "@/components/ui/BackLink";
 import { Container } from "@/components/ui/Container";
 import { EmphasisText } from "@/components/ui/EmphasisText";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { joinClassNames } from "@/lib/class-names";
 import type { AboutContent } from "@/lib/validations/content";
 
 type AboutSectionProps = {
@@ -36,8 +35,7 @@ export function AboutSection({ content, variant = "teaser" }: AboutSectionProps)
         <PhotoFrame
           photo={photo}
           sizes="(min-width: 768px) 45vw, 100vw"
-          // A shorter crop on phones keeps the home page from becoming one long photo.
-          className={joinClassNames("w-full bg-sand md:aspect-[4/5]", isPage ? "aspect-[4/5]" : "aspect-[4/3]")}
+          className="aspect-[4/5] w-full bg-sand"
           placeholder={
             <div className="absolute inset-0 grid place-items-center text-saffron-line">
               <Flower2 size={120} strokeWidth={0.75} aria-hidden />

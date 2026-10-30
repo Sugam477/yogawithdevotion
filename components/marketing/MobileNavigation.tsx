@@ -26,7 +26,7 @@ export function MobileNavigation({ links, callToAction }: MobileNavigationProps)
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
         aria-label={isOpen ? "Close menu" : "Open menu"}
-        className="grid size-11 place-items-center rounded-full border border-line text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
+        className="icon-button text-ink"
       >
         {isOpen ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
       </button>

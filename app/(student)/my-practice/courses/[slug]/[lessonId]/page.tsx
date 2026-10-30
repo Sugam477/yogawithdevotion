@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { PageLoading } from "@/components/ui/PageLoading";
+import { LessonLoading } from "@/components/ui/loading/LessonLoading";
 import { formatDuration } from "@/lib/duration";
 import {
   STUDENT_HOME_PATH,
@@ -28,7 +28,7 @@ export const metadata: Metadata = { title: "Lesson" };
 // Reading the session is request-time work: its own boundary keeps navigation here instant.
 export default function LessonPage({ params }: PageProps<"/my-practice/courses/[slug]/[lessonId]">) {
   return (
-    <Suspense fallback={<PageLoading />}>
+    <Suspense fallback={<LessonLoading />}>
       <LessonContent params={params} />
     </Suspense>
   );

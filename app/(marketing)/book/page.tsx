@@ -30,9 +30,6 @@ export const metadata: Metadata = {
 const paidSteps = ["Choose a session and pay by UPI or card", "Pick a time from my calendar", "Join the video call — the link arrives by email"];
 const freeSteps = ["Pick a time from my calendar", "Get the video call link by email", "Join from home, wherever you are"];
 
-const quickContactClassName =
-  "inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:border-saffron-line hover:text-saffron-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron";
-
 /**
  * A short page for the "Connect with me personally" link in her Instagram bio:
  * who she is, how booking works, and the sessions — without the whole home page.
@@ -84,17 +81,17 @@ export default async function BookPage() {
               <p className="text-sm text-faint">Have a question first?</p>
               <div className="mt-3 flex flex-wrap justify-center gap-2">
                 {instagramDirectMessageUrl && (
-                  <a href={instagramDirectMessageUrl} target="_blank" rel="noopener noreferrer" className={quickContactClassName}>
+                  <a href={instagramDirectMessageUrl} target="_blank" rel="noopener noreferrer" className="chip">
                     <BrandSocialIcon network="instagram" className="size-6" /> Message on Instagram
                   </a>
                 )}
                 {contact.whatsappNumber && (
-                  <a href={getWhatsappUrl(contact.whatsappNumber)} target="_blank" rel="noopener noreferrer" className={quickContactClassName}>
+                  <a href={getWhatsappUrl(contact.whatsappNumber)} target="_blank" rel="noopener noreferrer" className="chip">
                     <MessageCircle size={16} aria-hidden /> WhatsApp
                   </a>
                 )}
                 {!instagramDirectMessageUrl && !contact.whatsappNumber && contact.email && (
-                  <a href={`mailto:${contact.email}`} className={quickContactClassName}>
+                  <a href={`mailto:${contact.email}`} className="chip">
                     <Mail size={16} aria-hidden /> Email me
                   </a>
                 )}

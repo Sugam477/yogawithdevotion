@@ -39,7 +39,7 @@ export function ForgotPasswordForm() {
         defaultValue={formState.submittedValues?.email}
         errorMessages={formState.fieldErrors?.email}
       />
-      <Button type="submit" disabled={isPending} className="mt-2 w-full">
+      <Button type="submit" isLoading={isPending} className="mt-2 w-full">
         {isPending ? "Sending…" : "Send reset link"}
       </Button>
     </form>

@@ -18,9 +18,6 @@ type ListEditorProps<Item> = {
   errorMessages?: string[];
 };
 
-const iconButtonClassName =
-  "grid size-11 place-items-center rounded-full border border-line text-muted transition-colors hover:text-ink disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron";
-
 /** Add, remove and reorder a list of entries. Each entry's fields come from renderItem. */
 export function ListEditor<Item>({
   label,
@@ -78,7 +75,7 @@ export function ListEditor<Item>({
                     onClick={() => moveItem(index, index - 1)}
                     disabled={index === 0}
                     aria-label={`Move ${itemName} ${position} up`}
-                    className={iconButtonClassName}
+                    className="icon-button"
                   >
                     <ChevronUp size={18} aria-hidden />
                   </button>
@@ -87,7 +84,7 @@ export function ListEditor<Item>({
                     onClick={() => moveItem(index, index + 1)}
                     disabled={index === items.length - 1}
                     aria-label={`Move ${itemName} ${position} down`}
-                    className={iconButtonClassName}
+                    className="icon-button"
                   >
                     <ChevronDown size={18} aria-hidden />
                   </button>
@@ -96,7 +93,7 @@ export function ListEditor<Item>({
                     onClick={() => removeItem(index)}
                     disabled={!canRemoveItem}
                     aria-label={`Remove ${itemName} ${position}`}
-                    className={`${iconButtonClassName} hover:border-danger hover:text-danger`}
+                    className={`$"icon-button" hover:border-danger hover:text-danger`}
                   >
                     <Trash size={18} aria-hidden />
                   </button>

@@ -35,11 +35,11 @@ export function ActionButton({
       <Button
         type="submit"
         variant={variant}
-        disabled={isPending}
+        isLoading={isPending}
         aria-label={ariaLabel}
         className="px-4 py-2.5 text-sm"
       >
-        {children}
+        {isPending && ariaLabel ? null : children}
       </Button>
       {result.errorMessage && (
         <p role="alert" className="mt-2 max-w-xs text-sm text-danger">

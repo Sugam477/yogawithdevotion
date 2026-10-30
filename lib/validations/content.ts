@@ -234,7 +234,7 @@ export const contactContentSchema = z.object({
   youtubeUrl: optionalHttpsUrlSchema,
   // Defaults keep contact details saved before Facebook existed valid.
   facebookUrl: optionalHttpsUrlSchema.default(""),
-  // Free text such as "12K+", shown on the social cards. Empty shows a short tagline instead.
+  // Free text such as "12K+", shown on the social cards. Empty shows nothing.
   instagramFollowersLabel: optionalText(20).default(""),
   youtubeSubscribersLabel: optionalText(20).default(""),
   facebookFollowersLabel: optionalText(20).default(""),

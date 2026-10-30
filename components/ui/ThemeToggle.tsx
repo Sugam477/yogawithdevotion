@@ -29,7 +29,7 @@ export function ThemeToggle() {
       type="button"
       onClick={handleThemeToggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="grid size-11 place-items-center rounded-full border border-line text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
+      className="icon-button"
     >
       {isDark ? <Moon size={18} aria-hidden /> : <Sun size={18} aria-hidden />}
     </button>

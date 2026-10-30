@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, FileText, FileUp, LoaderCircle, X } from "lucide-react";
+import { Download, FileText, FileUp, X } from "lucide-react";
 import { useId, useRef, useState, type ChangeEvent } from "react";
 import { Button, getButtonClassName } from "@/components/ui/Button";
 import { formatFileSize } from "@/lib/file-size";
@@ -106,14 +106,10 @@ export function PdfFileField({ value, onChange, isUploadEnabled, savedFile, erro
         <Button
           variant="outline"
           onClick={() => fileInputRef.current?.click()}
-          disabled={isUploading}
+          isLoading={isUploading}
           aria-describedby={statusId}
         >
-          {isUploading ? (
-            <LoaderCircle size={18} className="animate-spin" aria-hidden />
-          ) : (
-            <FileUp size={18} aria-hidden />
-          )}
+          {!isUploading && <FileUp size={18} aria-hidden />}
           {value ? "Replace PDF" : "Upload PDF"}
         </Button>
         {isSavedFile && (

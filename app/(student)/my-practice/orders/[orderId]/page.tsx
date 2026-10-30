@@ -6,7 +6,7 @@ import { OrderStatusRefresher } from "@/components/student/OrderStatusRefresher"
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
-import { PageLoading } from "@/components/ui/PageLoading";
+import { PageLoading } from "@/components/ui/loading/PageLoading";
 import { STUDENT_HOME_PATH, requireSignedInUserOrRedirect } from "@/lib/entitlements";
 import { getCheckoutOrderForUser } from "@/lib/queries/checkout-orders";
 import { recordIdSchema } from "@/lib/validations/course";

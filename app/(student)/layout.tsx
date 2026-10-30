@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
-import { PageLoading } from "@/components/ui/PageLoading";
+import { PageLoading } from "@/components/ui/loading/PageLoading";
 import { SignedInHeader } from "@/components/ui/SignedInHeader";
 import { requireSignedInUserOrRedirect } from "@/lib/entitlements";
 

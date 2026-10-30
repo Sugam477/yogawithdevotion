@@ -42,7 +42,7 @@ export function ProfileForm({ email, initialValues }: ProfileFormProps) {
           errorMessage={formState.errorMessage}
           savedMessage="Details saved."
         />
-        <Button type="submit" disabled={isPending}>
+        <Button type="submit" isLoading={isPending}>
           {isPending ? "Saving…" : "Save details"}
         </Button>
       </div>

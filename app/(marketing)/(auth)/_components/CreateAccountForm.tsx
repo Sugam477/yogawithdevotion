@@ -53,7 +53,7 @@ export function CreateAccountForm() {
         required
         errorMessages={formState.fieldErrors?.password}
       />
-      <Button type="submit" disabled={isPending} className="mt-2 w-full">
+      <Button type="submit" isLoading={isPending} className="mt-2 w-full">
         {isPending ? "Creating your account…" : "Create account"}
       </Button>
     </form>

@@ -4,7 +4,7 @@ import { joinClassNames } from "@/lib/class-names";
 /** Classes shared by every input, textarea and select, so all fields look and focus alike. */
 export function getFieldControlClassName(hasError: boolean): string {
   return joinClassNames(
-    "w-full rounded-lg border bg-surface px-4 text-base text-ink placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron",
+    "w-full rounded-lg border bg-surface px-4 text-base text-ink placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron disabled:cursor-not-allowed disabled:bg-sand disabled:text-muted",
     hasError ? "border-danger" : "border-line",
   );
 }

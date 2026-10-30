@@ -39,7 +39,7 @@ export function ChangePasswordForm() {
           errorMessage={formState.errorMessage}
           savedMessage="Password changed."
         />
-        <Button type="submit" disabled={isPending}>
+        <Button type="submit" isLoading={isPending}>
           {isPending ? "Changing…" : "Change password"}
         </Button>
       </div>

@@ -161,7 +161,7 @@ export function PdfProgramForm({
           errorMessage={formState.errorMessage}
           savedMessage="PDF program saved."
         />
-        <Button type="submit" disabled={isPending}>
+        <Button type="submit" isLoading={isPending}>
           {isPending ? "Saving…" : isNewPdfProgram ? "Create PDF program" : "Save PDF program"}
         </Button>
       </div>

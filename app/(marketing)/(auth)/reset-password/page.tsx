@@ -5,7 +5,7 @@ import { AuthHeading } from "@/app/(marketing)/(auth)/_components/AuthHeading";
 import { ResetPasswordForm } from "@/app/(marketing)/(auth)/_components/ResetPasswordForm";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { PageLoading } from "@/components/ui/PageLoading";
+import { PageLoading } from "@/components/ui/loading/PageLoading";
 import { isPasswordResetLinkValid } from "@/lib/password-reset-tokens";
 
 export const metadata: Metadata = {

@@ -94,7 +94,7 @@ function EventCard({ event, enquiryHref }: { event: UpcomingEventCard; enquiryHr
   const LocationIcon = event.isOnline ? MonitorPlay : MapPin;
 
   return (
-    <Card className="flex h-full w-full flex-col overflow-hidden p-0 transition-colors hover:border-saffron-line">
+    <Card className="flex h-full w-full flex-col overflow-hidden p-0 hover-lift">
       {event.imageUrl && (
         <div className="relative aspect-video bg-sand">
           <Image

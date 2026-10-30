@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Wordmark } from "@/components/marketing/Wordmark";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { signOutUser } from "@/lib/auth-actions";
 
@@ -20,9 +20,9 @@ export function SignedInHeader({ children }: SignedInHeaderProps) {
           {children}
           <ThemeToggle />
           <form action={signOutUser}>
-            <Button type="submit" variant="outline" className="px-4 py-2.5 text-sm">
+            <SubmitButton variant="outline" className="px-4 py-2.5 text-sm">
               Sign out
-            </Button>
+            </SubmitButton>
           </form>
         </div>
       </Container>

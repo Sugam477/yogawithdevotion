@@ -1,5 +1,1 @@
-import { PageLoading } from "@/components/ui/PageLoading";
-
-export default function StudentLoading() {
-  return <PageLoading />;
-}
+export { PageLoading as default } from "@/components/ui/loading/PageLoading";
