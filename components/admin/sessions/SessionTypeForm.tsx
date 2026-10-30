@@ -8,6 +8,7 @@ import { TextField } from "@/components/ui/TextField";
 import type { AdminFormState } from "@/lib/admin-forms";
 import { saveSessionTypeAction } from "@/lib/session-type-actions";
 import { createSlugFromTitle } from "@/lib/slug";
+import { useUnsavedChanges } from "@/lib/use-unsaved-changes";
 
 export type SessionTypeFormValues = {
   title: string;
@@ -34,6 +35,9 @@ export function SessionTypeForm({ sessionTypeId, initialValues, calProfileUrl }:
     saveSessionTypeAction.bind(null, sessionTypeId),
     initialFormState,
   );
+  const formRef = useRef<HTMLFormElement>(null);
+  // Save stays disabled until something changes, and again right after a save.
+  const hasUnsavedChanges = useUnsavedChanges(formRef, formState.status === "saved" ? formState : null);
   const slugInputRef = useRef<HTMLInputElement>(null);
   const isNewSessionType = sessionTypeId === null;
 
@@ -53,7 +57,7 @@ export function SessionTypeForm({ sessionTypeId, initialValues, calProfileUrl }:
   }
 
   return (
-    <form action={submitAction} noValidate className="flex flex-col gap-6">
+    <form ref={formRef} action={submitAction} noValidate className="flex flex-col gap-6">
       <TextField
         label="Title"
         name="title"
@@ -118,11 +122,11 @@ export function SessionTypeForm({ sessionTypeId, initialValues, calProfileUrl }:
 
       <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <FormStatusMessage
-          isSaved={formState.status === "saved"}
+          isSaved={formState.status === "saved" && !hasUnsavedChanges}
           errorMessage={formState.errorMessage}
           savedMessage="Session saved."
         />
-        <Button type="submit" isLoading={isPending}>
+        <Button type="submit" isLoading={isPending} disabled={!hasUnsavedChanges}>
           {isPending ? "Saving…" : isNewSessionType ? "Create session" : "Save session"}
         </Button>
       </div>

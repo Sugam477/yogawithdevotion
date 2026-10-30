@@ -9,6 +9,7 @@ import { TextField } from "@/components/ui/TextField";
 import type { AdminFormState } from "@/lib/admin-forms";
 import { saveCourseAction } from "@/lib/course-actions";
 import { createSlugFromTitle } from "@/lib/slug";
+import { useUnsavedChanges } from "@/lib/use-unsaved-changes";
 
 export type CourseFormValues = {
   title: string;
@@ -35,6 +36,9 @@ export function CourseForm({ courseId, initialValues, isUploadEnabled }: CourseF
     saveCourseAction.bind(null, courseId),
     initialFormState,
   );
+  const formRef = useRef<HTMLFormElement>(null);
+  // Save stays disabled until something changes, and again right after a save.
+  const hasUnsavedChanges = useUnsavedChanges(formRef, formState.status === "saved" ? formState : null);
   const [thumbnailUrl, setThumbnailUrl] = useState(initialValues.thumbnailUrl);
   const slugInputRef = useRef<HTMLInputElement>(null);
   const isNewCourse = courseId === null;
@@ -55,7 +59,7 @@ export function CourseForm({ courseId, initialValues, isUploadEnabled }: CourseF
   }
 
   return (
-    <form action={submitAction} noValidate className="flex flex-col gap-6">
+    <form ref={formRef} action={submitAction} noValidate className="flex flex-col gap-6">
       <TextField
         label="Title"
         name="title"
@@ -128,11 +132,11 @@ export function CourseForm({ courseId, initialValues, isUploadEnabled }: CourseF
 
       <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <FormStatusMessage
-          isSaved={formState.status === "saved"}
+          isSaved={formState.status === "saved" && !hasUnsavedChanges}
           errorMessage={formState.errorMessage}
           savedMessage="Course saved."
         />
-        <Button type="submit" isLoading={isPending}>
+        <Button type="submit" isLoading={isPending} disabled={!hasUnsavedChanges}>
           {isPending ? "Saving…" : isNewCourse ? "Create course" : "Save course"}
         </Button>
       </div>

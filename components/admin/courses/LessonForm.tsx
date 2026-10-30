@@ -1,12 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useRef } from "react";
 import { FormStatusMessage } from "@/components/admin/FormStatusMessage";
 import { Button } from "@/components/ui/Button";
 import { TextAreaField } from "@/components/ui/TextAreaField";
 import { TextField } from "@/components/ui/TextField";
 import type { AdminFormState } from "@/lib/admin-forms";
 import { saveLessonAction } from "@/lib/course-actions";
+import { useUnsavedChanges } from "@/lib/use-unsaved-changes";
 
 export type LessonFormValues = {
   title: string;
@@ -29,10 +30,13 @@ export function LessonForm({ courseId, lessonId, initialValues }: LessonFormProp
     saveLessonAction.bind(null, courseId, lessonId),
     initialFormState,
   );
+  const formRef = useRef<HTMLFormElement>(null);
+  // Save stays disabled until something changes, and again right after a save.
+  const hasUnsavedChanges = useUnsavedChanges(formRef, formState.status === "saved" ? formState : null);
   const submittedValues = formState.submittedValues;
 
   return (
-    <form action={submitAction} noValidate className="flex flex-col gap-6">
+    <form ref={formRef} action={submitAction} noValidate className="flex flex-col gap-6">
       <TextField
         label="Title"
         name="title"
@@ -71,11 +75,11 @@ export function LessonForm({ courseId, lessonId, initialValues }: LessonFormProp
 
       <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <FormStatusMessage
-          isSaved={formState.status === "saved"}
+          isSaved={formState.status === "saved" && !hasUnsavedChanges}
           errorMessage={formState.errorMessage}
           savedMessage="Lesson saved."
         />
-        <Button type="submit" isLoading={isPending}>
+        <Button type="submit" isLoading={isPending} disabled={!hasUnsavedChanges}>
           {isPending ? "Saving…" : lessonId === null ? "Add lesson" : "Save lesson"}
         </Button>
       </div>

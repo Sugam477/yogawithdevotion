@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { FormStatusMessage } from "@/components/admin/FormStatusMessage";
 import { MediaField } from "@/components/admin/MediaField";
 import { Button } from "@/components/ui/Button";
@@ -10,6 +10,7 @@ import { TextField } from "@/components/ui/TextField";
 import type { AdminFormState } from "@/lib/admin-forms";
 import { saveEventAction } from "@/lib/event-actions";
 import { EVENT_KINDS, eventKindLabels } from "@/lib/events";
+import { useUnsavedChanges } from "@/lib/use-unsaved-changes";
 
 export type EventFormValues = {
   kind: string;
@@ -41,6 +42,9 @@ export function EventForm({ eventId, initialValues, isUploadEnabled }: EventForm
     saveEventAction.bind(null, eventId),
     initialFormState,
   );
+  const formRef = useRef<HTMLFormElement>(null);
+  // Save stays disabled until something changes, and again right after a save.
+  const hasUnsavedChanges = useUnsavedChanges(formRef, formState.status === "saved" ? formState : null);
   const [imageUrl, setImageUrl] = useState(initialValues.imageUrl);
   const submittedValues = formState.submittedValues;
 
@@ -53,7 +57,7 @@ export function EventForm({ eventId, initialValues, isUploadEnabled }: EventForm
   }
 
   return (
-    <form action={submitAction} noValidate className="flex flex-col gap-6">
+    <form ref={formRef} action={submitAction} noValidate className="flex flex-col gap-6">
       <SelectField
         label="Kind"
         name="kind"
@@ -167,11 +171,11 @@ export function EventForm({ eventId, initialValues, isUploadEnabled }: EventForm
 
       <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <FormStatusMessage
-          isSaved={formState.status === "saved"}
+          isSaved={formState.status === "saved" && !hasUnsavedChanges}
           errorMessage={formState.errorMessage}
           savedMessage="Event saved."
         />
-        <Button type="submit" isLoading={isPending}>
+        <Button type="submit" isLoading={isPending} disabled={!hasUnsavedChanges}>
           {isPending ? "Saving…" : eventId === null ? "Create event" : "Save event"}
         </Button>
       </div>

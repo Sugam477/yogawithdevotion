@@ -10,6 +10,7 @@ import { TextField } from "@/components/ui/TextField";
 import type { AdminFormState } from "@/lib/admin-forms";
 import { savePdfProgramAction } from "@/lib/pdf-program-actions";
 import { createSlugFromTitle } from "@/lib/slug";
+import { useUnsavedChanges } from "@/lib/use-unsaved-changes";
 
 export type PdfProgramFormValues = {
   title: string;
@@ -45,6 +46,9 @@ export function PdfProgramForm({
     savePdfProgramAction.bind(null, pdfProgramId),
     initialFormState,
   );
+  const formRef = useRef<HTMLFormElement>(null);
+  // Save stays disabled until something changes, and again right after a save.
+  const hasUnsavedChanges = useUnsavedChanges(formRef, formState.status === "saved" ? formState : null);
   const [coverImageUrl, setCoverImageUrl] = useState(initialValues.coverImageUrl);
   const [fileStorageKey, setFileStorageKey] = useState(initialValues.fileStorageKey);
   const slugInputRef = useRef<HTMLInputElement>(null);
@@ -66,7 +70,7 @@ export function PdfProgramForm({
   }
 
   return (
-    <form action={submitAction} noValidate className="flex flex-col gap-6">
+    <form ref={formRef} action={submitAction} noValidate className="flex flex-col gap-6">
       <TextField
         label="Title"
         name="title"
@@ -157,11 +161,11 @@ export function PdfProgramForm({
 
       <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <FormStatusMessage
-          isSaved={formState.status === "saved"}
+          isSaved={formState.status === "saved" && !hasUnsavedChanges}
           errorMessage={formState.errorMessage}
           savedMessage="PDF program saved."
         />
-        <Button type="submit" isLoading={isPending}>
+        <Button type="submit" isLoading={isPending} disabled={!hasUnsavedChanges}>
           {isPending ? "Saving…" : isNewPdfProgram ? "Create PDF program" : "Save PDF program"}
         </Button>
       </div>
