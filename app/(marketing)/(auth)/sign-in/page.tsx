@@ -6,6 +6,8 @@ import { AuthHeading } from "@/app/(marketing)/(auth)/_components/AuthHeading";
 import { GoogleSignInButton } from "@/app/(marketing)/(auth)/_components/GoogleSignInButton";
 import { SignInForm } from "@/app/(marketing)/(auth)/_components/SignInForm";
 import { Card } from "@/components/ui/Card";
+import { getAuthPageHref } from "@/lib/auth-links";
+import { redirectIfSignedIn } from "@/lib/entitlements";
 import { isGoogleSignInEnabled } from "@/lib/env";
 
 export const metadata: Metadata = {
@@ -35,18 +37,38 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
         title="Sign in"
         description="Return to your courses and pick up where you left off."
       />
+      {/* The plain version is the static shell; the one that knows where to
+          send the person afterwards streams in once the URL is read. */}
+      <Suspense fallback={<SignInOptions />}>
+        <SignInOptionsForRequest searchParams={searchParams} />
+      </Suspense>
+    </>
+  );
+}
+
+type SignInOptionsProps = {
+  callbackUrl?: string;
+  errorMessage?: string;
+  isPasswordJustReset?: boolean;
+};
+
+function SignInOptions({ callbackUrl, errorMessage, isPasswordJustReset = false }: SignInOptionsProps) {
+  return (
+    <>
       <Card className="flex flex-col gap-6">
         {isGoogleSignInEnabled && (
           <>
-            <GoogleSignInButton />
+            <GoogleSignInButton callbackUrl={callbackUrl} />
             <p className="text-center text-sm text-faint">or with your email</p>
           </>
         )}
-        {/* The plain form is the static shell; the version that knows where to
-            send the user afterwards streams in once the URL is read. */}
-        <Suspense fallback={<SignInForm />}>
-          <SignInFormWithCallback searchParams={searchParams} />
-        </Suspense>
+        <AuthFormMessage message={errorMessage} />
+        {isPasswordJustReset && (
+          <p role="status" className="rounded-lg border border-line bg-green-soft px-4 py-3 text-sm text-green-ink">
+            Your password is changed. Sign in with the new one.
+          </p>
+        )}
+        <SignInForm callbackUrl={callbackUrl} />
         <Link
           href="/forgot-password"
           className="self-center text-sm font-semibold text-saffron-ink underline-offset-4 hover:underline"
@@ -56,7 +78,10 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
       </Card>
       <p className="mt-6 text-center text-sm text-muted">
         New here?{" "}
-        <Link href="/create-account" className="font-semibold text-saffron-ink underline-offset-4 hover:underline">
+        <Link
+          href={getAuthPageHref("/create-account", callbackUrl)}
+          className="font-semibold text-saffron-ink underline-offset-4 hover:underline"
+        >
           Create an account
         </Link>
       </p>
@@ -64,19 +89,16 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   );
 }
 
-async function SignInFormWithCallback({
-  searchParams,
-}: Pick<PageProps<"/sign-in">, "searchParams">) {
+async function SignInOptionsForRequest({ searchParams }: Pick<PageProps<"/sign-in">, "searchParams">) {
   const { callbackUrl, passwordReset, error } = await searchParams;
+  const requestedCallbackUrl = typeof callbackUrl === "string" ? callbackUrl : undefined;
+  await redirectIfSignedIn(requestedCallbackUrl);
+
   return (
-    <>
-      <AuthFormMessage message={getSignInErrorMessage(error)} />
-      {passwordReset === "done" && (
-        <p role="status" className="rounded-lg border border-line bg-green-soft px-4 py-3 text-sm text-green-ink">
-          Your password is changed. Sign in with the new one.
-        </p>
-      )}
-      <SignInForm callbackUrl={typeof callbackUrl === "string" ? callbackUrl : undefined} />
-    </>
+    <SignInOptions
+      callbackUrl={requestedCallbackUrl}
+      errorMessage={getSignInErrorMessage(error)}
+      isPasswordJustReset={passwordReset === "done"}
+    />
   );
 }

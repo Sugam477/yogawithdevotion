@@ -12,6 +12,7 @@ import {
 } from "@/lib/queries/session-bookings";
 import { getSessionTypeByCalEventSlug } from "@/lib/queries/session-types";
 import { getSessionUserById, getUserById } from "@/lib/queries/users";
+import { redirectPathSchema } from "@/lib/validations/auth";
 import { recordIdSchema } from "@/lib/validations/course";
 
 /*
@@ -84,6 +85,15 @@ export async function requireAdminOrRedirect(): Promise<CurrentUser> {
 /** Where a user lands after signing in when nothing more specific was asked for. */
 export function getHomePathFor(user: CurrentUser): string {
   return isAdmin(user) ? ADMIN_HOME_PATH : STUDENT_HOME_PATH;
+}
+
+/**
+ * For the sign-in and create-account pages: someone already signed in goes
+ * straight on, to the page they asked for or to their own home.
+ */
+export async function redirectIfSignedIn(callbackUrl: string | undefined): Promise<void> {
+  const user = await getCurrentUser();
+  if (user) redirect(callbackUrl ? redirectPathSchema.parse(callbackUrl) : getHomePathFor(user));
 }
 
 export async function ownsCourse(userId: string, courseId: string): Promise<boolean> {

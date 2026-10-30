@@ -9,7 +9,12 @@ import { createAccountWithPassword, type AuthFormState } from "@/lib/auth-action
 
 const initialFormState: AuthFormState = {};
 
-export function CreateAccountForm() {
+type CreateAccountFormProps = {
+  /** Where to send the new student afterwards; checked again on the server. */
+  callbackUrl?: string;
+};
+
+export function CreateAccountForm({ callbackUrl }: CreateAccountFormProps) {
   const [formState, submitAction, isPending] = useActionState(
     createAccountWithPassword,
     initialFormState,
@@ -18,6 +23,7 @@ export function CreateAccountForm() {
   return (
     <form action={submitAction} noValidate className="flex flex-col gap-5">
       <AuthFormMessage message={formState.errorMessage} />
+      {callbackUrl && <input type="hidden" name="callbackUrl" value={callbackUrl} />}
       <TextField
         label="Your name"
         name="name"

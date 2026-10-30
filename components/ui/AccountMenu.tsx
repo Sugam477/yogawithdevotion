@@ -1,9 +1,8 @@
-import { UserRound } from "lucide-react";
-import Link from "next/link";
 import { Suspense } from "react";
 import { AccountMenuButton } from "@/components/ui/AccountMenuButton";
+import { SignInLink } from "@/components/ui/SignInLink";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { getCurrentUser, isAdmin, SIGN_IN_PATH } from "@/lib/entitlements";
+import { getCurrentUser, isAdmin } from "@/lib/entitlements";
 
 /**
  * The header's account control: a sign-in link for visitors, or the signed-in
@@ -21,13 +20,7 @@ export function AccountMenu() {
 async function AccountMenuForCurrentUser() {
   const user = await getCurrentUser();
 
-  if (!user) {
-    return (
-      <Link href={SIGN_IN_PATH} aria-label="Sign in" title="Sign in" className="icon-button">
-        <UserRound size={18} aria-hidden />
-      </Link>
-    );
-  }
+  if (!user) return <SignInLink />;
 
   return <AccountMenuButton name={user.name} email={user.email} isAdmin={isAdmin(user)} />;
 }
