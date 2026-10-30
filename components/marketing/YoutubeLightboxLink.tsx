@@ -2,12 +2,15 @@
 
 import { LoaderCircle, X } from "lucide-react";
 import { useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { joinClassNames } from "@/lib/class-names";
 import { getYoutubeEmbedUrl, getYoutubeWatchUrl } from "@/lib/youtube";
 
 type YoutubeLightboxLinkProps = {
   videoId: string;
   title: string;
   className?: string;
+  /** A Short: the player is tall instead of wide. */
+  isVertical?: boolean;
   children: ReactNode;
 };
 
@@ -16,7 +19,7 @@ type YoutubeLightboxLinkProps = {
  * over the page instead — so visitors stay near booking and courses. The player
  * loads only once opened. Ctrl/⌘-click and middle-click still open YouTube.
  */
-export function YoutubeLightboxLink({ videoId, title, className, children }: YoutubeLightboxLinkProps) {
+export function YoutubeLightboxLink({ videoId, title, className, isVertical = false, children }: YoutubeLightboxLinkProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -43,7 +46,11 @@ export function YoutubeLightboxLink({ videoId, title, className, children }: You
         onClose={() => setIsOpen(false)}
         // A click on the dimmed backdrop lands on the dialog itself: close.
         onClick={(event) => event.target === event.currentTarget && closeDialog()}
-        className="m-auto w-[calc(100%-2rem)] max-w-5xl bg-transparent p-0 backdrop:bg-cinema/90"
+        className={joinClassNames(
+          "m-auto w-[calc(100%-2rem)] bg-transparent p-0 backdrop:bg-cinema/90",
+          // A tall Short is sized by the screen's height so it never needs scrolling.
+          isVertical ? "max-w-[min(24rem,calc((100svh-8rem)*9/16))]" : "max-w-5xl",
+        )}
       >
         <div className="flex justify-end pb-3">
           <button
@@ -55,7 +62,12 @@ export function YoutubeLightboxLink({ videoId, title, className, children }: You
             <X size={20} aria-hidden />
           </button>
         </div>
-        <div className="relative aspect-video overflow-hidden rounded-xl bg-cinema">
+        <div
+          className={joinClassNames(
+            "relative overflow-hidden rounded-xl bg-cinema",
+            isVertical ? "aspect-[9/16]" : "aspect-video",
+          )}
+        >
           {/* Shows until YouTube's player paints over it. */}
           <LoaderCircle
             size={32}

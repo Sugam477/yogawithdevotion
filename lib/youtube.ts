@@ -29,6 +29,15 @@ export function getYoutubeVideoId(videoUrl: string): string | null {
   return videoId && VIDEO_ID_PATTERN.test(videoId) ? videoId : null;
 }
 
+/** A YouTube Short: a vertical video, framed taller than a normal one. */
+export function isYoutubeShortsUrl(videoUrl: string): boolean {
+  try {
+    return new URL(videoUrl).pathname.startsWith("/shorts/");
+  } catch {
+    return false;
+  }
+}
+
 /** The link the card opens: the plain watch page, whatever form the admin pasted. */
 export function getYoutubeWatchUrl(videoId: string): string {
   return `https://www.youtube.com/watch?v=${videoId}`;

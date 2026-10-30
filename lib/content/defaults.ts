@@ -122,7 +122,10 @@ export const defaultFreePracticeContent: FreePracticeContent = {
 };
 
 // Genuine student feedback only. The section stays hidden while this is empty.
-export const defaultTestimonialsContent: TestimonialsContent = { items: [] };
+export const defaultTestimonialsContent: TestimonialsContent = {
+  ratingSummary: { averageRating: "", reviewCount: "", sourceName: "", reviewsUrl: "" },
+  items: [],
+};
 
 // Empty, so no made-up class times show before she enters her real ones.
 export const defaultTimetableContent: TimetableContent = { classes: [] };

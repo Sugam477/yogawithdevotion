@@ -1,7 +1,8 @@
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { YoutubeLightboxLink } from "@/components/marketing/YoutubeLightboxLink";
 import { Card } from "@/components/ui/Card";
+import { PlayBadge } from "@/components/ui/PlayBadge";
 import type { FreePracticeVideo } from "@/lib/validations/content";
 import { getYoutubeThumbnailUrl } from "@/lib/youtube";
 
@@ -25,12 +26,7 @@ export function FreePracticeVideoCard({ video, videoId }: FreePracticeVideoCardP
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 85vw"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        <span
-          aria-hidden="true"
-          className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-saffron text-on-saffron shadow-lg transition-transform group-hover:scale-110"
-        >
-          <Play size={22} fill="currentColor" className="ml-0.5" />
-        </span>
+        <PlayBadge />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-display text-2xl leading-tight text-ink">{video.title}</h3>

@@ -130,7 +130,27 @@ export const timetableContentSchema = z.object({
     .max(30),
 });
 
+/** Optional YouTube link: empty, or a link to one video. */
+const optionalYoutubeUrlSchema = z
+  .string()
+  .trim()
+  .max(300)
+  .refine((url) => url === "" || getYoutubeVideoId(url) !== null, "Paste the link to a YouTube video or Short, or leave it empty.");
+
 export const testimonialsContentSchema = z.object({
+  // A real rating from a public review site, typed in by the admin. All
+  // optional — the line only shows once the rating is filled in.
+  ratingSummary: z
+    .object({
+      averageRating: z
+        .string()
+        .trim()
+        .refine((rating) => rating === "" || /^[1-5](\.\d)?$/.test(rating), "A number from 1 to 5, e.g. 4.9."),
+      reviewCount: z.string().trim().refine((count) => count === "" || /^\d{1,6}$/.test(count), "Whole number only."),
+      sourceName: optionalText(40),
+      reviewsUrl: optionalHttpsUrlSchema,
+    })
+    .default({ averageRating: "", reviewCount: "", sourceName: "", reviewsUrl: "" }),
   items: z
     .array(
       z
@@ -141,11 +161,16 @@ export const testimonialsContentSchema = z.object({
           // Defaults keep testimonials saved before screenshots existed valid.
           screenshotSource: mediaSourceSchema.default(""),
           screenshotAlternativeText: optionalText(300).default(""),
+          // A student speaking on video; plays in a pop-up on the page.
+          videoUrl: optionalYoutubeUrlSchema.default(""),
+          // 0 shows no stars: only add stars the student actually gave.
+          rating: z.number().int().min(0).max(5).default(0),
         })
-        .refine((testimonial) => testimonial.quote !== "" || testimonial.screenshotSource !== "", {
-          path: ["quote"],
-          message: "Add what they said, a screenshot, or both.",
-        }),
+        .refine(
+          (testimonial) =>
+            testimonial.quote !== "" || testimonial.screenshotSource !== "" || testimonial.videoUrl !== "",
+          { path: ["quote"], message: "Add what they said, a screenshot or a video." },
+        ),
     )
     .max(24),
 });
