@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MobileNavigation } from "@/components/marketing/MobileNavigation";
 import { Wordmark } from "@/components/marketing/Wordmark";
+import { AccountMenu } from "@/components/ui/AccountMenu";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -30,6 +31,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <ThemeToggle />
+          <AccountMenu />
           <div className="hidden md:block">
             <ButtonLink
               href={bookSessionLink.href}

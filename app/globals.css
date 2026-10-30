@@ -172,6 +172,7 @@
 @theme {
   --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-menu: menu-open 0.16s ease-out both;
 
   /* A soft light sweeping across a loading placeholder. */
   @keyframes shimmer {
@@ -180,6 +181,18 @@
     }
     to {
       background-position: -100% 0;
+    }
+  }
+
+  /* A dropdown growing out of the button that opened it. */
+  @keyframes menu-open {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 
