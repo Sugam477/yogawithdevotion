@@ -5,6 +5,8 @@ import type { KeyboardEvent, PointerEvent } from "react";
 import { FramedImage } from "@/components/ui/FramedImage";
 import { joinClassNames } from "@/lib/class-names";
 import {
+  MAXIMUM_ZOOM_PERCENT,
+  MINIMUM_ZOOM_PERCENT,
   parseImageFraming,
   serializeImageFraming,
   type ImageFit,
@@ -30,7 +32,7 @@ type ImageFramingEditorProps = {
 };
 
 const fitOptions: { fit: ImageFit; label: string; description: string }[] = [
-  { fit: "fill", label: "Fill the frame", description: "Crops the edges. Tap the photo to choose what stays in view." },
+  { fit: "fill", label: "Fill the frame", description: "Crops the edges. Tap and zoom to choose what stays in view." },
   { fit: "whole", label: "Show whole photo", description: "Nothing is cut. Spare space is filled with a soft blur." },
 ];
 
@@ -142,6 +144,23 @@ export function ImageFramingEditor({ src, value, onChange, previews, canShowWhol
                 style={{ left: `${framing.focusX}%`, top: `${framing.focusY}%` }}
               />
             </div>
+
+            <label className="mt-5 block max-w-sm">
+              <span className="flex items-center justify-between text-sm font-semibold text-ink">
+                Zoom
+                <span className="font-normal tabular-nums text-muted">{framing.zoomPercent}%</span>
+              </span>
+              <input
+                type="range"
+                min={MINIMUM_ZOOM_PERCENT}
+                max={MAXIMUM_ZOOM_PERCENT}
+                step={5}
+                value={framing.zoomPercent}
+                onChange={(event) => update({ ...framing, zoomPercent: Number(event.target.value) })}
+                className="mt-2 h-11 w-full cursor-pointer accent-saffron"
+              />
+              <span className="block text-xs text-faint">Zooms in around the point you tapped.</span>
+            </label>
           </div>
         )}
 

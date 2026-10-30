@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 /** Tailwind's `md` breakpoint: below it, the lighter phone video plays when there is one. */
@@ -10,8 +10,8 @@ type HeroVideoProps = {
   source: string;
   /** A smaller cut for phones. Empty means phones play `source`. */
   mobileSource: string;
-  /** CSS object-position: the part the admin chose to keep in view on narrow screens. */
-  objectPosition: string;
+  /** Position and zoom: the part the admin chose to keep in view on narrow screens. */
+  framingStyle: CSSProperties;
 };
 
 /**
@@ -21,7 +21,7 @@ type HeroVideoProps = {
  * megabytes never compete with them on mobile data.
  * Reduced-motion visitors keep the still poster and download nothing.
  */
-export function HeroVideo({ source, mobileSource, objectPosition }: HeroVideoProps) {
+export function HeroVideo({ source, mobileSource, framingStyle }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // Syncing with the browser's media element, an external system — not data fetching.
@@ -51,7 +51,7 @@ export function HeroVideo({ source, mobileSource, objectPosition }: HeroVideoPro
     <video
       ref={videoRef}
       className="absolute inset-0 size-full object-cover motion-reduce:hidden"
-      style={{ objectPosition }}
+      style={framingStyle}
       autoPlay
       muted
       loop

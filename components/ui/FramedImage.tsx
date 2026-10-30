@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getObjectPosition, parseImageFraming } from "@/lib/image-framing";
+import { getFramingStyle, isZoomed, parseImageFraming } from "@/lib/image-framing";
 import { joinClassNames } from "@/lib/class-names";
 
 type FramedImageProps = {
@@ -16,7 +16,7 @@ type FramedImageProps = {
 
 /**
  * A photo filling its parent (which must be `relative` with a set shape),
- * framed the way the admin chose: cropped around her focus point, or shown
+ * framed the way the admin chose: cropped (and optionally zoomed) around her focus point, or shown
  * whole over a blurred copy of itself. The admin preview uses this too, so
  * what she sees while editing is exactly what visitors see.
  */
@@ -33,7 +33,7 @@ export function FramedImage({ src, alt, sizes, framing, preload = false, classNa
     );
   }
 
-  return (
+  const image = (
     <Image
       src={src}
       alt={alt}
@@ -41,7 +41,10 @@ export function FramedImage({ src, alt, sizes, framing, preload = false, classNa
       sizes={sizes}
       preload={preload}
       className={joinClassNames("object-cover", className)}
-      style={{ objectPosition: getObjectPosition(imageFraming) }}
+      style={getFramingStyle(imageFraming)}
     />
   );
+
+  // A zoomed photo grows past its frame, so it gets its own clipping box.
+  return isZoomed(imageFraming) ? <div className="absolute inset-0 overflow-hidden">{image}</div> : image;
 }

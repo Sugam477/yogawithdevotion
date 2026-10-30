@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { EmphasisText } from "@/components/ui/EmphasisText";
 import { SectionScrollLink } from "@/components/ui/SectionScrollLink";
 import type { NavigationLink } from "@/lib/content/navigation";
-import { getObjectPosition, parseImageFraming } from "@/lib/image-framing";
+import { getFramingStyle, parseImageFraming } from "@/lib/image-framing";
 import type { HeroContent } from "@/lib/validations/content";
 
 type HeroSectionProps = {
@@ -70,7 +70,7 @@ export function HeroSection({ content, bookSessionLink }: HeroSectionProps) {
 }
 
 function HeroBackground({ content }: { content: HeroContent }) {
-  const backgroundPosition = getObjectPosition(parseImageFraming(content.backgroundFraming));
+  const backgroundStyle = getFramingStyle(parseImageFraming(content.backgroundFraming));
   if (!content.videoSource && !content.posterSource) {
     return (
       <div
@@ -83,7 +83,7 @@ function HeroBackground({ content }: { content: HeroContent }) {
   }
 
   return (
-    <div className="absolute inset-0 -z-20">
+    <div className="absolute inset-0 -z-20 overflow-hidden">
       {content.posterSource && (
         <Image
           src={content.posterSource}
@@ -92,14 +92,14 @@ function HeroBackground({ content }: { content: HeroContent }) {
           preload
           sizes="100vw"
           className="object-cover"
-          style={{ objectPosition: backgroundPosition }}
+          style={backgroundStyle}
         />
       )}
       {content.videoSource && (
         <HeroVideo
           source={content.videoSource}
           mobileSource={content.mobileVideoSource}
-          objectPosition={backgroundPosition}
+          framingStyle={backgroundStyle}
         />
       )}
     </div>
