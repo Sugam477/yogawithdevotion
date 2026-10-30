@@ -10,6 +10,7 @@ export default function NotFoundPage() {
   return (
     <main className="flex-1">
       <ErrorState
+        eyebrow="Page not found"
         title="This page doesn't exist"
         description="The link may be old or mistyped. Everything on the site starts from the home page."
       />

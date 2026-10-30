@@ -1,9 +1,10 @@
 "use client";
 
 import { Check, CircleAlert } from "lucide-react";
-import { useEffect, type FormEvent, type ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
 import type { ContentBlockEditor } from "@/components/admin/useContentBlockEditor";
 import { Button } from "@/components/ui/Button";
+import { useLeaveWarning } from "@/lib/use-unsaved-changes";
 
 type ContentEditorFormProps<Value> = {
   editor: ContentBlockEditor<Value>;
@@ -14,15 +15,8 @@ type ContentEditorFormProps<Value> = {
 export function ContentEditorForm<Value>({ editor, children }: ContentEditorFormProps<Value>) {
   const { hasUnsavedChanges, isSaving, saveResult, save } = editor;
 
-  // Closing the tab with unsaved edits asks first, so an accidental swipe doesn't lose work.
-  useEffect(() => {
-    if (!hasUnsavedChanges) return;
-    function handleBeforeUnload(event: BeforeUnloadEvent) {
-      event.preventDefault();
-    }
-    window.addEventListener("beforeunload", handleBeforeUnload);
-    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
-  }, [hasUnsavedChanges]);
+  // Leaving with unsaved edits asks first, so an accidental tap or swipe doesn't lose work.
+  useLeaveWarning(hasUnsavedChanges);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

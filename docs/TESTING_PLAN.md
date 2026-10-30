@@ -117,6 +117,40 @@ Phase 6, after deploy — repeat every P0 from T2 and T5 against the real domain
 
 ---
 
+## Automated audit — run this after every change
+
+`scripts/qa/audit.mjs` runs 84 checks from `TEST_CASES.md` in about a minute:
+access control, IDOR, payments and webhooks, sign-in protection, open redirects,
+XSS, uploads, CSV export, SEO tags and security headers. Each line names its test
+ID. It works on its own database (`yogawithdevotion_qa`), so your development
+data is never touched.
+
+```bash
+# Terminal 1 — fresh test data, a production build, the app on port 3100
+source scripts/qa/env.sh
+npm run qa:seed
+npm run build && npx next start -p 3100
+
+# Terminal 2 — the audit
+source scripts/qa/env.sh
+npm run qa:audit
+```
+
+- **All PASS** → tick those IDs in `TEST_CASES.md` with the date.
+- **Any FAIL** → it exits with code 1 and lists the failed IDs. Log them under
+  *Bugs found*, fix them, then run the audit again.
+- **Run it again:** `npm run qa:seed`, restart the app (it caches the old data),
+  then audit. The audit refuses to run on data a previous run already used.
+- **Afterwards:** run `npm run build` again before using `npm start` normally.
+  The QA build has test settings baked in.
+- **Add a check** to `audit.mjs` whenever you add a feature or fix a bug, so it
+  can never quietly come back.
+
+What it can't do (still by hand, in a browser): the Razorpay popup, the 390px and
+dark-mode look, real phones, Lighthouse, screen readers, and production.
+
+---
+
 ## When to re-test
 
 | After you change… | Re-run |
@@ -127,7 +161,8 @@ Phase 6, after deploy — repeat every P0 from T2 and T5 against the real domain
 | Upload or storage code | T4 media/PDF rows + PT-024 |
 | `next.config.ts` headers or image settings | PT-049, PT-050, PT-056 |
 | Dependencies upgraded | `npm audit` (PT-057) + T1 smoke |
-| Before every production deploy | All **P0** rows |
+| Any code change | `npm run qa:audit` (above) |
+| Before every production deploy | `npm run qa:audit` + all **P0** rows |
 
 ---
 

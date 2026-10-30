@@ -215,7 +215,8 @@ export default async function AdminHomePage() {
           {adminPageGroups.map((group) => {
             const GroupIcon = group.icon;
             return (
-              <Card key={group.title} className="p-0">
+              // min-w-0: a grid item otherwise grows to fit its truncated lines, wider than a phone.
+              <Card key={group.title} className="min-w-0 p-0">
                 <div className="flex items-start gap-4 p-5">
                   <span className="grid size-11 shrink-0 place-items-center rounded-full bg-saffron-soft text-saffron-ink">
                     <GroupIcon size={20} aria-hidden />
