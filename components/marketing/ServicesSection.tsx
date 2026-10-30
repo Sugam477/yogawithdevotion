@@ -27,8 +27,10 @@ export function ServicesSection({ services, enquiryLink }: ServicesSectionProps)
           description="Begin wherever feels right. Each path leads back to the same steady, attentive practice."
         />
 
-        {/* A swipeable row on phones — four stacked cards were a long scroll — and a grid from tablet up. */}
-        <ul className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+        {/* A swipeable row on phones — four stacked cards were a long scroll — and a grid from tablet up.
+            `relative` keeps the cards' hidden screen-reader labels inside the row; without it they
+            escaped the scroll box and made the whole page scroll sideways on phones. */}
+        <ul className="relative -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
           {services.map((service) => (
             <li key={service.slug} id={service.slug} className="flex w-[82%] shrink-0 snap-start sm:w-auto">
               <ServiceCard service={service} enquiryHref={enquiryLink.href} />
