@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { PageLoading } from "@/components/ui/loading/PageLoading";
 import { SignedInHeader } from "@/components/ui/SignedInHeader";
+import { MAIN_CONTENT_ID } from "@/components/ui/SkipLink";
 import { requireAdminOrRedirect, STUDENT_HOME_PATH } from "@/lib/entitlements";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default function AdminLayout({ children }: LayoutProps<"/">) {
           Student view
         </Link>
       </SignedInHeader>
-      <main className="flex-1">
+      <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1 outline-none">
         <Suspense fallback={<PageLoading />}>
           <AdminOnly>{children}</AdminOnly>
         </Suspense>

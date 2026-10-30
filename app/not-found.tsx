@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { MAIN_CONTENT_ID } from "@/components/ui/SkipLink";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NotFoundPage() {
   return (
-    <main className="flex-1">
+    <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1 outline-none">
       <ErrorState
         eyebrow="Page not found"
         title="This page doesn't exist"

@@ -244,6 +244,21 @@ check("QA-048", "robots.txt keeps private areas out of search", ["/admin", "/my-
 check("QA-036", "Draft course is not public", (await request("/courses/qa-draft")).isNotFound);
 check("QA-046", "Unknown address answers 404", (await request("/this-page-does-not-exist")).status === 404);
 
+const notFoundPage = (await request("/this-page-does-not-exist")).text;
+check("QA-046", "The 404 page says \"Page not found\"", notFoundPage.includes("Page not found"));
+
+for (const pagePath of ["/", "/about", "/courses/qa-course-a", "/sign-in"]) {
+  const { text } = await request(pagePath);
+  const headingLevels = [...text.matchAll(/<h([1-6])[\s>]/g)].map((match) => Number(match[1]));
+  const skippedLevel = headingLevels.find((level, index) => index > 0 && level > Math.max(...headingLevels.slice(0, index)) + 1);
+  check("QA-098", `${pagePath} never skips a heading level`, skippedLevel === undefined, `h${skippedLevel} too early`);
+  const skipLinkAt = text.indexOf('href="#main-content"');
+  check("QA-097", `${pagePath} starts with a "Skip to content" link`, skipLinkAt !== -1 && skipLinkAt < text.indexOf("<header") && text.includes('id="main-content"'));
+}
+
+// The seed saves no contact details, so the footer has nothing to connect to.
+check("QA-045", "Footer hides \"Connect\" while there are no contact details", !(await request("/about")).text.includes(">Connect</p>"));
+
 // ── T4 Admin panel ──────────────────────────────────────────────────────────
 
 const deleteBoughtCourse = await callAction("admin", "deleteCourseAction", "/admin/courses", ["cqacoursea00"]);
