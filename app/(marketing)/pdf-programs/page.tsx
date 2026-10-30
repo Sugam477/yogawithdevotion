@@ -45,6 +45,7 @@ export default async function PdfProgramsPage({ searchParams }: PageProps<"/pdf-
       <Container>
         <BackLink href="/" label="Home" className="mb-8" />
         <SectionHeading
+          headingLevel="h1"
           eyebrow="PDF programs"
           title={
             <>

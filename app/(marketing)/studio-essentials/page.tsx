@@ -41,6 +41,7 @@ export default async function StudioEssentialsPage() {
       <Container>
         <BackLink href="/" label="Home" className="mb-8" />
         <SectionHeading
+          headingLevel="h1"
           eyebrow="Studio essentials"
           title={
             <>

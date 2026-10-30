@@ -47,6 +47,7 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
       <Container>
         <BackLink href="/" label="Home" className="mb-8" />
         <SectionHeading
+          headingLevel="h1"
           eyebrow="Video courses"
           title={
             <>
