@@ -30,10 +30,10 @@ export function WorkshopsSection({ content, enquiryLink }: WorkshopsSectionProps
                 framing={content.photoFraming}
               />
             </div>
-            {/* Darkens the side the text sits on, so it stays readable on any photo. */}
+            {/* Darkens the photo under the text, heaviest behind the headline, so it reads on any photo. */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-t from-cinema via-cinema/30 via-40% to-transparent lg:bg-linear-to-r lg:from-cinema/95 lg:from-25% lg:via-cinema/60 lg:via-55% lg:to-cinema/5"
+              className="absolute inset-0 bg-linear-to-t from-cinema via-cinema/30 via-40% to-transparent lg:bg-linear-to-r lg:from-cinema/95 lg:from-30% lg:via-cinema/70 lg:to-cinema/55"
             />
           </div>
         ) : (
@@ -66,18 +66,11 @@ export function WorkshopsSection({ content, enquiryLink }: WorkshopsSectionProps
           </div>
 
           {content.formats.length > 0 && (
-            <div
-              className={joinClassNames(
-                // A frosted panel keeps the list readable over a photo; without one, a simple divider is enough.
-                hasPhoto
-                  ? "rounded-2xl border border-on-cinema/15 bg-cinema/50 p-6 backdrop-blur-md md:p-8"
-                  : "border-t border-cinema-line pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0",
-              )}
-            >
+            <div className="border-t border-cinema-line pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
               <p className="text-sm font-semibold text-on-cinema-2">Perfect for</p>
               <ul className="mt-4 space-y-4">
                 {content.formats.map((format) => (
-                  <li key={format} className="flex items-center gap-3 text-on-cinema">
+                  <li key={format} className="flex items-center gap-3 text-on-cinema text-shadow-sm text-shadow-cinema">
                     <span className="grid size-7 shrink-0 place-items-center rounded-full bg-saffron/15 text-saffron">
                       <Check size={15} aria-hidden />
                     </span>

@@ -3,8 +3,8 @@
 How to test YogaWithDevotion before launch: manual QA (positive and negative
 cases) plus a penetration test of the parts that protect paid content and money.
 
-- **Tracker:** Google Sheet "YogaWithDevotion – QA & Pentest Test Cases"
-  (161 cases). A copy is in `docs/testing/test-cases.csv`.
+- **Tracker:** [`docs/testing/TEST_CASES.md`](testing/TEST_CASES.md) — all 161 cases
+  as a checklist, plus a "Bugs found" table.
 - **IDs:** `QA-###` = functional QA, `PT-###` = penetration test.
 - **Priority:** **P0** = blocker, must pass before launch · **P1** = must fix before launch · **P2** = fix when possible.
 - **Status values:** `Not run` · `Pass` · `Fail` · `Blocked` (feature or account not ready yet) · `Retest`.
@@ -13,13 +13,14 @@ cases) plus a penetration test of the parts that protect paid content and money.
 
 ## How to work through it
 
-1. Filter the sheet by **Phase**, then by **Priority** (P0 first).
-2. For each row: run the steps, write what happened in **Actual Result**, set
-   **Status**, your name in **Tested By**, today's date in **Tested On**.
-3. On a **Fail**: note the bug in **Bug / Notes** (short description, or a
-   GitHub issue link), fix it, then set the row to **Retest** and run it again.
-4. A phase is **done** when every P0 and P1 row in it is `Pass` (or `Blocked`
-   with a reason). P2 failures can carry over as known issues.
+1. Open `TEST_CASES.md`, start at the phase you're on, P0 cases first.
+2. For each case: run the steps, compare with **Expected**, fill **Result:**.
+   Pass → tick the box `- [x]`.
+3. On a **Fail**: write `FAIL — what happened` in **Result:**, add a row to the
+   **Bugs found** table at the bottom, fix it, then write `Retest` and run it again.
+4. A phase is **done** when every P0 and P1 case in it is ticked (or `Blocked`
+   with a reason). P2 failures can carry over as known issues. Update the
+   **Passed** column in the Summary table as you go.
 5. Do **not** tick anything in `ROADMAP.md` because of a test here unless it
    also meets the roadmap's "verified" rule.
 
@@ -103,7 +104,7 @@ Suggested order:
 2. Secrets in bundle: `grep -r "RAZORPAY_KEY_SECRET\|DATABASE_URL\|AUTH_SECRET" .next/static` (PT-052)
 3. Headers: `curl -I http://localhost:3000/` (PT-049)
 4. Rate limits with a small script or Burp Intruder (PT-038…042)
-5. Injection, XSS, open redirect payloads from the sheet (PT-043…045)
+5. Injection, XSS, open redirect payloads from the test cases (PT-043…045)
 6. OWASP ZAP baseline scan (PT-058):
    `docker run --network host -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:3000`
 
@@ -132,7 +133,7 @@ Phase 6, after deploy — repeat every P0 from T2 and T5 against the real domain
 
 ## Later: automate the boring parts (optional, recommended)
 
-Manual first is right for now — it finds the real problems. Once the sheet is
+Manual first is right for now — it finds the real problems. Once the checklist is
 green, turn the P0 rows into automated tests so they never silently break:
 
 1. **Playwright** (end-to-end): sign-in, access control matrix (T2), buy flow
