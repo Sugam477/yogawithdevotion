@@ -15,6 +15,12 @@ const environmentSchema = z
     AUTH_SECRET: z.string().min(32, "Generate one with: openssl rand -base64 32"),
     AUTH_GOOGLE_ID: z.string().min(1).optional(),
     AUTH_GOOGLE_SECRET: z.string().min(1).optional(),
+    // QA only (scripts/qa): sends "Continue with Google" to a stand-in Google on
+    // this machine. Never set it anywhere else; only localhost addresses are accepted.
+    AUTH_GOOGLE_ISSUER: z
+      .url()
+      .refine((url) => ["localhost", "127.0.0.1"].includes(new URL(url).hostname), "Only a localhost stand-in is allowed.")
+      .optional(),
     NEXT_PUBLIC_SITE_URL: z.url(),
 
     // Phase 3

@@ -17,3 +17,9 @@ export CAL_WEBHOOK_SECRET="qa_cal_webhook_secret_1234567"
 export CAL_API_KEY=""
 export RESEND_API_KEY=""
 export EMAIL_FROM=""
+
+# "Continue with Google" talks to a stand-in Google that the audit starts
+# (scripts/qa/mock-google.mjs), never to the real one. Not real keys.
+export AUTH_GOOGLE_ID="qa-client.apps.googleusercontent.com"
+export AUTH_GOOGLE_SECRET="qa-google-secret"
+export AUTH_GOOGLE_ISSUER="http://127.0.0.1:3201"

@@ -55,6 +55,8 @@ if (isGoogleSignInEnabled) {
       // Always show Google's account chooser, so a browser already signed in to
       // Google (often the teacher's own) is never used without asking.
       authorization: { params: { prompt: "select_account" } },
+      // Unset everywhere but the QA audit, which signs in through a stand-in Google.
+      ...(env.AUTH_GOOGLE_ISSUER && { issuer: env.AUTH_GOOGLE_ISSUER }),
     }),
   );
 }

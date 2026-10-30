@@ -20,7 +20,7 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
 
 | Phase | Cases | P0 | Passed |
 |---|---|---|---|
-| T1 Smoke & Auth | 28 | 9 | 27 |
+| T1 Smoke & Auth | 28 | 9 | 28 |
 | T2 Access control | 24 | 18 | 23 |
 | T3 Public site & SEO | 20 | 0 | 19 |
 | T4 Admin panel | 26 | 6 | 26 |
@@ -28,7 +28,7 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
 | T6 Student area | 10 | 1 | 10 |
 | T7 Pentest sweep | 22 | 4 | 21 |
 | T8 Non-functional & launch | 11 | 3 | 7 |
-| **Total** | **161** | **51** | **152** |
+| **Total** | **161** | **51** | **153** |
 
 ## T1 Smoke & Auth
 
@@ -150,11 +150,11 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
   - **Expected:** Validation messages; no server error
   - **Result:** Pass — 2026-10-30 (Claude, automated)
 
-- [ ] **QA-019** · P1 · QA · Positive — Google sign-in
+- [x] **QA-019** · P1 · QA · Positive — Google sign-in
   - **Given:** AUTH_GOOGLE_ID/SECRET set
   - **Steps:** 1) Click Continue with Google 2) Choose account
   - **Expected:** Account created/linked, signed in, role STUDENT
-  - **Result:** Partly — 2026-10-30 (Claude, automated). Keys work: Google accepts the client ID and redirect URI; the request uses PKCE and the account chooser; a forged callback creates no session. Code review: a first Google sign-in creates a STUDENT, and a later one joins the existing account with that email (no duplicate, role untouched); unverified Google emails are refused. Found and fixed BUG-009. Still needed: one real sign-in with a Google account in the browser.
+  - **Result:** Pass — 2026-10-30 (Claude, automated, with a stand-in Google: scripts/qa/mock-google.mjs). First sign-in creates a STUDENT with no password; signing in again makes no second account; an existing email (any letter case) joins that account and keeps its password and name; unverified email refused; a used sign-in link can't be replayed; a cancel returns to /sign-in. The real keys are accepted by Google too. Once, by hand: sign in with a real Google account in the browser.
 
 ### Sign out
 

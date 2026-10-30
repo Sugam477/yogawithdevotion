@@ -6,6 +6,7 @@ import { createHmac } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import pg from "pg";
+import { startMockGoogle } from "./mock-google.mjs";
 
 const { QA_BASE_URL, DATABASE_URL, RAZORPAY_WEBHOOK_SECRET, CAL_WEBHOOK_SECRET } = process.env;
 if (!QA_BASE_URL || !DATABASE_URL?.includes("_qa") || !RAZORPAY_WEBHOOK_SECRET || !CAL_WEBHOOK_SECRET) {
@@ -14,6 +15,12 @@ if (!QA_BASE_URL || !DATABASE_URL?.includes("_qa") || !RAZORPAY_WEBHOOK_SECRET |
 }
 
 const QA_PASSWORD = "QaPass@1234";
+const { AUTH_GOOGLE_ID, AUTH_GOOGLE_SECRET, AUTH_GOOGLE_ISSUER } = process.env;
+if (!AUTH_GOOGLE_ISSUER) {
+  console.error("AUTH_GOOGLE_ISSUER is missing: source the current scripts/qa/env.sh, then rebuild and restart the app.");
+  process.exit(1);
+}
+const mockGoogle = await startMockGoogle({ issuerUrl: AUTH_GOOGLE_ISSUER, clientId: AUTH_GOOGLE_ID, clientSecret: AUTH_GOOGLE_SECRET });
 const db = new pg.Client({ connectionString: DATABASE_URL });
 await db.connect();
 const queryValue = async (text, values) => (await db.query(text, values)).rows[0]?.value;
@@ -170,25 +177,67 @@ check(
   wrongPassword.text.includes(signInError) && unknownEmail.text.includes(signInError),
 );
 
-// Only when Google keys are in .env.local; without them there is no Google button to test.
-const providers = JSON.parse((await request("/api/auth/providers")).text);
-if (providers.google) {
-  const { csrfToken } = JSON.parse((await request("/api/auth/csrf")).text);
-  const googleStart = await request("/api/auth/signin/google", {
+// "Continue with Google", end to end, against the stand-in Google (scripts/qa/mock-google.mjs).
+async function signInWithGoogle(as, identity) {
+  jars[as] = new Map();
+  mockGoogle.signInAs(identity);
+  const { csrfToken } = JSON.parse((await request("/api/auth/csrf", { as })).text);
+  const start = await request("/api/auth/signin/google", {
+    as,
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ csrfToken, callbackUrl: `${QA_BASE_URL}/my-practice` }),
   });
-  const googleUrl = new URL(googleStart.location ?? "http://invalid");
-  check(
-    "QA-019",
-    "Google sign-in asks Google with PKCE and the account chooser",
-    googleUrl.hostname === "accounts.google.com" && googleUrl.searchParams.get("code_challenge_method") === "S256" && googleUrl.searchParams.get("prompt") === "select_account",
-  );
-  const cancelledAtGoogle = await request("/api/auth/callback/google?error=access_denied");
-  check("QA-019", "A cancelled Google sign-in returns to our sign-in page", cancelledAtGoogle.location?.includes("/sign-in?error=") ?? false, `went to ${cancelledAtGoogle.location}`);
-  jars.visitor = new Map();
+  const approval = await fetch(start.location, { redirect: "manual" });
+  const callbackUrl = new URL(approval.headers.get("location"));
+  const finish = await request(callbackUrl.pathname + callbackUrl.search, { as });
+  return { authorizeUrl: new URL(start.location), callbackPath: callbackUrl.pathname + callbackUrl.search, landedOn: finish.location ?? "" };
 }
+
+const countUsersWithEmail = (email) => queryValue("SELECT count(*)::int AS value FROM users WHERE lower(email) = lower($1)", [email]);
+
+const newGoogleUser = await signInWithGoogle("visitor", { email: "new.google@qa.test", name: "New Google", isEmailVerified: true });
+check(
+  "QA-019",
+  "Google sign-in asks with PKCE and the account chooser",
+  newGoogleUser.authorizeUrl.searchParams.get("code_challenge_method") === "S256" && newGoogleUser.authorizeUrl.searchParams.get("prompt") === "select_account",
+);
+const newGoogleRole = await queryValue("SELECT role::text || '/' || (password_hash IS NULL)::text AS value FROM users WHERE email = 'new.google@qa.test'");
+const newGooglePractice = await request("/my-practice", { as: "visitor" });
+check(
+  "QA-019",
+  "First Google sign-in creates a student account and signs in",
+  newGoogleUser.landedOn.endsWith("/my-practice") && newGoogleRole === "STUDENT/true" && newGooglePractice.redirectedTo === null,
+  `landed on ${newGoogleUser.landedOn}, account ${newGoogleRole}`,
+);
+await signInWithGoogle("visitor", { email: "new.google@qa.test", name: "New Google", isEmailVerified: true });
+check("QA-019", "Signing in with Google again doesn't make a second account", (await countUsersWithEmail("new.google@qa.test")) === 1);
+
+await signInWithGoogle("visitor", { email: "StudentA@QA.test", name: "Someone Else", isEmailVerified: true });
+const existingPractice = await request("/my-practice", { as: "visitor" });
+const existingPasswordKept = await queryValue("SELECT (password_hash IS NOT NULL AND name = 'QA Student A')::text AS value FROM users WHERE id = 'cqastudenta00'");
+check(
+  "QA-019",
+  "Google with an existing email joins that account (no duplicate, password and name kept)",
+  existingPractice.text.includes("QA Student A") && (await countUsersWithEmail("studenta@qa.test")) === 1 && existingPasswordKept === "true",
+);
+
+const unverified = await signInWithGoogle("visitor", { email: "unverified@qa.test", name: "Unverified", isEmailVerified: false });
+check(
+  "QA-019",
+  "An unverified Google email is refused",
+  unverified.landedOn.includes("/sign-in?error=AccessDenied") && (await countUsersWithEmail("unverified@qa.test")) === 0,
+  `went to ${unverified.landedOn}`,
+);
+
+const replayed = await signInWithGoogle("visitor", { email: "replay@qa.test", name: "Replay", isEmailVerified: true });
+jars.visitor = new Map();
+const replayAttempt = await request(replayed.callbackPath, { as: "visitor" });
+check("QA-019", "A used Google sign-in link can't be replayed", (replayAttempt.location ?? "").includes("/sign-in?error="), `went to ${replayAttempt.location}`);
+
+const cancelledAtGoogle = await request("/api/auth/callback/google?error=access_denied");
+check("QA-019", "A cancelled Google sign-in returns to our sign-in page", cancelledAtGoogle.location?.includes("/sign-in?error=") ?? false, `went to ${cancelledAtGoogle.location}`);
+jars.visitor = new Map();
 
 // ── T2 Access control ───────────────────────────────────────────────────────
 
@@ -410,6 +459,7 @@ check("PT-052", "No secrets in the browser bundle", leakedFiles.length === 0, le
 // ── Summary ─────────────────────────────────────────────────────────────────
 
 await db.end();
+await mockGoogle.close();
 const failures = results.filter((result) => !result.isPassed);
 console.log(`\n${results.length - failures.length} passed, ${failures.length} failed.`);
 if (failures.length > 0) {
