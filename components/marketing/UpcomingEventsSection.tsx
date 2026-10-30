@@ -1,6 +1,6 @@
 import { ArrowRight, CalendarDays, MapPin, MonitorPlay } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { FramedImage } from "@/components/ui/FramedImage";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { CardRow, isCarouselRow, isPartialRow } from "@/components/ui/CardRow";
@@ -23,6 +23,7 @@ export type UpcomingEventCard = {
   priceLabel: string | null;
   registrationUrl: string | null;
   imageUrl: string | null;
+  imageFraming: string | null;
 };
 
 function formatEventPrice(event: UpcomingEvent): string | null {
@@ -45,6 +46,7 @@ export function toUpcomingEventCard(event: UpcomingEvent): UpcomingEventCard {
     priceLabel: formatEventPrice(event),
     registrationUrl: event.registrationUrl,
     imageUrl: event.imageUrl,
+    imageFraming: event.imageFraming,
   };
 }
 
@@ -96,13 +98,12 @@ function EventCard({ event, enquiryHref }: { event: UpcomingEventCard; enquiryHr
   return (
     <Card className="flex h-full w-full flex-col overflow-hidden p-0 hover-lift">
       {event.imageUrl && (
-        <div className="relative aspect-video bg-sand">
-          <Image
+        <div className="relative aspect-[4/3] bg-sand">
+          <FramedImage
             src={event.imageUrl}
             alt=""
-            fill
             sizes="(min-width: 1280px) 440px, (min-width: 768px) 50vw, 100vw"
-            className="object-cover"
+            framing={event.imageFraming}
           />
         </div>
       )}

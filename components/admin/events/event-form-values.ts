@@ -15,6 +15,7 @@ type StoredEvent = {
   priceInCents: number | null;
   registrationUrl: string | null;
   imageUrl: string | null;
+  imageFraming: string | null;
 };
 
 export const emptyEventFormValues: EventFormValues = {
@@ -29,6 +30,7 @@ export const emptyEventFormValues: EventFormValues = {
   priceUsd: "",
   registrationUrl: "",
   imageUrl: "",
+  imageFraming: "",
 };
 
 /** Stored UTC times, paise and cents back into what the admin edits. */
@@ -45,5 +47,6 @@ export function toEventFormValues(event: StoredEvent): EventFormValues {
     priceUsd: event.priceInCents === null ? "" : formatMinorUnitsForInput(event.priceInCents),
     registrationUrl: event.registrationUrl ?? "",
     imageUrl: event.imageUrl ?? "",
+    imageFraming: event.imageFraming ?? "",
   };
 }

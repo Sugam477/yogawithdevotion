@@ -38,6 +38,7 @@ const EVENT_FIELD_NAMES = [
   "priceUsd",
   "registrationUrl",
   "imageUrl",
+  "imageFraming",
 ] as const;
 
 function expireEventCaches() {

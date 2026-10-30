@@ -28,6 +28,7 @@ export const defaultHeroContent: HeroContent = {
   mobileVideoSource: "",
   posterSource: "",
   posterAlternativeText: "",
+  backgroundFraming: "",
 };
 
 export const defaultServicesContent: ServicesContent = {
@@ -77,6 +78,7 @@ export const defaultAboutContent: AboutContent = {
   ],
   photoSource: "",
   photoAlternativeText: "",
+  photoFraming: "",
 };
 
 export const defaultApproachContent: ApproachContent = {

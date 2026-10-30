@@ -56,6 +56,11 @@ export function AboutContentForm({ initialValue, isUploadEnabled }: AboutContent
           hint="A vertical photo works best. JPG, PNG or WebP, under 10 MB."
           value={value.photoSource}
           onChange={(photoSource) => updateValue({ photoSource })}
+          framing={{
+            value: value.photoFraming,
+            onChange: (photoFraming) => updateValue({ photoFraming }),
+            previews: [{ label: "About section", aspectClassName: "aspect-[4/5]" }],
+          }}
           isUploadEnabled={isUploadEnabled}
           errorMessages={getErrors("photoSource")}
         />

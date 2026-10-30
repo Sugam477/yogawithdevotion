@@ -21,7 +21,7 @@ export function AboutSection({ content, variant = "teaser" }: AboutSectionProps)
   const Heading = isPage ? "h1" : "h2";
   const paragraphs = isPage ? content.biography : content.biography.slice(0, 1);
   const photo = content.photoSource
-    ? { src: content.photoSource, alt: content.photoAlternativeText }
+    ? { src: content.photoSource, alt: content.photoAlternativeText, framing: content.photoFraming }
     : undefined;
 
   return (

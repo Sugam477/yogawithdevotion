@@ -34,6 +34,7 @@ function toCardData(course: PublicCourseSummary): CourseCardData {
     lengthLabel: formatCourseLength(course.lessonCount, course.totalDurationSeconds),
     ...formatProductPriceLabels(course),
     thumbnailUrl: course.thumbnailUrl,
+    thumbnailFraming: course.thumbnailFraming,
   };
 }
 

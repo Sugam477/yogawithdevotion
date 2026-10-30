@@ -52,6 +52,7 @@ export type CourseMinAggregateOutputType = {
   compareAtInPaise: number | null
   compareAtInCents: number | null
   thumbnailUrl: string | null
+  thumbnailFraming: string | null
   status: $Enums.CourseStatus | null
   sortOrder: number | null
   createdAt: Date | null
@@ -68,6 +69,7 @@ export type CourseMaxAggregateOutputType = {
   compareAtInPaise: number | null
   compareAtInCents: number | null
   thumbnailUrl: string | null
+  thumbnailFraming: string | null
   status: $Enums.CourseStatus | null
   sortOrder: number | null
   createdAt: Date | null
@@ -84,6 +86,7 @@ export type CourseCountAggregateOutputType = {
   compareAtInPaise: number
   compareAtInCents: number
   thumbnailUrl: number
+  thumbnailFraming: number
   status: number
   sortOrder: number
   createdAt: number
@@ -118,6 +121,7 @@ export type CourseMinAggregateInputType = {
   compareAtInPaise?: true
   compareAtInCents?: true
   thumbnailUrl?: true
+  thumbnailFraming?: true
   status?: true
   sortOrder?: true
   createdAt?: true
@@ -134,6 +138,7 @@ export type CourseMaxAggregateInputType = {
   compareAtInPaise?: true
   compareAtInCents?: true
   thumbnailUrl?: true
+  thumbnailFraming?: true
   status?: true
   sortOrder?: true
   createdAt?: true
@@ -150,6 +155,7 @@ export type CourseCountAggregateInputType = {
   compareAtInPaise?: true
   compareAtInCents?: true
   thumbnailUrl?: true
+  thumbnailFraming?: true
   status?: true
   sortOrder?: true
   createdAt?: true
@@ -253,6 +259,7 @@ export type CourseGroupByOutputType = {
   compareAtInPaise: number | null
   compareAtInCents: number | null
   thumbnailUrl: string | null
+  thumbnailFraming: string | null
   status: $Enums.CourseStatus
   sortOrder: number
   createdAt: Date
@@ -292,6 +299,7 @@ export type CourseWhereInput = {
   compareAtInPaise?: Prisma.IntNullableFilter<"Course"> | number | null
   compareAtInCents?: Prisma.IntNullableFilter<"Course"> | number | null
   thumbnailUrl?: Prisma.StringNullableFilter<"Course"> | string | null
+  thumbnailFraming?: Prisma.StringNullableFilter<"Course"> | string | null
   status?: Prisma.EnumCourseStatusFilter<"Course"> | $Enums.CourseStatus
   sortOrder?: Prisma.IntFilter<"Course"> | number
   createdAt?: Prisma.DateTimeFilter<"Course"> | Date | string
@@ -311,6 +319,7 @@ export type CourseOrderByWithRelationInput = {
   compareAtInPaise?: Prisma.SortOrderInput | Prisma.SortOrder
   compareAtInCents?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  thumbnailFraming?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -333,6 +342,7 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<{
   compareAtInPaise?: Prisma.IntNullableFilter<"Course"> | number | null
   compareAtInCents?: Prisma.IntNullableFilter<"Course"> | number | null
   thumbnailUrl?: Prisma.StringNullableFilter<"Course"> | string | null
+  thumbnailFraming?: Prisma.StringNullableFilter<"Course"> | string | null
   status?: Prisma.EnumCourseStatusFilter<"Course"> | $Enums.CourseStatus
   sortOrder?: Prisma.IntFilter<"Course"> | number
   createdAt?: Prisma.DateTimeFilter<"Course"> | Date | string
@@ -352,6 +362,7 @@ export type CourseOrderByWithAggregationInput = {
   compareAtInPaise?: Prisma.SortOrderInput | Prisma.SortOrder
   compareAtInCents?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  thumbnailFraming?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -376,6 +387,7 @@ export type CourseScalarWhereWithAggregatesInput = {
   compareAtInPaise?: Prisma.IntNullableWithAggregatesFilter<"Course"> | number | null
   compareAtInCents?: Prisma.IntNullableWithAggregatesFilter<"Course"> | number | null
   thumbnailUrl?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
+  thumbnailFraming?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
   status?: Prisma.EnumCourseStatusWithAggregatesFilter<"Course"> | $Enums.CourseStatus
   sortOrder?: Prisma.IntWithAggregatesFilter<"Course"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Course"> | Date | string
@@ -392,6 +404,7 @@ export type CourseCreateInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   thumbnailUrl?: string | null
+  thumbnailFraming?: string | null
   status?: $Enums.CourseStatus
   sortOrder?: number
   createdAt?: Date | string
@@ -411,6 +424,7 @@ export type CourseUncheckedCreateInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   thumbnailUrl?: string | null
+  thumbnailFraming?: string | null
   status?: $Enums.CourseStatus
   sortOrder?: number
   createdAt?: Date | string
@@ -430,6 +444,7 @@ export type CourseUpdateInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -449,6 +464,7 @@ export type CourseUncheckedUpdateInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -468,6 +484,7 @@ export type CourseCreateManyInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   thumbnailUrl?: string | null
+  thumbnailFraming?: string | null
   status?: $Enums.CourseStatus
   sortOrder?: number
   createdAt?: Date | string
@@ -484,6 +501,7 @@ export type CourseUpdateManyMutationInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -500,6 +518,7 @@ export type CourseUncheckedUpdateManyInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -516,6 +535,7 @@ export type CourseCountOrderByAggregateInput = {
   compareAtInPaise?: Prisma.SortOrder
   compareAtInCents?: Prisma.SortOrder
   thumbnailUrl?: Prisma.SortOrder
+  thumbnailFraming?: Prisma.SortOrder
   status?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -540,6 +560,7 @@ export type CourseMaxOrderByAggregateInput = {
   compareAtInPaise?: Prisma.SortOrder
   compareAtInCents?: Prisma.SortOrder
   thumbnailUrl?: Prisma.SortOrder
+  thumbnailFraming?: Prisma.SortOrder
   status?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -556,6 +577,7 @@ export type CourseMinOrderByAggregateInput = {
   compareAtInPaise?: Prisma.SortOrder
   compareAtInCents?: Prisma.SortOrder
   thumbnailUrl?: Prisma.SortOrder
+  thumbnailFraming?: Prisma.SortOrder
   status?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -656,6 +678,7 @@ export type CourseCreateWithoutLessonsInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   thumbnailUrl?: string | null
+  thumbnailFraming?: string | null
   status?: $Enums.CourseStatus
   sortOrder?: number
   createdAt?: Date | string
@@ -674,6 +697,7 @@ export type CourseUncheckedCreateWithoutLessonsInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   thumbnailUrl?: string | null
+  thumbnailFraming?: string | null
   status?: $Enums.CourseStatus
   sortOrder?: number
   createdAt?: Date | string
@@ -708,6 +732,7 @@ export type CourseUpdateWithoutLessonsInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -726,6 +751,7 @@ export type CourseUncheckedUpdateWithoutLessonsInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -744,6 +770,7 @@ export type CourseCreateWithoutPurchasesInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   thumbnailUrl?: string | null
+  thumbnailFraming?: string | null
   status?: $Enums.CourseStatus
   sortOrder?: number
   createdAt?: Date | string
@@ -762,6 +789,7 @@ export type CourseUncheckedCreateWithoutPurchasesInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   thumbnailUrl?: string | null
+  thumbnailFraming?: string | null
   status?: $Enums.CourseStatus
   sortOrder?: number
   createdAt?: Date | string
@@ -796,6 +824,7 @@ export type CourseUpdateWithoutPurchasesInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -814,6 +843,7 @@ export type CourseUncheckedUpdateWithoutPurchasesInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -832,6 +862,7 @@ export type CourseCreateWithoutCheckoutOrdersInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   thumbnailUrl?: string | null
+  thumbnailFraming?: string | null
   status?: $Enums.CourseStatus
   sortOrder?: number
   createdAt?: Date | string
@@ -850,6 +881,7 @@ export type CourseUncheckedCreateWithoutCheckoutOrdersInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   thumbnailUrl?: string | null
+  thumbnailFraming?: string | null
   status?: $Enums.CourseStatus
   sortOrder?: number
   createdAt?: Date | string
@@ -884,6 +916,7 @@ export type CourseUpdateWithoutCheckoutOrdersInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -902,6 +935,7 @@ export type CourseUncheckedUpdateWithoutCheckoutOrdersInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -969,6 +1003,7 @@ export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   compareAtInPaise?: boolean
   compareAtInCents?: boolean
   thumbnailUrl?: boolean
+  thumbnailFraming?: boolean
   status?: boolean
   sortOrder?: boolean
   createdAt?: boolean
@@ -989,6 +1024,7 @@ export type CourseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   compareAtInPaise?: boolean
   compareAtInCents?: boolean
   thumbnailUrl?: boolean
+  thumbnailFraming?: boolean
   status?: boolean
   sortOrder?: boolean
   createdAt?: boolean
@@ -1005,6 +1041,7 @@ export type CourseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   compareAtInPaise?: boolean
   compareAtInCents?: boolean
   thumbnailUrl?: boolean
+  thumbnailFraming?: boolean
   status?: boolean
   sortOrder?: boolean
   createdAt?: boolean
@@ -1021,13 +1058,14 @@ export type CourseSelectScalar = {
   compareAtInPaise?: boolean
   compareAtInCents?: boolean
   thumbnailUrl?: boolean
+  thumbnailFraming?: boolean
   status?: boolean
   sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CourseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "priceInPaise" | "priceInCents" | "compareAtInPaise" | "compareAtInCents" | "thumbnailUrl" | "status" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["course"]>
+export type CourseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "priceInPaise" | "priceInCents" | "compareAtInPaise" | "compareAtInCents" | "thumbnailUrl" | "thumbnailFraming" | "status" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["course"]>
 export type CourseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lessons?: boolean | Prisma.Course$lessonsArgs<ExtArgs>
   purchases?: boolean | Prisma.Course$purchasesArgs<ExtArgs>
@@ -1054,6 +1092,7 @@ export type $CoursePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     compareAtInPaise: number | null
     compareAtInCents: number | null
     thumbnailUrl: string | null
+    thumbnailFraming: string | null
     status: $Enums.CourseStatus
     sortOrder: number
     createdAt: Date
@@ -1493,6 +1532,7 @@ export interface CourseFieldRefs {
   readonly compareAtInPaise: Prisma.FieldRef<"Course", 'Int'>
   readonly compareAtInCents: Prisma.FieldRef<"Course", 'Int'>
   readonly thumbnailUrl: Prisma.FieldRef<"Course", 'String'>
+  readonly thumbnailFraming: Prisma.FieldRef<"Course", 'String'>
   readonly status: Prisma.FieldRef<"Course", 'CourseStatus'>
   readonly sortOrder: Prisma.FieldRef<"Course", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Course", 'DateTime'>

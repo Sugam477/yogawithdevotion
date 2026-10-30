@@ -21,6 +21,7 @@ const publicPdfProgramSelect = {
   compareAtInPaise: true,
   compareAtInCents: true,
   coverImageUrl: true,
+  coverImageFraming: true,
   fileSizeInBytes: true,
 } as const;
 
@@ -109,6 +110,7 @@ export async function getPdfProgramForAdmin(pdfProgramId: string) {
       compareAtInPaise: true,
       compareAtInCents: true,
       coverImageUrl: true,
+      coverImageFraming: true,
       fileStorageKey: true,
       fileSizeInBytes: true,
       isPublished: true,

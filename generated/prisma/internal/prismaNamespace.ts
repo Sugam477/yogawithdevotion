@@ -1455,6 +1455,7 @@ export const CourseScalarFieldEnum = {
   compareAtInPaise: 'compareAtInPaise',
   compareAtInCents: 'compareAtInCents',
   thumbnailUrl: 'thumbnailUrl',
+  thumbnailFraming: 'thumbnailFraming',
   status: 'status',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
@@ -1537,6 +1538,7 @@ export const PdfProgramScalarFieldEnum = {
   compareAtInPaise: 'compareAtInPaise',
   compareAtInCents: 'compareAtInCents',
   coverImageUrl: 'coverImageUrl',
+  coverImageFraming: 'coverImageFraming',
   fileStorageKey: 'fileStorageKey',
   fileSizeInBytes: 'fileSizeInBytes',
   isPublished: 'isPublished',
@@ -1595,6 +1597,7 @@ export const EventScalarFieldEnum = {
   priceInCents: 'priceInCents',
   registrationUrl: 'registrationUrl',
   imageUrl: 'imageUrl',
+  imageFraming: 'imageFraming',
   isPublished: 'isPublished',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

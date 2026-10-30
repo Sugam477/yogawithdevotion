@@ -78,9 +78,19 @@ export function HeroContentForm({ initialValue, isUploadEnabled }: HeroContentFo
           label="Still image (shown while the video loads)"
           name="posterSource"
           kind="image"
-          hint="A frame from the video works well. JPG, PNG or WebP, under 10 MB."
+          hint="A frame from the video works well. Tap the photo below to choose what stays in view on phones — the video follows the same point. JPG, PNG or WebP, under 10 MB."
           value={value.posterSource}
           onChange={(posterSource) => updateValue({ posterSource })}
+          framing={{
+            value: value.backgroundFraming,
+            onChange: (backgroundFraming) => updateValue({ backgroundFraming }),
+            // The video uses the same focus point, so this decides what phones see of both.
+            previews: [
+              { label: "Phone", aspectClassName: "aspect-[1/2] max-w-36" },
+              { label: "Laptop", aspectClassName: "aspect-video" },
+            ],
+            canShowWhole: false,
+          }}
           isUploadEnabled={isUploadEnabled}
           errorMessages={getErrors("posterSource")}
         />

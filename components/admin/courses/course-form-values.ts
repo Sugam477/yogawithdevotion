@@ -10,6 +10,7 @@ type StoredCourse = {
   compareAtInPaise: number | null;
   compareAtInCents: number | null;
   thumbnailUrl: string | null;
+  thumbnailFraming: string | null;
 };
 
 export const emptyCourseFormValues: CourseFormValues = {
@@ -21,6 +22,7 @@ export const emptyCourseFormValues: CourseFormValues = {
   compareAtInr: "",
   compareAtUsd: "",
   thumbnailUrl: "",
+  thumbnailFraming: "",
 };
 
 /** Stored paise and cents back into the "1499.50" the admin edits. */
@@ -36,5 +38,6 @@ export function toCourseFormValues(course: StoredCourse): CourseFormValues {
     compareAtUsd:
       course.compareAtInCents === null ? "" : formatMinorUnitsForInput(course.compareAtInCents),
     thumbnailUrl: course.thumbnailUrl ?? "",
+    thumbnailFraming: course.thumbnailFraming ?? "",
   };
 }

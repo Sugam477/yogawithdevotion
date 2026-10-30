@@ -1,6 +1,6 @@
 import { ExternalLink, ShoppingBag } from "lucide-react";
-import Image from "next/image";
 import { Card } from "@/components/ui/Card";
+import { FramedImage } from "@/components/ui/FramedImage";
 import type { StudioEssential } from "@/lib/validations/content";
 
 export function StudioEssentialCard({ product }: { product: StudioEssential }) {
@@ -8,12 +8,11 @@ export function StudioEssentialCard({ product }: { product: StudioEssential }) {
     <Card className="flex h-full flex-col overflow-hidden p-0">
       <div className="relative aspect-square bg-sand">
         {product.imageSource ? (
-          <Image
+          <FramedImage
             src={product.imageSource}
             alt={product.imageAlternativeText}
-            fill
             sizes="(min-width: 1280px) 288px, (min-width: 640px) 33vw, 50vw"
-            className="object-cover"
+            framing={product.imageFraming}
           />
         ) : (
           <span className="grid h-full place-items-center text-saffron-ink">

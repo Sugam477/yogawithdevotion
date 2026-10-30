@@ -32,6 +32,7 @@ function toCardData(pdfProgram: PublicPdfProgram): PdfProgramCardData {
     summary: summarizeText(pdfProgram.description, CARD_SUMMARY_LENGTH),
     ...formatProductPriceLabels(pdfProgram),
     coverImageUrl: pdfProgram.coverImageUrl,
+    coverImageFraming: pdfProgram.coverImageFraming,
   };
 }
 

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { parsePriceToMinorUnits } from "@/lib/money";
+import { imageFramingSchema } from "@/lib/image-framing";
 import { mediaSourceSchema } from "@/lib/validations/media-source";
 
 /*
@@ -57,6 +58,7 @@ export const courseFormSchema = z
     compareAtInr: optionalPrice("rupee"),
     compareAtUsd: optionalPrice("dollar"),
     thumbnailUrl: mediaSourceSchema,
+    thumbnailFraming: imageFramingSchema,
   })
   .superRefine((course, context) => {
     if (course.compareAtInr !== null && course.compareAtInr <= course.priceInr) {
@@ -83,6 +85,7 @@ export const courseFormSchema = z
     compareAtInPaise: course.compareAtInr,
     compareAtInCents: course.compareAtUsd,
     thumbnailUrl: course.thumbnailUrl === "" ? null : course.thumbnailUrl,
+    thumbnailFraming: course.thumbnailFraming === "" ? null : course.thumbnailFraming,
   }));
 
 export type CourseFormInput = z.input<typeof courseFormSchema>;

@@ -35,6 +35,7 @@ export async function getPublishedCourses(pageNumber: number) {
         compareAtInPaise: true,
         compareAtInCents: true,
         thumbnailUrl: true,
+        thumbnailFraming: true,
       },
     }),
     db.course.count({ where }),
@@ -85,6 +86,7 @@ export async function getPublishedCourseBySlug(slug: string) {
       compareAtInPaise: true,
       compareAtInCents: true,
       thumbnailUrl: true,
+      thumbnailFraming: true,
       lessons: {
         orderBy: { position: "asc" },
         select: { id: true, title: true, description: true, durationSeconds: true, isPreview: true },
@@ -147,6 +149,7 @@ export async function getCourseForAdmin(courseId: string) {
       compareAtInPaise: true,
       compareAtInCents: true,
       thumbnailUrl: true,
+      thumbnailFraming: true,
       status: true,
       lessons: {
         orderBy: { position: "asc" },

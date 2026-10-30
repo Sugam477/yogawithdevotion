@@ -50,6 +50,7 @@ const PDF_PROGRAM_FIELD_NAMES = [
   "compareAtInr",
   "compareAtUsd",
   "coverImageUrl",
+  "coverImageFraming",
   "fileStorageKey",
 ] as const;
 

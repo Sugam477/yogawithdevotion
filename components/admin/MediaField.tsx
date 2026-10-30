@@ -3,6 +3,7 @@
 import { ImageUp, X } from "lucide-react";
 import Image from "next/image";
 import { useId, useRef, useState, type ChangeEvent } from "react";
+import { ImageFramingEditor, type FramingPreview } from "@/components/admin/ImageFramingEditor";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { createMediaUploadAction } from "@/lib/media-actions";
@@ -33,6 +34,11 @@ type MediaFieldProps = {
   errorMessages?: string[];
   /** Shown under a video preview that is taller than it is wide (a phone clip). */
   verticalVideoNotice?: string;
+  /**
+   * Lets her choose how a photo fits its frame on the site, with previews in
+   * those shapes. The framing resets when a new photo is uploaded.
+   */
+  framing?: { value: string; onChange: (value: string) => void; previews: FramingPreview[]; canShowWhole?: boolean };
 };
 
 /**
@@ -49,6 +55,7 @@ export function MediaField({
   hint,
   errorMessages,
   verticalVideoNotice,
+  framing,
 }: MediaFieldProps) {
   const [uploadState, setUploadState] = useState<UploadState>({ status: "idle" });
   // Read from the preview itself once it loads, so no shape needs to be stored or chosen.
@@ -93,6 +100,7 @@ export function MediaField({
         (percentComplete) => setUploadState({ status: "uploading", percentComplete }),
       );
       onChange(upload.publicUrl);
+      framing?.onChange("");
       setUploadState({ status: "idle" });
     } catch {
       setUploadState({
@@ -111,7 +119,15 @@ export function MediaField({
         {label}
       </p>
 
-      {value ? (
+      {value && kind === "image" && framing ? (
+        <ImageFramingEditor
+          src={value}
+          value={framing.value}
+          onChange={framing.onChange}
+          previews={framing.previews}
+          canShowWhole={framing.canShowWhole}
+        />
+      ) : value ? (
         <div className="relative overflow-hidden rounded-xl border border-line bg-sand">
           {kind === "image" ? (
             <div className="relative aspect-video">

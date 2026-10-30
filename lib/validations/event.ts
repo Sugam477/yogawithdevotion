@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { EVENT_KINDS, parseLocalDateTime } from "@/lib/events";
 import { parsePriceToMinorUnits } from "@/lib/money";
+import { imageFramingSchema } from "@/lib/image-framing";
 import { mediaSourceSchema } from "@/lib/validations/media-source";
 
 /*
@@ -59,6 +60,7 @@ export const eventFormSchema = z
     priceUsd: optionalPrice("dollar"),
     registrationUrl: optionalHttpsUrl,
     imageUrl: mediaSourceSchema,
+    imageFraming: imageFramingSchema,
   })
   .superRefine((event, context) => {
     if (event.endsAt <= event.startsAt) {
@@ -81,6 +83,7 @@ export const eventFormSchema = z
     priceInCents: event.priceUsd,
     registrationUrl: event.registrationUrl === "" ? null : event.registrationUrl,
     imageUrl: event.imageUrl === "" ? null : event.imageUrl,
+    imageFraming: event.imageFraming === "" ? null : event.imageFraming,
   }));
 
 export type EventFields = z.output<typeof eventFormSchema>;

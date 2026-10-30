@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { courseSlugSchema, optionalPrice, requiredPrice } from "@/lib/validations/course";
+import { imageFramingSchema } from "@/lib/image-framing";
 import { mediaSourceSchema } from "@/lib/validations/media-source";
 
 /*
@@ -36,6 +37,7 @@ export const pdfProgramFormSchema = z
     compareAtInr: optionalPrice("rupee"),
     compareAtUsd: optionalPrice("dollar"),
     coverImageUrl: mediaSourceSchema,
+    coverImageFraming: imageFramingSchema,
     fileStorageKey: z
       .string()
       .refine((key) => key === "" || pdfStorageKeyPattern.test(key), "Upload the PDF again."),
@@ -65,6 +67,7 @@ export const pdfProgramFormSchema = z
     compareAtInPaise: program.compareAtInr,
     compareAtInCents: program.compareAtUsd,
     coverImageUrl: program.coverImageUrl === "" ? null : program.coverImageUrl,
+    coverImageFraming: program.coverImageFraming === "" ? null : program.coverImageFraming,
     fileStorageKey: program.fileStorageKey === "" ? null : program.fileStorageKey,
   }));
 

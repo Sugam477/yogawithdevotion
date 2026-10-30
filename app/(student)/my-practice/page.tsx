@@ -119,6 +119,7 @@ export default async function MyPracticePage() {
                   course={{
                     title: course.title,
                     thumbnailUrl: course.thumbnailUrl,
+                    thumbnailFraming: course.thumbnailFraming,
                     completedLessonCount: course.completedLessonCount,
                     lessonCount: course.lessonCount,
                     href: course.firstLessonId ? `/my-practice/courses/${course.slug}/${course.firstLessonId}` : null,

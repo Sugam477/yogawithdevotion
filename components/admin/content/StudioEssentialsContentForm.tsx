@@ -23,6 +23,7 @@ function createStudioEssential(): StudioEssential {
     affiliateUrl: "",
     imageSource: "",
     imageAlternativeText: "",
+    imageFraming: "",
   };
 }
 
@@ -108,9 +109,14 @@ export function StudioEssentialsContentForm({ initialValue, isUploadEnabled }: S
                 label="Photo"
                 name={`${path}.imageSource`}
                 kind="image"
-                hint="Your own photo of it works best. Square, JPG, PNG or WebP, under 10 MB."
+                hint="Your own photo of it works best. Any shape — choose below how it fits. JPG, PNG or WebP, under 10 MB."
                 value={product.imageSource}
                 onChange={(imageSource) => updateProduct({ ...product, imageSource })}
+                framing={{
+                  value: product.imageFraming,
+                  onChange: (imageFraming) => updateProduct({ ...product, imageFraming }),
+                  previews: [{ label: "Product card", aspectClassName: "aspect-square" }],
+                }}
                 isUploadEnabled={isUploadEnabled}
                 errorMessages={getErrors(`${path}.imageSource`)}
               />

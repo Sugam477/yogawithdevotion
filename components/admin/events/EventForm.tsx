@@ -24,6 +24,7 @@ export type EventFormValues = {
   priceUsd: string;
   registrationUrl: string;
   imageUrl: string;
+  imageFraming: string;
 };
 
 type EventFormProps = {
@@ -46,6 +47,7 @@ export function EventForm({ eventId, initialValues, isUploadEnabled }: EventForm
   // Save stays disabled until something changes, and again right after a save.
   const hasUnsavedChanges = useUnsavedChanges(formRef, formState.status === "saved" ? formState : null);
   const [imageUrl, setImageUrl] = useState(initialValues.imageUrl);
+  const [imageFraming, setImageFraming] = useState(initialValues.imageFraming);
   const submittedValues = formState.submittedValues;
 
   function getValue(fieldName: Exclude<keyof EventFormValues, "isOnline">) {
@@ -161,13 +163,15 @@ export function EventForm({ eventId, initialValues, isUploadEnabled }: EventForm
         label="Image (optional)"
         name="imageUrlPicker"
         kind="image"
-        hint="A landscape photo or poster, 16:9 works best. JPG, PNG or WebP, under 10 MB."
+        hint="Any photo works — choose below how it sits in the card. JPG, PNG or WebP, under 10 MB."
         value={imageUrl}
         onChange={setImageUrl}
+        framing={{ value: imageFraming, onChange: setImageFraming, previews: [{ label: "Event card", aspectClassName: "aspect-[4/3]" }] }}
         isUploadEnabled={isUploadEnabled}
         errorMessages={getErrors("imageUrl")}
       />
       <input type="hidden" name="imageUrl" value={imageUrl} />
+      <input type="hidden" name="imageFraming" value={imageFraming} />
 
       <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <FormStatusMessage

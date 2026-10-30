@@ -50,6 +50,7 @@ const COURSE_FIELD_NAMES = [
   "compareAtInr",
   "compareAtUsd",
   "thumbnailUrl",
+  "thumbnailFraming",
 ] as const;
 
 const LESSON_FIELD_NAMES = ["title", "description", "durationMinutes"] as const;

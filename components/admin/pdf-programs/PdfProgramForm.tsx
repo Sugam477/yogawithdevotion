@@ -21,6 +21,7 @@ export type PdfProgramFormValues = {
   compareAtInr: string;
   compareAtUsd: string;
   coverImageUrl: string;
+  coverImageFraming: string;
   fileStorageKey: string;
 };
 
@@ -50,6 +51,7 @@ export function PdfProgramForm({
   // Save stays disabled until something changes, and again right after a save.
   const hasUnsavedChanges = useUnsavedChanges(formRef, formState.status === "saved" ? formState : null);
   const [coverImageUrl, setCoverImageUrl] = useState(initialValues.coverImageUrl);
+  const [coverImageFraming, setCoverImageFraming] = useState(initialValues.coverImageFraming);
   const [fileStorageKey, setFileStorageKey] = useState(initialValues.fileStorageKey);
   const slugInputRef = useRef<HTMLInputElement>(null);
   const isNewPdfProgram = pdfProgramId === null;
@@ -154,10 +156,12 @@ export function PdfProgramForm({
         hint="A portrait cover, 3:4 works best. JPG, PNG or WebP, under 10 MB."
         value={coverImageUrl}
         onChange={setCoverImageUrl}
+        framing={{ value: coverImageFraming, onChange: setCoverImageFraming, previews: [{ label: "Cover", aspectClassName: "aspect-[3/4]" }] }}
         isUploadEnabled={isMediaUploadEnabled}
         errorMessages={getErrors("coverImageUrl")}
       />
       <input type="hidden" name="coverImageUrl" value={coverImageUrl} />
+      <input type="hidden" name="coverImageFraming" value={coverImageFraming} />
 
       <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <FormStatusMessage

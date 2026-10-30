@@ -20,6 +20,7 @@ export type CourseFormValues = {
   compareAtInr: string;
   compareAtUsd: string;
   thumbnailUrl: string;
+  thumbnailFraming: string;
 };
 
 type CourseFormProps = {
@@ -40,6 +41,7 @@ export function CourseForm({ courseId, initialValues, isUploadEnabled }: CourseF
   // Save stays disabled until something changes, and again right after a save.
   const hasUnsavedChanges = useUnsavedChanges(formRef, formState.status === "saved" ? formState : null);
   const [thumbnailUrl, setThumbnailUrl] = useState(initialValues.thumbnailUrl);
+  const [thumbnailFraming, setThumbnailFraming] = useState(initialValues.thumbnailFraming);
   const slugInputRef = useRef<HTMLInputElement>(null);
   const isNewCourse = courseId === null;
 
@@ -125,10 +127,12 @@ export function CourseForm({ courseId, initialValues, isUploadEnabled }: CourseF
         hint="A landscape image, 16:9 works best. JPG, PNG or WebP, under 10 MB."
         value={thumbnailUrl}
         onChange={setThumbnailUrl}
+        framing={{ value: thumbnailFraming, onChange: setThumbnailFraming, previews: [{ label: "Course card and page", aspectClassName: "aspect-video" }] }}
         isUploadEnabled={isUploadEnabled}
         errorMessages={getErrors("thumbnailUrl")}
       />
       <input type="hidden" name="thumbnailUrl" value={thumbnailUrl} />
+      <input type="hidden" name="thumbnailFraming" value={thumbnailFraming} />
 
       <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <FormStatusMessage

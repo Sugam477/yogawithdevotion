@@ -1,7 +1,7 @@
 import { ArrowRight, PlayCircle } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { PriceTag } from "@/components/marketing/PriceTag";
+import { FramedImage } from "@/components/ui/FramedImage";
 import { Card } from "@/components/ui/Card";
 
 export type CourseCardData = {
@@ -13,6 +13,7 @@ export type CourseCardData = {
   priceLabel: string;
   compareAtLabel: string | null;
   thumbnailUrl: string | null;
+  thumbnailFraming: string | null;
 };
 
 export function CourseCard({ course }: { course: CourseCardData }) {
@@ -20,12 +21,12 @@ export function CourseCard({ course }: { course: CourseCardData }) {
     <Card className="group relative flex h-full flex-col overflow-hidden p-0 hover-lift">
       <div className="relative aspect-video bg-sand">
         {course.thumbnailUrl ? (
-          <Image
+          <FramedImage
             src={course.thumbnailUrl}
             alt=""
-            fill
             sizes="(min-width: 1280px) 440px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            framing={course.thumbnailFraming}
+            className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <span className="grid h-full place-items-center text-saffron-ink">

@@ -90,6 +90,7 @@ model Course {
   compareAtInPaise Int?         @map("compare_at_in_paise")
   compareAtInCents Int?         @map("compare_at_in_cents")
   thumbnailUrl     String?      @map("thumbnail_url")
+  thumbnailFraming String?      @map("thumbnail_framing")
   status           CourseStatus @default(DRAFT)
   sortOrder        Int          @default(0) @map("sort_order")
   createdAt        DateTime     @default(now()) @map("created_at")
@@ -214,23 +215,24 @@ model LessonProgress {
 
 // A downloadable PDF program, bought once.
 model PdfProgram {
-  id               String   @id @default(cuid())
-  slug             String   @unique
-  title            String
-  description      String
-  priceInPaise     Int      @map("price_in_paise")
-  priceInCents     Int      @map("price_in_cents")
-  compareAtInPaise Int?     @map("compare_at_in_paise")
-  compareAtInCents Int?     @map("compare_at_in_cents")
-  coverImageUrl    String?  @map("cover_image_url")
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  title             String
+  description       String
+  priceInPaise      Int      @map("price_in_paise")
+  priceInCents      Int      @map("price_in_cents")
+  compareAtInPaise  Int?     @map("compare_at_in_paise")
+  compareAtInCents  Int?     @map("compare_at_in_cents")
+  coverImageUrl     String?  @map("cover_image_url")
+  coverImageFraming String?  @map("cover_image_framing")
   // Key in the PRIVATE bucket. Never select this on a public page: files are
   // reached only through a signed URL after lib/entitlements.ts says yes.
-  fileStorageKey   String?  @map("file_storage_key")
-  fileSizeInBytes  Int?     @map("file_size_in_bytes")
-  isPublished      Boolean  @default(false) @map("is_published")
-  sortOrder        Int      @default(0) @map("sort_order")
-  createdAt        DateTime @default(now()) @map("created_at")
-  updatedAt        DateTime @updatedAt @map("updated_at")
+  fileStorageKey    String?  @map("file_storage_key")
+  fileSizeInBytes   Int?     @map("file_size_in_bytes")
+  isPublished       Boolean  @default(false) @map("is_published")
+  sortOrder         Int      @default(0) @map("sort_order")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
 
   purchases      Purchase[]
   checkoutOrders CheckoutOrder[]
@@ -318,6 +320,7 @@ model Event {
   // Where "Register" leads; the contact section when null.
   registrationUrl String?   @map("registration_url")
   imageUrl        String?   @map("image_url")
+  imageFraming    String?   @map("image_framing")
   isPublished     Boolean   @default(false) @map("is_published")
   createdAt       DateTime  @default(now()) @map("created_at")
   updatedAt       DateTime  @updatedAt @map("updated_at")

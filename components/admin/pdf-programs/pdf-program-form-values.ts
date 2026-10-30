@@ -10,6 +10,7 @@ type StoredPdfProgram = {
   compareAtInPaise: number | null;
   compareAtInCents: number | null;
   coverImageUrl: string | null;
+  coverImageFraming: string | null;
   fileStorageKey: string | null;
 };
 
@@ -22,6 +23,7 @@ export const emptyPdfProgramFormValues: PdfProgramFormValues = {
   compareAtInr: "",
   compareAtUsd: "",
   coverImageUrl: "",
+  coverImageFraming: "",
   fileStorageKey: "",
 };
 
@@ -38,6 +40,7 @@ export function toPdfProgramFormValues(pdfProgram: StoredPdfProgram): PdfProgram
     compareAtUsd:
       pdfProgram.compareAtInCents === null ? "" : formatMinorUnitsForInput(pdfProgram.compareAtInCents),
     coverImageUrl: pdfProgram.coverImageUrl ?? "",
+    coverImageFraming: pdfProgram.coverImageFraming ?? "",
     fileStorageKey: pdfProgram.fileStorageKey ?? "",
   };
 }

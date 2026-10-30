@@ -49,6 +49,7 @@ export type EventMinAggregateOutputType = {
   priceInCents: number | null
   registrationUrl: string | null
   imageUrl: string | null
+  imageFraming: string | null
   isPublished: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -67,6 +68,7 @@ export type EventMaxAggregateOutputType = {
   priceInCents: number | null
   registrationUrl: string | null
   imageUrl: string | null
+  imageFraming: string | null
   isPublished: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -85,6 +87,7 @@ export type EventCountAggregateOutputType = {
   priceInCents: number
   registrationUrl: number
   imageUrl: number
+  imageFraming: number
   isPublished: number
   createdAt: number
   updatedAt: number
@@ -115,6 +118,7 @@ export type EventMinAggregateInputType = {
   priceInCents?: true
   registrationUrl?: true
   imageUrl?: true
+  imageFraming?: true
   isPublished?: true
   createdAt?: true
   updatedAt?: true
@@ -133,6 +137,7 @@ export type EventMaxAggregateInputType = {
   priceInCents?: true
   registrationUrl?: true
   imageUrl?: true
+  imageFraming?: true
   isPublished?: true
   createdAt?: true
   updatedAt?: true
@@ -151,6 +156,7 @@ export type EventCountAggregateInputType = {
   priceInCents?: true
   registrationUrl?: true
   imageUrl?: true
+  imageFraming?: true
   isPublished?: true
   createdAt?: true
   updatedAt?: true
@@ -256,6 +262,7 @@ export type EventGroupByOutputType = {
   priceInCents: number | null
   registrationUrl: string | null
   imageUrl: string | null
+  imageFraming: string | null
   isPublished: boolean
   createdAt: Date
   updatedAt: Date
@@ -297,6 +304,7 @@ export type EventWhereInput = {
   priceInCents?: Prisma.IntNullableFilter<"Event"> | number | null
   registrationUrl?: Prisma.StringNullableFilter<"Event"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"Event"> | string | null
+  imageFraming?: Prisma.StringNullableFilter<"Event"> | string | null
   isPublished?: Prisma.BoolFilter<"Event"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
@@ -315,6 +323,7 @@ export type EventOrderByWithRelationInput = {
   priceInCents?: Prisma.SortOrderInput | Prisma.SortOrder
   registrationUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageFraming?: Prisma.SortOrderInput | Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -336,6 +345,7 @@ export type EventWhereUniqueInput = Prisma.AtLeast<{
   priceInCents?: Prisma.IntNullableFilter<"Event"> | number | null
   registrationUrl?: Prisma.StringNullableFilter<"Event"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"Event"> | string | null
+  imageFraming?: Prisma.StringNullableFilter<"Event"> | string | null
   isPublished?: Prisma.BoolFilter<"Event"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
@@ -354,6 +364,7 @@ export type EventOrderByWithAggregationInput = {
   priceInCents?: Prisma.SortOrderInput | Prisma.SortOrder
   registrationUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageFraming?: Prisma.SortOrderInput | Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -380,6 +391,7 @@ export type EventScalarWhereWithAggregatesInput = {
   priceInCents?: Prisma.IntNullableWithAggregatesFilter<"Event"> | number | null
   registrationUrl?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  imageFraming?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   isPublished?: Prisma.BoolWithAggregatesFilter<"Event"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
@@ -398,6 +410,7 @@ export type EventCreateInput = {
   priceInCents?: number | null
   registrationUrl?: string | null
   imageUrl?: string | null
+  imageFraming?: string | null
   isPublished?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -416,6 +429,7 @@ export type EventUncheckedCreateInput = {
   priceInCents?: number | null
   registrationUrl?: string | null
   imageUrl?: string | null
+  imageFraming?: string | null
   isPublished?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -434,6 +448,7 @@ export type EventUpdateInput = {
   priceInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   registrationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -452,6 +467,7 @@ export type EventUncheckedUpdateInput = {
   priceInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   registrationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -470,6 +486,7 @@ export type EventCreateManyInput = {
   priceInCents?: number | null
   registrationUrl?: string | null
   imageUrl?: string | null
+  imageFraming?: string | null
   isPublished?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -488,6 +505,7 @@ export type EventUpdateManyMutationInput = {
   priceInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   registrationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -506,6 +524,7 @@ export type EventUncheckedUpdateManyInput = {
   priceInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   registrationUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -524,6 +543,7 @@ export type EventCountOrderByAggregateInput = {
   priceInCents?: Prisma.SortOrder
   registrationUrl?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  imageFraming?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -547,6 +567,7 @@ export type EventMaxOrderByAggregateInput = {
   priceInCents?: Prisma.SortOrder
   registrationUrl?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  imageFraming?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -565,6 +586,7 @@ export type EventMinOrderByAggregateInput = {
   priceInCents?: Prisma.SortOrder
   registrationUrl?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  imageFraming?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -594,6 +616,7 @@ export type EventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   priceInCents?: boolean
   registrationUrl?: boolean
   imageUrl?: boolean
+  imageFraming?: boolean
   isPublished?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -612,6 +635,7 @@ export type EventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   priceInCents?: boolean
   registrationUrl?: boolean
   imageUrl?: boolean
+  imageFraming?: boolean
   isPublished?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -630,6 +654,7 @@ export type EventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   priceInCents?: boolean
   registrationUrl?: boolean
   imageUrl?: boolean
+  imageFraming?: boolean
   isPublished?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -648,12 +673,13 @@ export type EventSelectScalar = {
   priceInCents?: boolean
   registrationUrl?: boolean
   imageUrl?: boolean
+  imageFraming?: boolean
   isPublished?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "kind" | "title" | "description" | "startsAt" | "endsAt" | "isOnline" | "location" | "priceInPaise" | "priceInCents" | "registrationUrl" | "imageUrl" | "isPublished" | "createdAt" | "updatedAt", ExtArgs["result"]["event"]>
+export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "kind" | "title" | "description" | "startsAt" | "endsAt" | "isOnline" | "location" | "priceInPaise" | "priceInCents" | "registrationUrl" | "imageUrl" | "imageFraming" | "isPublished" | "createdAt" | "updatedAt", ExtArgs["result"]["event"]>
 
 export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Event"
@@ -671,6 +697,7 @@ export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     priceInCents: number | null
     registrationUrl: string | null
     imageUrl: string | null
+    imageFraming: string | null
     isPublished: boolean
     createdAt: Date
     updatedAt: Date
@@ -1109,6 +1136,7 @@ export interface EventFieldRefs {
   readonly priceInCents: Prisma.FieldRef<"Event", 'Int'>
   readonly registrationUrl: Prisma.FieldRef<"Event", 'String'>
   readonly imageUrl: Prisma.FieldRef<"Event", 'String'>
+  readonly imageFraming: Prisma.FieldRef<"Event", 'String'>
   readonly isPublished: Prisma.FieldRef<"Event", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Event", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Event", 'DateTime'>

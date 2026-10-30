@@ -28,7 +28,7 @@ export async function getOwnedPdfPrograms(userId: string) {
     orderBy: { createdAt: "desc" },
     distinct: ["pdfProgramId"],
     take: OWNED_PDF_PROGRAMS_LIMIT,
-    select: { pdfProgram: { select: { id: true, title: true, coverImageUrl: true, fileSizeInBytes: true } } },
+    select: { pdfProgram: { select: { id: true, title: true, coverImageUrl: true, coverImageFraming: true, fileSizeInBytes: true } } },
   });
   return purchases.flatMap((purchase) => (purchase.pdfProgram ? [purchase.pdfProgram] : []));
 }
@@ -45,7 +45,7 @@ export async function getOwnedCoursesWithProgress(userId: string) {
     take: OWNED_COURSES_LIMIT,
     select: {
       course: {
-        select: { id: true, slug: true, title: true, thumbnailUrl: true, _count: { select: { lessons: true } } },
+        select: { id: true, slug: true, title: true, thumbnailUrl: true, thumbnailFraming: true, _count: { select: { lessons: true } } },
       },
     },
   });
@@ -78,6 +78,7 @@ export async function getOwnedCoursesWithProgress(userId: string) {
     slug: course.slug,
     title: course.title,
     thumbnailUrl: course.thumbnailUrl,
+    thumbnailFraming: course.thumbnailFraming,
     lessonCount: course._count.lessons,
     completedLessonCount: completedCountByCourseId.get(course.id) ?? 0,
     firstLessonId: firstLessonIdByCourseId.get(course.id) ?? null,

@@ -1,11 +1,11 @@
 import { ArrowRight, Infinity as InfinityIcon, PlayCircle } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CourseCurriculum } from "@/components/marketing/CourseCurriculum";
 import { BuyButton } from "@/components/marketing/BuyButton";
 import { PriceTag } from "@/components/marketing/PriceTag";
+import { FramedImage } from "@/components/ui/FramedImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { BackLink } from "@/components/ui/BackLink";
@@ -90,13 +90,12 @@ async function CourseContent({ params }: Pick<PageProps<"/courses/[slug]">, "par
 
             {course.thumbnailUrl && (
               <div className="relative mt-8 aspect-video overflow-hidden rounded-xl border border-line bg-sand">
-                <Image
+                <FramedImage
                   src={course.thumbnailUrl}
                   alt=""
-                  fill
-                  priority
                   sizes="(min-width: 1024px) 60vw, 100vw"
-                  className="object-cover"
+                  framing={course.thumbnailFraming}
+                  preload
                 />
               </div>
             )}

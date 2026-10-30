@@ -1,7 +1,7 @@
 import { ArrowRight, FileText } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { PriceTag } from "@/components/marketing/PriceTag";
+import { FramedImage } from "@/components/ui/FramedImage";
 import { Card } from "@/components/ui/Card";
 
 export type PdfProgramCardData = {
@@ -11,6 +11,7 @@ export type PdfProgramCardData = {
   priceLabel: string;
   compareAtLabel: string | null;
   coverImageUrl: string | null;
+  coverImageFraming: string | null;
 };
 
 export function PdfProgramCard({ pdfProgram }: { pdfProgram: PdfProgramCardData }) {
@@ -18,12 +19,12 @@ export function PdfProgramCard({ pdfProgram }: { pdfProgram: PdfProgramCardData 
     <Card className="group relative flex h-full flex-col overflow-hidden p-0 hover-lift">
       <div className="relative aspect-[3/4] bg-sand">
         {pdfProgram.coverImageUrl ? (
-          <Image
+          <FramedImage
             src={pdfProgram.coverImageUrl}
             alt=""
-            fill
             sizes="(min-width: 1280px) 440px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            framing={pdfProgram.coverImageFraming}
+            className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <span className="grid h-full place-items-center text-saffron-ink">

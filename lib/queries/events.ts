@@ -34,6 +34,7 @@ export async function getUpcomingEvents() {
       priceInCents: true,
       registrationUrl: true,
       imageUrl: true,
+      imageFraming: true,
     },
   });
 }
@@ -87,6 +88,7 @@ export async function getEventForAdmin(eventId: string) {
       priceInCents: true,
       registrationUrl: true,
       imageUrl: true,
+      imageFraming: true,
       isPublished: true,
     },
   });

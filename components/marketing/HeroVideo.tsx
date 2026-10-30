@@ -10,6 +10,8 @@ type HeroVideoProps = {
   source: string;
   /** A smaller cut for phones. Empty means phones play `source`. */
   mobileSource: string;
+  /** CSS object-position: the part the admin chose to keep in view on narrow screens. */
+  objectPosition: string;
 };
 
 /**
@@ -19,7 +21,7 @@ type HeroVideoProps = {
  * megabytes never compete with them on mobile data.
  * Reduced-motion visitors keep the still poster and download nothing.
  */
-export function HeroVideo({ source, mobileSource }: HeroVideoProps) {
+export function HeroVideo({ source, mobileSource, objectPosition }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // Syncing with the browser's media element, an external system — not data fetching.
@@ -49,6 +51,7 @@ export function HeroVideo({ source, mobileSource }: HeroVideoProps) {
     <video
       ref={videoRef}
       className="absolute inset-0 size-full object-cover motion-reduce:hidden"
+      style={{ objectPosition }}
       autoPlay
       muted
       loop

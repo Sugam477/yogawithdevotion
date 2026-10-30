@@ -54,6 +54,7 @@ export type PdfProgramMinAggregateOutputType = {
   compareAtInPaise: number | null
   compareAtInCents: number | null
   coverImageUrl: string | null
+  coverImageFraming: string | null
   fileStorageKey: string | null
   fileSizeInBytes: number | null
   isPublished: boolean | null
@@ -72,6 +73,7 @@ export type PdfProgramMaxAggregateOutputType = {
   compareAtInPaise: number | null
   compareAtInCents: number | null
   coverImageUrl: string | null
+  coverImageFraming: string | null
   fileStorageKey: string | null
   fileSizeInBytes: number | null
   isPublished: boolean | null
@@ -90,6 +92,7 @@ export type PdfProgramCountAggregateOutputType = {
   compareAtInPaise: number
   compareAtInCents: number
   coverImageUrl: number
+  coverImageFraming: number
   fileStorageKey: number
   fileSizeInBytes: number
   isPublished: number
@@ -128,6 +131,7 @@ export type PdfProgramMinAggregateInputType = {
   compareAtInPaise?: true
   compareAtInCents?: true
   coverImageUrl?: true
+  coverImageFraming?: true
   fileStorageKey?: true
   fileSizeInBytes?: true
   isPublished?: true
@@ -146,6 +150,7 @@ export type PdfProgramMaxAggregateInputType = {
   compareAtInPaise?: true
   compareAtInCents?: true
   coverImageUrl?: true
+  coverImageFraming?: true
   fileStorageKey?: true
   fileSizeInBytes?: true
   isPublished?: true
@@ -164,6 +169,7 @@ export type PdfProgramCountAggregateInputType = {
   compareAtInPaise?: true
   compareAtInCents?: true
   coverImageUrl?: true
+  coverImageFraming?: true
   fileStorageKey?: true
   fileSizeInBytes?: true
   isPublished?: true
@@ -269,6 +275,7 @@ export type PdfProgramGroupByOutputType = {
   compareAtInPaise: number | null
   compareAtInCents: number | null
   coverImageUrl: string | null
+  coverImageFraming: string | null
   fileStorageKey: string | null
   fileSizeInBytes: number | null
   isPublished: boolean
@@ -310,6 +317,7 @@ export type PdfProgramWhereInput = {
   compareAtInPaise?: Prisma.IntNullableFilter<"PdfProgram"> | number | null
   compareAtInCents?: Prisma.IntNullableFilter<"PdfProgram"> | number | null
   coverImageUrl?: Prisma.StringNullableFilter<"PdfProgram"> | string | null
+  coverImageFraming?: Prisma.StringNullableFilter<"PdfProgram"> | string | null
   fileStorageKey?: Prisma.StringNullableFilter<"PdfProgram"> | string | null
   fileSizeInBytes?: Prisma.IntNullableFilter<"PdfProgram"> | number | null
   isPublished?: Prisma.BoolFilter<"PdfProgram"> | boolean
@@ -330,6 +338,7 @@ export type PdfProgramOrderByWithRelationInput = {
   compareAtInPaise?: Prisma.SortOrderInput | Prisma.SortOrder
   compareAtInCents?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  coverImageFraming?: Prisma.SortOrderInput | Prisma.SortOrder
   fileStorageKey?: Prisma.SortOrderInput | Prisma.SortOrder
   fileSizeInBytes?: Prisma.SortOrderInput | Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -353,6 +362,7 @@ export type PdfProgramWhereUniqueInput = Prisma.AtLeast<{
   compareAtInPaise?: Prisma.IntNullableFilter<"PdfProgram"> | number | null
   compareAtInCents?: Prisma.IntNullableFilter<"PdfProgram"> | number | null
   coverImageUrl?: Prisma.StringNullableFilter<"PdfProgram"> | string | null
+  coverImageFraming?: Prisma.StringNullableFilter<"PdfProgram"> | string | null
   fileStorageKey?: Prisma.StringNullableFilter<"PdfProgram"> | string | null
   fileSizeInBytes?: Prisma.IntNullableFilter<"PdfProgram"> | number | null
   isPublished?: Prisma.BoolFilter<"PdfProgram"> | boolean
@@ -373,6 +383,7 @@ export type PdfProgramOrderByWithAggregationInput = {
   compareAtInPaise?: Prisma.SortOrderInput | Prisma.SortOrder
   compareAtInCents?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  coverImageFraming?: Prisma.SortOrderInput | Prisma.SortOrder
   fileStorageKey?: Prisma.SortOrderInput | Prisma.SortOrder
   fileSizeInBytes?: Prisma.SortOrderInput | Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -399,6 +410,7 @@ export type PdfProgramScalarWhereWithAggregatesInput = {
   compareAtInPaise?: Prisma.IntNullableWithAggregatesFilter<"PdfProgram"> | number | null
   compareAtInCents?: Prisma.IntNullableWithAggregatesFilter<"PdfProgram"> | number | null
   coverImageUrl?: Prisma.StringNullableWithAggregatesFilter<"PdfProgram"> | string | null
+  coverImageFraming?: Prisma.StringNullableWithAggregatesFilter<"PdfProgram"> | string | null
   fileStorageKey?: Prisma.StringNullableWithAggregatesFilter<"PdfProgram"> | string | null
   fileSizeInBytes?: Prisma.IntNullableWithAggregatesFilter<"PdfProgram"> | number | null
   isPublished?: Prisma.BoolWithAggregatesFilter<"PdfProgram"> | boolean
@@ -417,6 +429,7 @@ export type PdfProgramCreateInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   coverImageUrl?: string | null
+  coverImageFraming?: string | null
   fileStorageKey?: string | null
   fileSizeInBytes?: number | null
   isPublished?: boolean
@@ -437,6 +450,7 @@ export type PdfProgramUncheckedCreateInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   coverImageUrl?: string | null
+  coverImageFraming?: string | null
   fileStorageKey?: string | null
   fileSizeInBytes?: number | null
   isPublished?: boolean
@@ -457,6 +471,7 @@ export type PdfProgramUpdateInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSizeInBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -477,6 +492,7 @@ export type PdfProgramUncheckedUpdateInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSizeInBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -497,6 +513,7 @@ export type PdfProgramCreateManyInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   coverImageUrl?: string | null
+  coverImageFraming?: string | null
   fileStorageKey?: string | null
   fileSizeInBytes?: number | null
   isPublished?: boolean
@@ -515,6 +532,7 @@ export type PdfProgramUpdateManyMutationInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSizeInBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -533,6 +551,7 @@ export type PdfProgramUncheckedUpdateManyInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSizeInBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -556,6 +575,7 @@ export type PdfProgramCountOrderByAggregateInput = {
   compareAtInPaise?: Prisma.SortOrder
   compareAtInCents?: Prisma.SortOrder
   coverImageUrl?: Prisma.SortOrder
+  coverImageFraming?: Prisma.SortOrder
   fileStorageKey?: Prisma.SortOrder
   fileSizeInBytes?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -583,6 +603,7 @@ export type PdfProgramMaxOrderByAggregateInput = {
   compareAtInPaise?: Prisma.SortOrder
   compareAtInCents?: Prisma.SortOrder
   coverImageUrl?: Prisma.SortOrder
+  coverImageFraming?: Prisma.SortOrder
   fileStorageKey?: Prisma.SortOrder
   fileSizeInBytes?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -601,6 +622,7 @@ export type PdfProgramMinOrderByAggregateInput = {
   compareAtInPaise?: Prisma.SortOrder
   compareAtInCents?: Prisma.SortOrder
   coverImageUrl?: Prisma.SortOrder
+  coverImageFraming?: Prisma.SortOrder
   fileStorageKey?: Prisma.SortOrder
   fileSizeInBytes?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -660,6 +682,7 @@ export type PdfProgramCreateWithoutPurchasesInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   coverImageUrl?: string | null
+  coverImageFraming?: string | null
   fileStorageKey?: string | null
   fileSizeInBytes?: number | null
   isPublished?: boolean
@@ -679,6 +702,7 @@ export type PdfProgramUncheckedCreateWithoutPurchasesInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   coverImageUrl?: string | null
+  coverImageFraming?: string | null
   fileStorageKey?: string | null
   fileSizeInBytes?: number | null
   isPublished?: boolean
@@ -714,6 +738,7 @@ export type PdfProgramUpdateWithoutPurchasesInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSizeInBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -733,6 +758,7 @@ export type PdfProgramUncheckedUpdateWithoutPurchasesInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSizeInBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -752,6 +778,7 @@ export type PdfProgramCreateWithoutCheckoutOrdersInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   coverImageUrl?: string | null
+  coverImageFraming?: string | null
   fileStorageKey?: string | null
   fileSizeInBytes?: number | null
   isPublished?: boolean
@@ -771,6 +798,7 @@ export type PdfProgramUncheckedCreateWithoutCheckoutOrdersInput = {
   compareAtInPaise?: number | null
   compareAtInCents?: number | null
   coverImageUrl?: string | null
+  coverImageFraming?: string | null
   fileStorageKey?: string | null
   fileSizeInBytes?: number | null
   isPublished?: boolean
@@ -806,6 +834,7 @@ export type PdfProgramUpdateWithoutCheckoutOrdersInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSizeInBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -825,6 +854,7 @@ export type PdfProgramUncheckedUpdateWithoutCheckoutOrdersInput = {
   compareAtInPaise?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   compareAtInCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageFraming?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSizeInBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -884,6 +914,7 @@ export type PdfProgramSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   compareAtInPaise?: boolean
   compareAtInCents?: boolean
   coverImageUrl?: boolean
+  coverImageFraming?: boolean
   fileStorageKey?: boolean
   fileSizeInBytes?: boolean
   isPublished?: boolean
@@ -905,6 +936,7 @@ export type PdfProgramSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   compareAtInPaise?: boolean
   compareAtInCents?: boolean
   coverImageUrl?: boolean
+  coverImageFraming?: boolean
   fileStorageKey?: boolean
   fileSizeInBytes?: boolean
   isPublished?: boolean
@@ -923,6 +955,7 @@ export type PdfProgramSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   compareAtInPaise?: boolean
   compareAtInCents?: boolean
   coverImageUrl?: boolean
+  coverImageFraming?: boolean
   fileStorageKey?: boolean
   fileSizeInBytes?: boolean
   isPublished?: boolean
@@ -941,6 +974,7 @@ export type PdfProgramSelectScalar = {
   compareAtInPaise?: boolean
   compareAtInCents?: boolean
   coverImageUrl?: boolean
+  coverImageFraming?: boolean
   fileStorageKey?: boolean
   fileSizeInBytes?: boolean
   isPublished?: boolean
@@ -949,7 +983,7 @@ export type PdfProgramSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PdfProgramOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "priceInPaise" | "priceInCents" | "compareAtInPaise" | "compareAtInCents" | "coverImageUrl" | "fileStorageKey" | "fileSizeInBytes" | "isPublished" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["pdfProgram"]>
+export type PdfProgramOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "priceInPaise" | "priceInCents" | "compareAtInPaise" | "compareAtInCents" | "coverImageUrl" | "coverImageFraming" | "fileStorageKey" | "fileSizeInBytes" | "isPublished" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["pdfProgram"]>
 export type PdfProgramInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   purchases?: boolean | Prisma.PdfProgram$purchasesArgs<ExtArgs>
   checkoutOrders?: boolean | Prisma.PdfProgram$checkoutOrdersArgs<ExtArgs>
@@ -974,6 +1008,7 @@ export type $PdfProgramPayload<ExtArgs extends runtime.Types.Extensions.Internal
     compareAtInPaise: number | null
     compareAtInCents: number | null
     coverImageUrl: string | null
+    coverImageFraming: string | null
     fileStorageKey: string | null
     fileSizeInBytes: number | null
     isPublished: boolean
@@ -1414,6 +1449,7 @@ export interface PdfProgramFieldRefs {
   readonly compareAtInPaise: Prisma.FieldRef<"PdfProgram", 'Int'>
   readonly compareAtInCents: Prisma.FieldRef<"PdfProgram", 'Int'>
   readonly coverImageUrl: Prisma.FieldRef<"PdfProgram", 'String'>
+  readonly coverImageFraming: Prisma.FieldRef<"PdfProgram", 'String'>
   readonly fileStorageKey: Prisma.FieldRef<"PdfProgram", 'String'>
   readonly fileSizeInBytes: Prisma.FieldRef<"PdfProgram", 'Int'>
   readonly isPublished: Prisma.FieldRef<"PdfProgram", 'Boolean'>

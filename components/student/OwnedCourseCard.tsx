@@ -1,11 +1,12 @@
 import { PlayCircle } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
+import { FramedImage } from "@/components/ui/FramedImage";
 
 export type OwnedCourseCardData = {
   title: string;
   thumbnailUrl: string | null;
+  thumbnailFraming: string | null;
   completedLessonCount: number;
   lessonCount: number;
   /** Where "continue" goes; null while the course has no lessons. */
@@ -20,7 +21,7 @@ export function OwnedCourseCard({ course }: { course: OwnedCourseCardData }) {
     <Card className="relative flex h-full flex-col overflow-hidden p-0 hover-lift">
       <div className="relative aspect-video bg-sand">
         {course.thumbnailUrl ? (
-          <Image src={course.thumbnailUrl} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <FramedImage src={course.thumbnailUrl} alt="" sizes="(min-width: 768px) 50vw, 100vw" framing={course.thumbnailFraming} />
         ) : (
           <span className="grid h-full place-items-center text-saffron-ink">
             <PlayCircle size={36} aria-hidden />

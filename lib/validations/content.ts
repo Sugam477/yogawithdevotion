@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { SERVICE_ICON_NAMES } from "@/lib/content/service-icons";
 import { CLOCK_TIME_PATTERN, WEEKDAYS, endsBeforeMidnight } from "@/lib/timetable";
+import { imageFramingSchema } from "@/lib/image-framing";
 import { mediaSourceSchema } from "@/lib/validations/media-source";
 import { getYoutubeVideoId } from "@/lib/youtube";
 
@@ -45,6 +46,8 @@ export const heroContentSchema = z.object({
   mobileVideoSource: mediaSourceSchema.default(""),
   posterSource: mediaSourceSchema,
   posterAlternativeText: optionalText(200),
+  // Which part of the video and still stays in view on narrow screens; added later, so defaults to centre.
+  backgroundFraming: imageFramingSchema.default(""),
 });
 
 export const servicesContentSchema = z.object({
@@ -85,6 +88,7 @@ export const aboutContentSchema = z.object({
   disciplines: z.array(requiredText(50)).max(10),
   photoSource: mediaSourceSchema,
   photoAlternativeText: optionalText(200),
+  photoFraming: imageFramingSchema.default(""),
 });
 
 export const approachContentSchema = z.object({
@@ -181,6 +185,7 @@ export const studioEssentialsContentSchema = z.object({
         affiliateUrl: httpsUrlSchema,
         imageSource: mediaSourceSchema,
         imageAlternativeText: optionalText(200),
+        imageFraming: imageFramingSchema.default(""),
       }),
     )
     .max(48),

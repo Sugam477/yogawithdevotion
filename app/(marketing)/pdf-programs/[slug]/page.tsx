@@ -1,10 +1,10 @@
 import { ArrowRight, Download, FileText } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BuyButton } from "@/components/marketing/BuyButton";
 import { PriceTag } from "@/components/marketing/PriceTag";
+import { FramedImage } from "@/components/ui/FramedImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { BackLink } from "@/components/ui/BackLink";
@@ -85,13 +85,12 @@ async function PdfProgramContent({ params }: Pick<PageProps<"/pdf-programs/[slug
         <div className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16">
           <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-line bg-sand">
             {pdfProgram.coverImageUrl ? (
-              <Image
+              <FramedImage
                 src={pdfProgram.coverImageUrl}
                 alt=""
-                fill
-                priority
                 sizes="(min-width: 768px) 40vw, 100vw"
-                className="object-cover"
+                framing={pdfProgram.coverImageFraming}
+                preload
               />
             ) : (
               <span className="grid h-full place-items-center text-saffron-ink">
