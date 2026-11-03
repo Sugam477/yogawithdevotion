@@ -27,8 +27,9 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
 | T5 Payments & webhooks | 20 | 10 | 19 |
 | T6 Student area | 10 | 1 | 10 |
 | T7 Pentest sweep | 22 | 4 | 21 |
-| T8 Non-functional & launch | 11 | 3 | 7 |
-| **Total** | **161** | **51** | **153** |
+| T8 Non-functional & launch | 11 | 3 | 8 |
+| T9 Blog | 11 | 3 | 11 |
+| **Total** | **172** | **54** | **165** |
 
 ## T1 Smoke & Auth
 
@@ -1081,11 +1082,11 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
 
 ### Load
 
-- [ ] **QA-099** · P2 · QA · Positive — Basic load test
+- [x] **QA-099** · P2 · QA · Positive — Basic load test
   - **Given:** Staging
   - **Steps:** 1) autocannon/k6: 50 users on / and /courses for 1 min
   - **Expected:** No errors; p95 under 1s
-  - **Result:** FAIL (PERF-001) — 50 users for 20 s, no errors. /, /yoga and course pages: 800–1,400 req/s, p97.5 under 110 ms. But /courses: 40–75 req/s, p97.5 2.6–5.3 s on one local process. See Bugs found. — 2026-10-30 (Claude, automated)
+  - **Result:** Pass — 2026-11-03 (Claude, automated). 50 users, no errors: / 673 req/s, /courses 1,182, /blog 1,270, course page 925; slowest under 130 ms (was 30 req/s and 2–5 s). Fixed PERF-001.
 
 ### Email
 
@@ -1109,6 +1110,76 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
   - **Expected:** Data intact
   - **Result:** Blocked — Phase 6
 
+## T9 Blog
+
+### Blog
+
+- [x] **BL-001** · P1 · QA · Positive — Blog lists published articles only
+  - **Given:** One published and one draft article
+  - **Steps:** 1) Open /blog
+  - **Expected:** The published article is listed; the draft isn't
+  - **Result:** Pass — 2026-11-03 (Claude, automated).
+
+- [x] **BL-002** · P1 · QA · Positive — Article page SEO
+  - **Given:** Published article
+  - **Steps:** 1) Open /blog/<slug> 2) View source
+  - **Expected:** Title = article title; description = summary; canonical /blog/&lt;slug>; og:type article; BlogPosting JSON-LD with headline and datePublished
+  - **Result:** Pass — 2026-11-03 (Claude, automated).
+
+- [x] **BL-003** · P0 · QA · Negative — Drafts and unknown addresses are hidden
+  - **Given:** Draft article
+  - **Steps:** 1) Open /blog/<draft-slug> 2) /blog/no-such-article 3) /blog/Bad%20Slug
+  - **Expected:** Not found for all three
+  - **Result:** Pass — 2026-11-03 (Claude, automated).
+
+- [x] **BL-004** · P2 · QA · Positive — Article formatting
+  - **Given:** Body uses ## heading, **bold**, - list, [link](/courses)
+  - **Steps:** 1) Open the article
+  - **Expected:** h2 heading, bold text, bullet list and an on-site link render
+  - **Result:** Pass — 2026-11-03 (Claude, automated).
+
+- [x] **BL-005** · P0 · Pentest · Negative — Unsafe links and script in an article
+  - **Given:** Body has [x](javascript:…), [x](/\evil.com), [x](//evil.com), [x](http://…) and <script>
+  - **Steps:** 1) Open the article 2) Inspect links
+  - **Data:** `javascript:alert(1); /\evil.com; //evil.com; http://evil.com; <script>alert(1)</script>`
+  - **Expected:** All shown as plain text; no link to another site; no script runs
+  - **Result:** Pass — 2026-11-03 (Claude, automated). Found and fixed BUG-010 first: [x](/\evil.com) became a link that browsers open on another site.
+
+- [x] **BL-006** · P2 · QA · Positive — Sitemap includes the blog
+  - **Given:** Published + draft article
+  - **Steps:** 1) Open /sitemap.xml
+  - **Expected:** /blog and the published article listed; the draft isn't
+  - **Result:** Pass — 2026-11-03 (Claude, automated).
+
+- [x] **BL-007** · P1 · QA · Positive — Admin writes an article
+  - **Given:** Admin
+  - **Steps:** 1) Admin → Blog → New 2) Fill title, web address, summary, text 3) Save 4) Try a taken address, an empty title and 'Not A Slug'
+  - **Expected:** Created as a draft; duplicate address and bad fields refused with clear messages
+  - **Result:** Pass — 2026-11-03 (Claude, automated).
+
+- [x] **BL-008** · P1 · QA · Positive — Publish, unpublish, republish
+  - **Given:** A draft article
+  - **Steps:** 1) Publish 2) Check /blog 3) Unpublish 4) Check again 5) Publish again
+  - **Expected:** Appears, disappears, reappears; the published date stays the first one
+  - **Result:** Pass — 2026-11-03 (Claude, automated).
+
+- [x] **BL-009** · P0 · Pentest · Negative — Student can't write, publish or delete articles
+  - **Given:** Signed in as a student; an admin form's action captured
+  - **Steps:** 1) Replay save, publish and delete actions with the student's cookie
+  - **Expected:** All refused; nothing changes in the database
+  - **Result:** Pass — 2026-11-03 (Claude, automated).
+
+- [x] **BL-010** · P2 · QA · Positive — Delete an article
+  - **Given:** Published article
+  - **Steps:** 1) Delete it (confirm)
+  - **Expected:** Gone from /blog and its page is not found
+  - **Result:** Pass — 2026-11-03 (Claude, automated).
+
+- [x] **BL-011** · P2 · QA · Positive — Blog in the menu
+  - **Steps:** 1) Check header and footer
+  - **Expected:** Both link to /blog
+  - **Result:** Pass — 2026-11-03 (Claude, automated).
+
 ## Bugs found
 
 Add one row per failure. Link the test ID, fix it, then set the test to Retest.
@@ -1125,6 +1196,8 @@ Add one row per failure. Link the test ID, fix it, then set the test to Retest.
 | BUG-007 | QA-097 | P1 | No "Skip to content" link, so keyboard users had to tab through 9 header links on every page (WCAG 2.4.1, level A) | `SkipLink` is the first thing in `<body>`; every layout's `<main>` is `#main-content` | Fixed, retested |
 | BUG-008 | QA-098 | P2 | `/about` went from h1 straight to h3 ("Our approach" had no heading) | A screen-reader-only h2 in `ApproachSection` | Fixed, retested |
 | BUG-009 | QA-019 | P1 | A cancelled or failed Google sign-in landed on Auth.js's own unbranded page saying "Server error — problem with the server configuration" | `pages.error: "/sign-in"` in `lib/auth.config.ts`; the sign-in page shows a fixed, friendly message for `?error=` | Fixed, retested |
+| BUG-010 | BL-005 | P1 | An article link written as `[x](/\evil.com)` passed the "stays on this site" rule, but browsers open it as `//evil.com`, another site (same trick as BUG-001) | One shared `isSameSitePath` in `lib/same-site-path.ts`, used by article links and the sign-in redirect | Fixed, retested |
+| BUG-011 | BL-002 | P1 | Article pages jumped while loading on Android (layout shift 0.199, Lighthouse 87): the heading font's size-matched fallback is built on Times New Roman, which Android doesn't have, so headings re-wrapped when the font arrived | Heading font uses `display: "optional"` in `lib/fonts.ts`: layout shift 0 on every page, Lighthouse 96–99. Trade-off: on a very slow first visit, headings keep the system serif for that one page | Fixed, retested |
 | PERF-002 | QA-096 | P2 | Only on slow 3G in a short, wide window (800×600): the hero's decorative rings move as the page arrives in pieces (layout shift 0.55). Phones 0.036; desktop Lighthouse 100 with no shift | Option: anchor the rings to the top of the hero instead of its middle | Open — improvement |
-| PERF-001 | QA-099 | P2 | `/courses` re-renders on every request because it reads `?page=` (about 15 ms of CPU each). Under 50 users on one process the slowest requests take 3–5 s. Course pages come from the prebuilt cache instead | Option: path-based pages (`/courses/page/2`) so the list is cached like the course pages. Low urgency on Vercel, which scales out | Open — improvement |
+| PERF-001 | QA-099 | P1 | Public pages rendered on every visit instead of coming from the cache (about 30 pages/s; slowest 2–5 s at 50 users): lists used `?page=`, and the header account menu read the session on every page | Lists page by path (`/courses/page/2`, `lib/list-pages.ts`; old links redirect). The account menu is only in the signed-in area; public pages show a plain “My account” icon to `/my-practice`. Now 670–1,270 req/s, slowest under 130 ms, cached | Fixed, retested |
 | RISK-002 | PT-042 | P2 | The per-IP rate limit trusts `X-Forwarded-For` / `X-Real-IP` | Fine on Vercel. If you self-host (Lightsail), make the proxy overwrite these headers | Accepted — no change (2026-10-30) |

@@ -372,3 +372,27 @@ model ContentBlock {
 
   @@map("content_blocks")
 }
+
+// An article on the public blog, written by the admin. Long-form, search-friendly
+// pages that bring visitors in from Google.
+model BlogPost {
+  id                        String    @id @default(cuid())
+  slug                      String    @unique
+  title                     String
+  // The summary under the title, on blog cards and in search results.
+  excerpt                   String
+  // Plain text with light formatting: "## " headings, "- " lists, **bold**, [links](/path).
+  body                      String
+  coverImageUrl             String?   @map("cover_image_url")
+  coverImageFraming         String?   @map("cover_image_framing")
+  coverImageAlternativeText String?   @map("cover_image_alternative_text")
+  isPublished               Boolean   @default(false) @map("is_published")
+  // Set the first time it is published, and kept, so the date readers see stays put.
+  publishedAt               DateTime? @map("published_at")
+  createdAt                 DateTime  @default(now()) @map("created_at")
+  updatedAt                 DateTime  @updatedAt @map("updated_at")
+
+  // The public list shows published posts, newest first.
+  @@index([isPublished, publishedAt])
+  @@map("blog_posts")
+}

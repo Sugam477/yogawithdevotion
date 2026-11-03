@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isSameSitePath } from "@/lib/same-site-path";
 
 const MINIMUM_PASSWORD_LENGTH = 8;
 // scrypt hashes whatever it is given; a cap stops a megabyte "password" from
@@ -73,23 +74,8 @@ export const profileSchema = z.object({
   whatsapp: whatsappNumberSchema,
 });
 
-// Any origin will do: only whether the path stays on it matters.
-const PLACEHOLDER_ORIGIN = "http://same-site.invalid";
-
-/**
- * Only same-site paths are allowed after sign-in. "//evil.com" is a
- * protocol-relative URL to another site, and browsers read "/\evil.com" (or
- * one with a tab in it) the same way, so the path is parsed as a browser would
- * and must still be on our origin.
- */
+/** Only same-site paths are allowed after sign-in (see isSameSitePath). */
 export const redirectPathSchema = z
   .string()
-  .refine((path) => {
-    if (!path.startsWith("/")) return false;
-    try {
-      return new URL(path, PLACEHOLDER_ORIGIN).origin === PLACEHOLDER_ORIGIN;
-    } catch {
-      return false;
-    }
-  })
+  .refine(isSameSitePath)
   .catch("/my-practice");

@@ -10,6 +10,7 @@ import {
   IndianRupee,
   LayoutDashboard,
   type LucideIcon,
+  Newspaper,
   Package,
   Scale,
   ShoppingBag,
@@ -145,6 +146,13 @@ export const servicePagesPage: AdminPage = {
   icon: Globe,
 };
 
+export const blogPage: AdminPage = {
+  label: "Blog",
+  href: "/admin/blog",
+  description: "Articles that help people find you on Google.",
+  icon: Newspaper,
+};
+
 export const legalPagesPage: AdminPage = {
   label: "Legal pages",
   href: "/admin/legal",
@@ -196,7 +204,7 @@ export const adminPageGroups: AdminPageGroup[] = [
     title: "Website",
     summary: "Every word and picture on the site. Edits go live as soon as you save.",
     icon: BookOpen,
-    pages: [contactDetailsPage, servicePagesPage, legalPagesPage],
+    pages: [contactDetailsPage, servicePagesPage, blogPage, legalPagesPage],
     subsection: { title: "Page sections", pages: contentEditorPages },
   },
 ];

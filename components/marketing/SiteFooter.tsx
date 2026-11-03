@@ -22,7 +22,7 @@ export async function SiteFooter() {
 
   return (
     <footer className="border-t border-line bg-bg">
-      <Container className="grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr]">
+      <Container className="grid gap-12 py-16 md:grid-cols-[1.6fr_1fr_1.3fr]">
         <div className="max-w-sm">
           <Wordmark />
           <p className="mt-4 leading-relaxed text-muted">

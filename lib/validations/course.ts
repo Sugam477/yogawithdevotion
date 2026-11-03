@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { LIST_PAGE_SEGMENT } from "@/lib/list-pages";
 import { parsePriceToMinorUnits } from "@/lib/money";
 import { imageFramingSchema } from "@/lib/image-framing";
 import { mediaSourceSchema } from "@/lib/validations/media-source";
@@ -45,7 +46,9 @@ export const courseSlugSchema = z
   .trim()
   .min(1, "Enter a web address name.")
   .max(80)
-  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Lowercase letters, numbers and hyphens only, e.g. morning-mobility.");
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Lowercase letters, numbers and hyphens only, e.g. morning-mobility.")
+  // /courses/page/2 and the like are list pages, so no item may live at /courses/page.
+  .refine((slug) => slug !== LIST_PAGE_SEGMENT, `“${LIST_PAGE_SEGMENT}” is taken by the list pages. Choose another name.`);
 
 /** Field names match the form inputs, so errors land next to the right field. */
 export const courseFormSchema = z

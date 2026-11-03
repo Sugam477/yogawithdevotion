@@ -120,5 +120,21 @@ await query(
    VALUES ('cqaorderbopen', 'cqastudentb00', 'cqacourseb00', 149900, 'INR', 'RAZORPAY', 'order_qa_bopen', now())`,
 );
 
+// One published article using every bit of formatting, plus the tricks the
+// renderer must refuse; and one draft that must stay hidden.
+const articleBody = [
+  "## Why breath comes first",
+  "Slow breathing calms the body. Read **this part** carefully, then see [my courses](/courses).",
+  "- Sit tall\n- Breathe out longer than in",
+  "Unsafe links stay plain text: [one](javascript:alert(1)) [two](/\\evil.com) [three](//evil.com) [four](http://evil.com)",
+  "<script>alert(1)</script><img src=x onerror=alert(2)>",
+].join("\n\n");
+await query(
+  `INSERT INTO blog_posts (id, slug, title, excerpt, body, is_published, published_at, updated_at)
+   VALUES ('cqablogpub000', 'qa-breathing-article', 'QA breathing article', 'A short summary for the audit.', $1, true, now(), now()),
+          ('cqablogdraft00', 'qa-draft-article', 'QA draft article', 'Not public yet.', 'Draft text.', false, null, now())`,
+  [articleBody],
+);
+
 await db.end();
 console.log(`Seeded ${databaseName}. Build and start the app with the same environment, then run npm run qa:audit.`);

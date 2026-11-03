@@ -104,12 +104,20 @@ async function callAction(as, actionName, pagePath, args) {
     body: JSON.stringify(args),
   });
   const result = response.text.match(/^1:(.*)$/m)?.[1];
-  return { status: response.status, result: result?.startsWith("{") ? JSON.parse(result) : null };
+  return {
+    status: response.status,
+    result: result?.startsWith("{") ? JSON.parse(result) : null,
+    // A thrown action (e.g. requireAdmin) comes back as "1:E{digest}", with HTTP 200 or 500 depending on the page.
+    isRefused: response.status >= 400 || Boolean(result?.startsWith("E{")),
+  };
 }
 
-/** Submits a page's form the way a browser without JavaScript would. */
-async function submitForm(as, pagePath, fields) {
-  const page = await request(pagePath, { as });
+/**
+ * Submits a page's form the way a browser without JavaScript would. `pageAs`
+ * reads the form as someone else, to replay an admin's form as a student.
+ */
+async function submitForm(as, pagePath, fields, pageAs = as) {
+  const page = await request(pagePath, { as: pageAs });
   const firstFieldName = Object.keys(fields)[0];
   // Streaming can send a form twice (shell, then final); the last one is current.
   const form = [...page.text.matchAll(/<form[^>]*>([\s\S]*?)<\/form>/g)]
@@ -246,14 +254,26 @@ for (const protectedPath of ["/my-practice", "/admin", "/admin/students"]) {
   check("QA-027", `Visitor is sent to sign in from ${protectedPath}`, response.location?.includes("/sign-in") ?? false);
 }
 
+// The account menu shows the student's own email, so only other people's emails count as a leak.
+const otherPeoplesEmails = (text) =>
+  [...text.matchAll(/[a-z0-9._-]+@qa\.test/g)].map((match) => match[0]).filter((email) => email !== "studentb@qa.test");
+
 for (const adminPath of ["/admin", "/admin/students", "/admin/sales"]) {
   const response = await request(adminPath, { as: "studentB" });
+  const leakedEmails = otherPeoplesEmails(response.text);
   check(
     "PT-003",
     `Student is sent away from ${adminPath}`,
-    response.redirectedTo === "/my-practice" && !response.text.includes("@qa.test"),
+    response.redirectedTo === "/my-practice" && leakedEmails.length === 0,
+    leakedEmails.join(", "),
   );
 }
+
+for (const adminPath of ["/admin/blog", "/admin/blog/new"]) {
+  const response = await request(adminPath, { as: "studentB" });
+  check("PT-003", `Student is sent away from ${adminPath}`, response.redirectedTo === "/my-practice");
+}
+check("QA-001", "Public blog page loads", (await request("/blog")).status === 200);
 
 check("PT-008", "Student can't export the students CSV", (await request("/admin/students/export", { as: "studentB" })).status === 404);
 
@@ -289,11 +309,11 @@ check("PT-020", "Non-buyer can't mark a paid lesson complete", Boolean(progressA
 
 const adminActionAsStudent = await callAction("studentB", "deleteCourseAction", "/admin/courses", ["cqadraft0000"]);
 const draftStillExists = await queryValue("SELECT count(*)::int AS value FROM courses WHERE id = 'cqadraft0000'");
-check("PT-004", "Student calling an admin action changes nothing", adminActionAsStudent.status >= 400 && draftStillExists === 1);
+check("PT-004", "Student calling an admin action changes nothing", adminActionAsStudent.isRefused && draftStillExists === 1);
 
 // ── T3 Public site & SEO ────────────────────────────────────────────────────
 
-const publicPaths = ["/", "/about", "/contact", "/classes", "/yoga", "/mat-pilates", "/sound-healing", "/workshops-and-retreats", "/courses", "/courses/qa-course-a", "/pdf-programs", "/pdf-programs/qa-pdf", "/studio-essentials", "/privacy-policy", "/terms", "/refund-policy"];
+const publicPaths = ["/", "/about", "/contact", "/classes", "/yoga", "/mat-pilates", "/sound-healing", "/workshops-and-retreats", "/courses", "/courses/qa-course-a", "/pdf-programs", "/pdf-programs/qa-pdf", "/studio-essentials", "/privacy-policy", "/terms", "/refund-policy", "/blog", "/blog/qa-breathing-article"];
 for (const publicPath of publicPaths) {
   const { text } = await request(publicPath);
   const head = text.slice(0, text.indexOf("</head>"));
@@ -327,6 +347,102 @@ for (const pagePath of ["/", "/about", "/courses/qa-course-a", "/sign-in"]) {
 
 // The seed saves no contact details, so the footer has nothing to connect to.
 check("QA-045", "Footer hides \"Connect\" while there are no contact details", !(await request("/about")).text.includes(">Connect</p>"));
+
+// ── T9 Blog ─────────────────────────────────────────────────────────────────
+
+const blogList = (await request("/blog")).text;
+check("BL-001", "Blog lists published articles only", blogList.includes("QA breathing article") && !blogList.includes("QA draft article"));
+
+const article = await request("/blog/qa-breathing-article");
+const articleHead = article.text.slice(0, article.text.indexOf("</head>"));
+const blogPosting = [...article.text.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+  .map((match) => JSON.parse(match[1]))
+  .find((data) => data["@type"] === "BlogPosting");
+check(
+  "BL-002",
+  "Article has its title, summary, canonical, og:type article and BlogPosting data",
+  articleHead.includes('content="A short summary for the audit."') &&
+    articleHead.includes('href="http://localhost:3100/blog/qa-breathing-article"') &&
+    articleHead.includes('property="og:type" content="article"') &&
+    blogPosting?.headline === "QA breathing article" && Boolean(blogPosting?.datePublished),
+);
+check("BL-003", "A draft article is not public", (await request("/blog/qa-draft-article")).isNotFound);
+check("BL-003", "Unknown and malformed article addresses give not found", (await request("/blog/no-such-article")).isNotFound && (await request("/blog/Bad%20Slug")).isNotFound);
+
+const formatted = article.text;
+check(
+  "BL-004",
+  "Article formatting: heading, bold, list and an on-site link",
+  /<h2[^>]*>Why breath comes first<\/h2>/.test(formatted) && /<strong[^>]*>this part<\/strong>/.test(formatted) && /<a [^>]*href="\/courses"[^>]*>my courses<\/a>/.test(formatted) && formatted.includes("Breathe out longer than in"),
+);
+const unsafeHrefs = ["javascript:", "/\\evil.com", "//evil.com", "http://evil.com"].filter((href) => formatted.includes(`href="${href}`));
+check("BL-005", "Unsafe article links stay plain text", unsafeHrefs.length === 0, unsafeHrefs.join(", "));
+check("BL-005", "Script typed into an article is shown as text", !formatted.includes("<script>alert(1)") && !formatted.includes("<img src=x onerror"));
+
+const blogSitemap = (await request("/sitemap.xml")).text;
+check("BL-006", "Sitemap lists the blog and published articles, not drafts", blogSitemap.includes("/blog</loc>") && blogSitemap.includes("/blog/qa-breathing-article") && !blogSitemap.includes("qa-draft-article"));
+
+const navigation = (await request("/")).text;
+check("BL-011", "Header and footer link to the blog", (navigation.match(/href="\/blog"/g) ?? []).length >= 2);
+
+// Writing, publishing and deleting, as the admin.
+const blogFields = { title: "QA new article", slug: "qa-new-article", excerpt: "Written by the audit.", body: "Hello.", coverImageAlternativeText: "" };
+const createdArticle = await submitForm("admin", "/admin/blog/new", blogFields);
+const newArticleId = createdArticle.location?.match(/\/admin\/blog\/([a-z0-9]+)/)?.[1];
+check("BL-007", "Admin writes a new article (starts as a draft)", Boolean(newArticleId) && (await request("/blog/qa-new-article")).isNotFound, `went to ${createdArticle.location}`);
+
+const duplicateSlug = await submitForm("admin", "/admin/blog/new", { ...blogFields, slug: "qa-breathing-article" });
+check("BL-007", "A second article can't take the same web address", duplicateSlug.text.includes("Another article already uses this web address name"));
+const badFields = await submitForm("admin", "/admin/blog/new", { ...blogFields, title: "", slug: "Not A Slug" });
+check("BL-007", "Empty title and a bad web address are refused", badFields.text.includes("Enter a title.") && badFields.text.includes("Lowercase letters, numbers and hyphens only"));
+
+if (newArticleId) {
+  await callAction("admin", "setBlogPostPublishedAction", "/admin/blog", [newArticleId, true]);
+  const firstPublishedAt = await queryValue("SELECT published_at::text AS value FROM blog_posts WHERE id = $1", [newArticleId]);
+  const isListed = (await request("/blog")).text.includes("QA new article") && !(await request("/blog/qa-new-article")).isNotFound;
+  await callAction("admin", "setBlogPostPublishedAction", "/admin/blog", [newArticleId, false]);
+  const isHiddenAgain = (await request("/blog/qa-new-article")).isNotFound;
+  await callAction("admin", "setBlogPostPublishedAction", "/admin/blog", [newArticleId, true]);
+  const keptPublishedAt = await queryValue("SELECT published_at::text AS value FROM blog_posts WHERE id = $1", [newArticleId]);
+  check("BL-008", "Publish shows it, unpublish hides it, republishing keeps the first date", isListed && isHiddenAgain && Boolean(firstPublishedAt) && firstPublishedAt === keptPublishedAt);
+
+  const studentPublish = await callAction("studentB", "setBlogPostPublishedAction", "/admin/blog", [newArticleId, false]);
+  const studentDelete = await callAction("studentB", "deleteBlogPostAction", "/admin/blog", [newArticleId]);
+  const studentSave = await submitForm("studentB", "/admin/blog/new", { ...blogFields, slug: "qa-student-article" }, "admin");
+  const stillPublished = await queryValue("SELECT is_published::text AS value FROM blog_posts WHERE id = $1", [newArticleId]);
+  check(
+    "BL-009",
+    "A student can't save, publish or delete articles",
+    studentPublish.isRefused && studentDelete.isRefused && studentSave.status !== 303 && stillPublished === "true" &&
+      (await queryValue("SELECT count(*)::int AS value FROM blog_posts WHERE slug = 'qa-student-article'")) === 0,
+    `publish refused ${studentPublish.isRefused}, delete refused ${studentDelete.isRefused}, save ${studentSave.status}, still published ${stillPublished}`,
+  );
+
+  await callAction("admin", "deleteBlogPostAction", "/admin/blog", [newArticleId]);
+  check("BL-010", "Deleting an article removes it from the site", (await request("/blog/qa-new-article")).isNotFound && !(await request("/blog")).text.includes("QA new article"));
+}
+
+// Lists page by path (lib/list-pages.ts), so every list page can be cached.
+for (const listPath of ["/courses", "/pdf-programs", "/blog"]) {
+  const oldStyleLink = await request(`${listPath}?page=2`);
+  const pageOne = await request(`${listPath}/page/1`);
+  check(
+    "QA-039",
+    `${listPath}: old ?page=2 links and /page/1 redirect; a page past the end or not a number is not found`,
+    oldStyleLink.status === 308 && new URL(oldStyleLink.location ?? "", QA_BASE_URL).pathname === `${listPath}/page/2` &&
+      pageOne.status === 308 && new URL(pageOne.location ?? "", QA_BASE_URL).pathname === listPath &&
+      (await request(`${listPath}/page/2`)).isNotFound && (await request(`${listPath}/page/abc`)).isNotFound,
+  );
+}
+const reservedSlug = await submitForm("admin", "/admin/courses/new", { title: "QA page", slug: "page", description: "x", priceInr: "1", priceUsd: "1", compareAtInr: "", compareAtUsd: "", thumbnailUrl: "", thumbnailFraming: "" });
+check("QA-055", "\"page\" can't be used as a web address name (it's taken by the list pages)", reservedSlug.text.includes("is taken by the list pages"));
+
+// A public page that reads the visitor's session can no longer be served from the cache:
+// every visit renders on the server (PERF-001: about 30 requests/s instead of 1,000+).
+for (const publicPath of ["/", "/courses", "/courses/qa-course-a", "/blog"]) {
+  const cacheControl = (await request(publicPath)).headers.get("cache-control") ?? "";
+  check("PERF-001", `${publicPath} is served from the cache`, cacheControl.includes("s-maxage"), cacheControl);
+}
 
 // ── T4 Admin panel ──────────────────────────────────────────────────────────
 

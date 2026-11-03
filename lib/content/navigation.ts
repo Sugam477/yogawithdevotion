@@ -8,12 +8,15 @@ import { SERVICE_PAGES } from "@/lib/content/service-pages";
 
 export type NavigationLink = { label: string; href: string };
 
+export const blogLink: NavigationLink = { label: "Blog", href: "/blog" };
+
 export const navigationLinks: NavigationLink[] = [
   { label: "About me", href: "/about" },
   { label: "Yoga", href: SERVICE_PAGES.yoga.path },
   { label: "Mat Pilates", href: SERVICE_PAGES["mat-pilates"].path },
   { label: "Sound healing", href: SERVICE_PAGES["sound-healing"].path },
   { label: "Workshops & retreats", href: SERVICE_PAGES["workshops-and-retreats"].path },
+  blogLink,
   { label: "Contact", href: "/contact" },
 ];
 

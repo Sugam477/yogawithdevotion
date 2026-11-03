@@ -2,6 +2,7 @@ import { env } from "@/lib/env";
 import { formatIsoDuration } from "@/lib/duration";
 import type { PublicCourse } from "@/lib/queries/courses";
 import type { UpcomingEvent } from "@/lib/queries/events";
+import type { PublicBlogPost } from "@/lib/queries/blog-posts";
 import type { PublicPdfProgram } from "@/lib/queries/pdf-programs";
 import { SITE_NAME } from "@/lib/site-metadata";
 import type { ContactContent, FaqItem } from "@/lib/validations/content";
@@ -130,6 +131,25 @@ export function getPdfProgramStructuredData(pdfProgram: PublicPdfProgram) {
       { "@type": "Offer", price: (pdfProgram.priceInPaise / 100).toFixed(2), priceCurrency: "INR", url },
       { "@type": "Offer", price: (pdfProgram.priceInCents / 100).toFixed(2), priceCurrency: "USD", url },
     ].map((offer) => ({ ...offer, availability: "https://schema.org/InStock" })),
+  };
+}
+
+/** A blog article, so Google can show its date, image and publisher. */
+export function getBlogPostStructuredData(blogPost: PublicBlogPost) {
+  const url = toAbsoluteUrl(`/blog/${blogPost.slug}`);
+  const publisher = { "@type": "Organization", name: SITE_NAME, url: toAbsoluteUrl("/") };
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: blogPost.title,
+    description: blogPost.excerpt,
+    url,
+    mainEntityOfPage: url,
+    ...(blogPost.publishedAt ? { datePublished: blogPost.publishedAt.toISOString() } : {}),
+    dateModified: blogPost.updatedAt.toISOString(),
+    ...(blogPost.coverImageUrl ? { image: [toAbsoluteUrl(blogPost.coverImageUrl)] } : {}),
+    author: publisher,
+    publisher,
   };
 }
 

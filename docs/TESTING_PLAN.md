@@ -119,7 +119,7 @@ Phase 6, after deploy — repeat every P0 from T2 and T5 against the real domain
 
 ## Automated audit — run this after every change
 
-`scripts/qa/audit.mjs` runs 101 checks from `TEST_CASES.md` in about a minute:
+`scripts/qa/audit.mjs` runs 129 checks from `TEST_CASES.md` in about a minute:
 access control, IDOR, payments and webhooks, sign-in protection, open redirects,
 XSS, uploads, CSV export, SEO tags, security headers and "Continue with Google"
 (against a stand-in Google that the audit starts itself — no real account needed). Each line names its test

@@ -18,6 +18,18 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Lists page by path (lib/list-pages.ts); old ?page= links and /page/1 land on the right page.
+  async redirects() {
+    return ["/courses", "/pdf-programs", "/blog"].flatMap((listPath) => [
+      {
+        source: listPath,
+        has: [{ type: "query" as const, key: "page", value: "(?<pageNumber>[2-9]|[1-9]\\d+)" }],
+        destination: `${listPath}/page/:pageNumber`,
+        permanent: true,
+      },
+      { source: `${listPath}/page/1`, destination: listPath, permanent: true },
+    ]);
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
