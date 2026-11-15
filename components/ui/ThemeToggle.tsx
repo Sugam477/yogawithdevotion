@@ -1,7 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { THEME_ATTRIBUTE, THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
+import { applyTheme, THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
 import { useActiveTheme } from "@/lib/use-active-theme";
 
 export function ThemeToggle() {
@@ -9,7 +9,7 @@ export function ThemeToggle() {
 
   function handleThemeToggle() {
     const nextTheme: Theme = activeTheme === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute(THEME_ATTRIBUTE, nextTheme);
+    applyTheme(nextTheme);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {

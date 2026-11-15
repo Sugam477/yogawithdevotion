@@ -515,6 +515,10 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
   - **Expected:** Theme stays; no flash of wrong theme
   - **Result:** Pass — 2026-10-30 (Claude, automated). Toggle survives a reload and carries to other pages.
 
+- [ ] **QA-103** · P1 · QA · Positive — First visit opens in light mode
+  - **Steps:** 1) Set the phone/laptop/tablet OS to dark mode 2) Clear site data 3) Open the site
+  - **Expected:** Site is light; toggling to dark works and persists (QA-052)
+
 ## T4 Admin panel
 
 ### Courses

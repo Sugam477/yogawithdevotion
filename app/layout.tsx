@@ -7,12 +7,9 @@ import { baseOpenGraph, baseTwitter, SITE_NAME } from "@/lib/site-metadata";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
-/** Tints the phone's browser bar to match the page, in light and dark. */
+/** The phone's browser bar starts light; lib/theme.ts re-tints it when the visitor picks dark. */
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: brandColors.background },
-    { media: "(prefers-color-scheme: dark)", color: brandColors.darkBackground },
-  ],
+  themeColor: brandColors.background,
 };
 
 export const metadata: Metadata = {

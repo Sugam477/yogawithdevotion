@@ -237,9 +237,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
 Three things make this work:
 
-1. **No saved choice means no attribute**, so `prefers-color-scheme` decides.
-   The CSS above is written for exactly that: `:root:not([data-theme="light"])`
-   inside the media query, plus `:root[data-theme="dark"]` for an explicit choice.
+1. **No saved choice means light.** Every visitor starts in light mode on every
+   device, whatever their OS setting; dark only applies once they pick it with
+   the toggle (`:root[data-theme="dark"]`). There is deliberately no
+   `prefers-color-scheme` rule.
 2. **`suppressHydrationWarning` on `<html>` is required.** The script changes the
    DOM before React hydrates, so the markup deliberately differs.
 3. **The script is in `<head>`**, so it runs before any content paints.

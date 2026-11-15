@@ -1,7 +1,7 @@
 /*
  * The design tokens as plain values, for the places CSS variables can't reach:
  * email HTML (lib/email-template.ts), the generated share image
- * (app/opengraph-image.tsx) and the phone browser bar colour (app/layout.tsx). Components never import this — they
+ * (app/opengraph-image.tsx) and the phone browser bar colour (app/layout.tsx, lib/theme.ts). Components never import this — they
  * use the Tailwind tokens. Keep in step with :root in app/globals.css.
  */
 export const brandColors = {
