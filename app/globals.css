@@ -257,6 +257,8 @@
   Shared hover polish, so every card and pill moves the same way.
   - hover-lift: a clickable card rises a little, its border warms and a soft
     shadow appears. Only on devices that can hover; reduced motion keeps it still.
+  - hover-zoom: the photo inside a hovered card (`group`) eases in a little.
+    Its frame must clip (overflow-hidden). Phones and reduced motion stay still.
   - chip: a small rounded pill link (contact options, quick links).
 */
 @utility hover-lift {
@@ -275,6 +277,18 @@
       transform: translateY(-3px);
       border-color: var(--color-saffron-line);
       box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--color-ink) 45%, transparent);
+    }
+  }
+}
+
+@utility hover-zoom {
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  @media (hover: hover) {
+    :where(.group):hover & {
+      transform: scale(1.03);
     }
   }
 }

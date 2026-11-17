@@ -101,7 +101,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   const hasMedia = Boolean(videoId || testimonial.screenshotSource);
 
   return (
-    <Card className={joinClassNames("group flex w-full flex-col overflow-hidden p-0", videoId && "hover-lift")}>
+    <Card className="group flex w-full flex-col overflow-hidden p-0 hover-lift">
       {videoId ? (
         <YoutubeLightboxLink
           videoId={videoId}
@@ -119,10 +119,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 85vw"
             // A Short's thumbnail is a tall picture with black bars at the sides: zoom past them.
-            className={joinClassNames(
-              "object-cover transition-transform duration-500",
-              isShort ? "scale-[1.8] group-hover:scale-[1.85]" : "group-hover:scale-[1.03]",
-            )}
+            className={joinClassNames("object-cover hover-zoom", isShort && "scale-[1.8]")}
           />
           <PlayBadge />
           <span className="sr-only">Play {testimonial.studentName}&rsquo;s video</span>
@@ -136,7 +133,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
               alt={testimonial.screenshotAlternativeText || `Message from ${testimonial.studentName}`}
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 85vw"
-              className="object-contain"
+              className="object-contain hover-zoom"
             />
           </div>
         )

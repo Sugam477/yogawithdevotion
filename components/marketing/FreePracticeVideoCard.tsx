@@ -18,13 +18,13 @@ type FreePracticeVideoCardProps = {
 export function FreePracticeVideoCard({ video, videoId }: FreePracticeVideoCardProps) {
   return (
     <Card className="group relative flex w-full flex-col overflow-hidden p-0 hover-lift">
-      <div className="relative aspect-video bg-sand">
+      <div className="relative aspect-video overflow-hidden bg-sand">
         <Image
           src={getYoutubeThumbnailUrl(videoId)}
           alt=""
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 85vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="object-cover hover-zoom"
         />
         <PlayBadge />
       </div>

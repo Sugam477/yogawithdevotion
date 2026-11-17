@@ -17,14 +17,14 @@ export type PdfProgramCardData = {
 export function PdfProgramCard({ pdfProgram }: { pdfProgram: PdfProgramCardData }) {
   return (
     <Card className="group relative flex h-full flex-col overflow-hidden p-0 hover-lift">
-      <div className="relative aspect-[3/4] bg-sand">
+      <div className="relative aspect-[3/4] overflow-hidden bg-sand">
         {pdfProgram.coverImageUrl ? (
           <FramedImage
             src={pdfProgram.coverImageUrl}
             alt=""
             sizes="(min-width: 1280px) 440px, (min-width: 640px) 50vw, 100vw"
             framing={pdfProgram.coverImageFraming}
-            className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            className="hover-zoom"
           />
         ) : (
           <span className="grid h-full place-items-center text-saffron-ink">

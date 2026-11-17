@@ -519,6 +519,10 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
   - **Steps:** 1) Set the phone/laptop/tablet OS to dark mode 2) Clear site data 3) Open the site
   - **Expected:** Site is light; toggling to dark works and persists (QA-052)
 
+- [ ] **QA-104** · P2 · QA · Positive — Card hover is consistent
+  - **Steps:** 1) On a laptop, hover course, blog, PDF, free-practice, testimonial, studio-essential, session and My Practice course cards 2) Repeat on a phone 3) Repeat with "reduce motion" on
+  - **Expected:** Laptop: every card lifts with a soft shadow and its photo zooms slightly, in light and dark. Phone: no hover, a gentle press on tap. Reduce motion: no movement
+
 ## T4 Admin panel
 
 ### Courses

@@ -15,14 +15,14 @@ type BlogPostCardProps = {
 export function BlogPostCard({ blogPost, headingLevel: HeadingTag = "h2" }: BlogPostCardProps) {
   return (
     <Card className="group relative flex h-full flex-col overflow-hidden p-0 hover-lift">
-      <div className="relative aspect-video bg-sand">
+      <div className="relative aspect-video overflow-hidden bg-sand">
         {blogPost.coverImageUrl ? (
           <FramedImage
             src={blogPost.coverImageUrl}
             alt=""
             sizes="(min-width: 1280px) 440px, (min-width: 640px) 50vw, 100vw"
             framing={blogPost.coverImageFraming}
-            className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            className="hover-zoom"
           />
         ) : (
           <span className="grid h-full place-items-center text-saffron-line">

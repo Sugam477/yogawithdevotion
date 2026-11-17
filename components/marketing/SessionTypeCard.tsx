@@ -25,7 +25,7 @@ export function toSessionTypeCardData(sessionType: PublicSessionType): SessionTy
 /** One paid session on the home and /book pages: pay first, then the student picks a time in Cal.com. */
 export function SessionTypeCard({ sessionType }: { sessionType: SessionTypeCardData }) {
   return (
-    <Card className="flex h-full w-full flex-col p-7">
+    <Card className="flex h-full w-full flex-col p-7 hover-lift">
       <h3 className="text-xl font-semibold tracking-tight text-ink">{sessionType.title}</h3>
       <p className="mt-2 flex items-center gap-2 text-sm text-muted">
         <Clock size={16} aria-hidden /> {sessionType.durationMinutes} min · online
