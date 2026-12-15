@@ -15,6 +15,11 @@ if (!QA_BASE_URL || !DATABASE_URL?.includes("_qa") || !RAZORPAY_WEBHOOK_SECRET |
 }
 
 const QA_PASSWORD = "QaPass@1234";
+// Features switched off in lib/features.ts must be gone everywhere; switched on, they are tested as usual.
+const featuresSource = fs.readFileSync(path.join(process.cwd(), "lib/features.ts"), "utf8");
+const isFeatureOn = (name) => new RegExp(`\\b${name}: true,`).test(featuresSource);
+const isPdfProgramsOn = isFeatureOn("pdfPrograms");
+const isStudioEssentialsOn = isFeatureOn("studioEssentials");
 const { AUTH_GOOGLE_ID, AUTH_GOOGLE_SECRET, AUTH_GOOGLE_ISSUER } = process.env;
 if (!AUTH_GOOGLE_ISSUER) {
   console.error("AUTH_GOOGLE_ISSUER is missing: source the current scripts/qa/env.sh, then rebuild and restart the app.");
@@ -323,7 +328,35 @@ check("PT-004", "Student calling an admin action changes nothing", adminActionAs
 
 // ── T3 Public site & SEO ────────────────────────────────────────────────────
 
-const publicPaths = ["/", "/about", "/contact", "/classes", "/yoga", "/mat-pilates", "/sound-healing", "/workshops-and-retreats", "/courses", "/courses/qa-course-a", "/pdf-programs", "/pdf-programs/qa-pdf", "/studio-essentials", "/privacy-policy", "/terms", "/refund-policy", "/blog", "/blog/qa-breathing-article"];
+const publicPaths = [
+  "/", "/about", "/contact", "/classes", "/yoga", "/mat-pilates", "/sound-healing", "/workshops-and-retreats", "/courses", "/courses/qa-course-a",
+  ...(isPdfProgramsOn ? ["/pdf-programs", "/pdf-programs/qa-pdf"] : []),
+  ...(isStudioEssentialsOn ? ["/studio-essentials"] : []),
+  "/privacy-policy", "/terms", "/refund-policy", "/blog", "/blog/qa-breathing-article",
+];
+const switchedOffPaths = [
+  ...(isPdfProgramsOn ? [] : ["/pdf-programs", "/pdf-programs/qa-pdf"]),
+  ...(isStudioEssentialsOn ? [] : ["/studio-essentials"]),
+];
+const switchedOffAdminPaths = [
+  ...(isPdfProgramsOn ? [] : ["/admin/pdf-programs", "/admin/pdf-programs/new", "/admin/pdf-programs/cqapdf000000"]),
+  ...(isStudioEssentialsOn ? [] : ["/admin/studio-essentials"]),
+];
+if (switchedOffPaths.length > 0) {
+  const homeHtml = (await request("/")).text;
+  const adminHomeHtml = (await request("/admin", { as: "admin" })).text;
+  const sitemapXml = (await request("/sitemap.xml")).text;
+  const offPathsMissing = [];
+  for (const offPath of switchedOffPaths) if (!(await request(offPath)).isNotFound) offPathsMissing.push(offPath);
+  for (const offPath of switchedOffAdminPaths) if (!(await request(offPath, { as: "admin" })).isNotFound) offPathsMissing.push(offPath);
+  const stillLinked = switchedOffPaths.filter((offPath) => homeHtml.includes(`href="${offPath}"`) || sitemapXml.includes(offPath))
+    .concat(switchedOffAdminPaths.filter((offPath) => adminHomeHtml.includes(`href="${offPath}"`)));
+  check("QA-108", "Switched-off features are not found and not linked (site, admin, sitemap)", offPathsMissing.length === 0 && stillLinked.length === 0, [...offPathsMissing, ...stillLinked].join(", "));
+}
+if (!isPdfProgramsOn) {
+  const offCheckout = await callAction("studentB", "startCheckoutAction", "/courses/qa-course-a", [{ productType: "pdf-program", productId: "cqapdf000000" }]);
+  check("QA-108", "A switched-off PDF program can't be bought", offCheckout.result?.status === "unavailable");
+}
 for (const publicPath of publicPaths) {
   const { text } = await request(publicPath);
   const head = text.slice(0, text.indexOf("</head>"));
@@ -433,7 +466,7 @@ if (newArticleId) {
 }
 
 // Lists page by path (lib/list-pages.ts), so every list page can be cached.
-for (const listPath of ["/courses", "/pdf-programs", "/blog"]) {
+for (const listPath of ["/courses", ...(isPdfProgramsOn ? ["/pdf-programs"] : []), "/blog"]) {
   const oldStyleLink = await request(`${listPath}?page=2`);
   const pageOne = await request(`${listPath}/page/1`);
   check(

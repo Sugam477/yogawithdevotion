@@ -22,14 +22,14 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
 |---|---|---|---|
 | T1 Smoke & Auth | 28 | 9 | 28 |
 | T2 Access control | 24 | 18 | 23 |
-| T3 Public site & SEO | 20 | 0 | 19 |
+| T3 Public site & SEO | 21 | 0 | 20 |
 | T4 Admin panel | 26 | 6 | 26 |
 | T5 Payments & webhooks | 23 | 11 | 22 |
 | T6 Student area | 10 | 1 | 10 |
 | T7 Pentest sweep | 22 | 4 | 21 |
 | T8 Non-functional & launch | 11 | 3 | 8 |
 | T9 Blog | 11 | 3 | 11 |
-| **Total** | **175** | **55** | **168** |
+| **Total** | **176** | **55** | **169** |
 
 ## T1 Smoke & Auth
 
@@ -500,6 +500,14 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
   - **Steps:** 1) Check /admin, /my-practice, /sign-in for noindex or robots block
   - **Expected:** Not in sitemap; blocked or noindex
   - **Result:** Pass — 2026-10-30 (Claude, automated). Blocked in robots.txt and absent from the sitemap.
+
+### Switched-off features
+
+- [x] **QA-108** · P1 · QA · Negative — Switched-off features are hidden
+  - **Given:** `pdfPrograms` and `studioEssentials` are `false` in `lib/features.ts`
+  - **Steps:** 1) Open /pdf-programs, a PDF page, /studio-essentials 2) As admin, open /admin/pdf-programs and /admin/studio-essentials 3) Check the footer, admin menu and sitemap 4) Replay checkout for a PDF
+  - **Expected:** All not found; no links to them anywhere; checkout says unavailable. Earlier buyers can still download what they bought
+  - **Result:** Pass — 2026-12-15 (Claude, automated)
 
 ### Share preview
 

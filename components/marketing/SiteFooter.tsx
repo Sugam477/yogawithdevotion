@@ -11,9 +11,17 @@ import {
   pdfProgramsLink,
   studioEssentialsLink,
 } from "@/lib/content/navigation";
+import { features } from "@/lib/features";
 import { getContentBlock } from "@/lib/queries/content-blocks";
 
 const footerLinkClassName = "text-muted transition-colors hover:text-ink";
+
+const footerExploreLinks = [
+  ...navigationLinks,
+  coursesLink,
+  ...(features.pdfPrograms ? [pdfProgramsLink] : []),
+  ...(features.studioEssentials ? [studioEssentialsLink] : []),
+];
 
 export async function SiteFooter() {
   const contact = await getContentBlock("site.contact");
@@ -34,7 +42,7 @@ export async function SiteFooter() {
         <nav aria-label="Footer">
           <p className="mb-4 text-sm font-semibold text-ink">Explore</p>
           <ul className="space-y-3">
-            {[...navigationLinks, coursesLink, pdfProgramsLink, studioEssentialsLink].map((link) => (
+            {footerExploreLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={footerLinkClassName}>
                   {link.label}

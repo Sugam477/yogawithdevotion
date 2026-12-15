@@ -5,6 +5,7 @@ import { SERVICE_PAGES, SERVICE_PAGE_NAMES } from "@/lib/content/service-pages";
 import { env } from "@/lib/env";
 import { getPublishedBlogPostSlugs } from "@/lib/queries/blog-posts";
 import { getPublishedCourseSlugs } from "@/lib/queries/courses";
+import { features } from "@/lib/features";
 import { getPublishedPdfProgramSlugs } from "@/lib/queries/pdf-programs";
 
 function toAbsoluteUrl(path: string): string {
@@ -15,7 +16,7 @@ function toAbsoluteUrl(path: string): string {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [courses, pdfPrograms, blogPosts] = await Promise.all([
     getPublishedCourseSlugs(),
-    getPublishedPdfProgramSlugs(),
+    features.pdfPrograms ? getPublishedPdfProgramSlugs() : Promise.resolve([]),
     getPublishedBlogPostSlugs(),
   ]);
 
@@ -37,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    { url: toAbsoluteUrl("/pdf-programs"), changeFrequency: "weekly", priority: 0.8 },
+    ...(features.pdfPrograms ? [{ url: toAbsoluteUrl("/pdf-programs"), changeFrequency: "weekly" as const, priority: 0.8 }] : []),
     { url: toAbsoluteUrl("/blog"), changeFrequency: "weekly", priority: 0.7 },
     ...blogPosts.map((blogPost) => ({
       url: toAbsoluteUrl(`/blog/${blogPost.slug}`),
@@ -45,7 +46,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    { url: toAbsoluteUrl("/studio-essentials"), changeFrequency: "monthly", priority: 0.5 },
+    ...(features.studioEssentials
+      ? [{ url: toAbsoluteUrl("/studio-essentials"), changeFrequency: "monthly" as const, priority: 0.5 }]
+      : []),
     ...LEGAL_DOCUMENT_NAMES.map((documentName) => ({
       url: toAbsoluteUrl(LEGAL_DOCUMENTS[documentName].path),
       changeFrequency: "yearly" as const,

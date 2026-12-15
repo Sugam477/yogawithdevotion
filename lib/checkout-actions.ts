@@ -5,6 +5,7 @@ import { env, isPaidSessionBookingEnabled } from "@/lib/env";
 import { getCurrentUser, ownsCourse, ownsPdfProgram } from "@/lib/entitlements";
 import { createCheckoutOrder, type CheckoutProduct } from "@/lib/queries/checkout-orders";
 import { getPurchasableCourse } from "@/lib/queries/courses";
+import { features } from "@/lib/features";
 import { getPurchasablePdfProgram } from "@/lib/queries/pdf-programs";
 import { getUnscheduledSessionBooking } from "@/lib/queries/session-bookings";
 import { getPurchasableSessionType } from "@/lib/queries/session-types";
@@ -72,6 +73,9 @@ export async function startCheckoutAction(request: unknown): Promise<StartChecko
   // Taking money for a session nobody could then book would be worse than not selling it.
   if (parsedRequest.data.productType === "session" && !isPaidSessionBookingEnabled) {
     return { status: "unavailable", message: UNAVAILABLE_MESSAGE };
+  }
+  if (parsedRequest.data.productType === "pdf-program" && !features.pdfPrograms) {
+    return { status: "unavailable", message: "That product isn't available." };
   }
 
   const rateLimit = await consumeRateLimit(rateLimitRules.checkoutPerUser, user.id);

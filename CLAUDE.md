@@ -150,6 +150,7 @@ lib/
   cal.ts            Cal.com webhook signature and booking cancellation (server-only)
   storage.ts        R2 presigned uploads (SeaweedFS locally)
   money.ts          price parsing and formatting — paise/cents only
+  features.ts       switches for built-but-hidden features (PDF programs, studio essentials)
 prisma/
   schema.prisma
   migrations/

@@ -17,6 +17,7 @@ import {
   Users,
   Video,
 } from "lucide-react";
+import { features } from "@/lib/features";
 
 export type AdminPage = {
   label: string;
@@ -190,9 +191,14 @@ export const adminPageGroups: AdminPageGroup[] = [
   },
   {
     title: "Products",
-    summary: "What you sell and recommend: courses, PDFs and studio essentials.",
+    summary: "What you sell and recommend: your video courses and more.",
     icon: Package,
-    pages: [coursesPage, pdfProgramsPage, studioEssentialsPage],
+    // Switched-off features (lib/features.ts) leave the menu too.
+    pages: [
+      coursesPage,
+      ...(features.pdfPrograms ? [pdfProgramsPage] : []),
+      ...(features.studioEssentials ? [studioEssentialsPage] : []),
+    ],
   },
   {
     title: "Schedule",

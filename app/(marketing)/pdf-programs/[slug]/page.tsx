@@ -1,6 +1,7 @@
 import { ArrowRight, Download, FileText } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { features } from "@/lib/features";
 import { Suspense } from "react";
 import { BuyButton } from "@/components/marketing/BuyButton";
 import { PriceTag } from "@/components/marketing/PriceTag";
@@ -28,6 +29,8 @@ const META_DESCRIPTION_LENGTH = 155;
 
 /** Published programs are rendered at build time; new ones render on first visit, then stay cached. */
 export async function generateStaticParams() {
+  // Switched off (lib/features.ts): the layout answers not found, so build nothing real.
+  if (!features.pdfPrograms) return [{ slug: "placeholder" }];
   const pdfPrograms = await getPublishedPdfProgramSlugs();
   // Cache Components needs at least one entry to validate the route at build time.
   return pdfPrograms.length > 0
@@ -41,6 +44,7 @@ async function getPdfProgramFromParams(params: Promise<{ slug: string }>) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/pdf-programs/[slug]">): Promise<Metadata> {
+  if (!features.pdfPrograms) return { robots: { index: false } };
   const pdfProgram = await getPdfProgramFromParams(params);
   if (!pdfProgram) return { title: "PDF program not found", robots: { index: false } };
 
