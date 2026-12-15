@@ -10,7 +10,7 @@ knows where things stand.
 "written". Verified means: `npm run build` passes, it works in the browser,
 checked in light and dark mode, and at 390px width.
 
-**Status:** Phases 1–5 built; live checks and launch tasks left (see Progress table and [../PROGRESS.md](../PROGRESS.md))
+**Status:** Phases 1–5 built; live checks and launch tasks left (see Progress table and [../PROJECT_STATUS.md](../PROJECT_STATUS.md))
 **Last updated:** 2026-12-15
 
 ---

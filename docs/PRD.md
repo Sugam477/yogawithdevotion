@@ -2,7 +2,7 @@
 
 **Status:** v1, live on Vercel in test mode (not launched)
 **Last updated:** 2026-12-15
-**Related:** [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) · [DATABASE_DESIGN.md](DATABASE_DESIGN.md) · [API_DESIGN.md](API_DESIGN.md) · [ROADMAP.md](ROADMAP.md) · [../PROGRESS.md](../PROGRESS.md)
+**Related:** [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) · [DATABASE_DESIGN.md](DATABASE_DESIGN.md) · [API_DESIGN.md](API_DESIGN.md) · [ROADMAP.md](ROADMAP.md) · [../PROJECT_STATUS.md](../PROJECT_STATUS.md)
 
 ---
 
@@ -52,7 +52,7 @@ The role is stored in the database and checked on every request.
 
 Status key: ✅ built and verified locally · 🟡 built, waiting on an outside
 account or a live test · ⏸ built but switched off · ⬜ not built.
-The full status list is in [../PROGRESS.md](../PROGRESS.md).
+The full status list is in [../PROJECT_STATUS.md](../PROJECT_STATUS.md).
 
 ### 4.1 Public site (marketing)
 | Feature | Status | Notes |

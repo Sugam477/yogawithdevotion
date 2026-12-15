@@ -1,4 +1,4 @@
-# Project Progress — YogaWithDevotion
+# Project Status — YogaWithDevotion
 
 > **Start here if you are picking up this project.** This is the current state:
 > what works, what is waiting, and what to do next. Update it whenever you
@@ -98,7 +98,7 @@ Legend: ✅ done and verified · 🟡 built, waiting on an outside account or li
 
 | Date | Change |
 |---|---|
-| 2026-12-15 | Added PRD, system, database and API design docs and this progress file |
+| 2026-12-15 | Added PRD, system, database and API design docs and this project status file |
 | 2026-12-15 | Full student + admin browser test; fixed missing loading boundaries on My practice, Account and 22 admin pages |
 | 2026-12-15 | Switched off PDF programs and Studio essentials (`lib/features.ts`) |
 | 2026-12-15 | Razorpay refund webhook (`refund.processed`) |
