@@ -73,8 +73,9 @@ export function renderBrandedEmail(email: BrandedEmail): { html: string; text: s
       <td align="center" style="padding:32px 16px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:${BODY_FONT_STACK};">
           <tr>
-            <td style="padding:0 8px 24px;font-family:${DISPLAY_FONT_STACK};font-size:24px;color:${brandColors.ink};">
-              YogaWith<em style="color:${brandColors.saffronInk};">Devotion</em>
+            <td style="padding:0 8px 24px;font-family:${DISPLAY_FONT_STACK};font-size:24px;line-height:40px;color:${brandColors.ink};">
+              <img src="${escapeHtml(new URL("/brand/mark-email.png", siteUrl).href)}" width="40" height="40" alt="" style="display:inline-block;vertical-align:middle;margin-right:10px;border:0;">
+              <span style="vertical-align:middle;">Yoga with <em style="color:${brandColors.saffronInk};">Devotion</em></span>
             </td>
           </tr>
           <tr>

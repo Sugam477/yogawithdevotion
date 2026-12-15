@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { brandColors } from "@/lib/brand-colors";
+import { brandMarkSvg } from "@/lib/brand-mark";
 import { DEFAULT_SHARE_IMAGE } from "@/lib/site-metadata";
 
 /*
@@ -10,7 +11,12 @@ import { DEFAULT_SHARE_IMAGE } from "@/lib/site-metadata";
  * visitor, so the CDN keeps it for a day and the function rarely runs.
  */
 
-const RING_DIAMETERS = [520, 400, 280, 160];
+const RING_DIAMETERS = [560, 440, 320];
+const MARK_SIZE = 220;
+const RINGS_CENTRE = { right: 150, top: 315 };
+const BRAND_MARK_DATA_URL = `data:image/svg+xml;base64,${Buffer.from(
+  brandMarkSvg({ circle: brandColors.saffron, figure: brandColors.background }),
+).toString("base64")}`;
 const CDN_CACHE_CONTROL = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800";
 
 async function readDisplayFont(fileName: string) {
@@ -41,8 +47,8 @@ export async function GET() {
             key={diameter}
             style={{
               position: "absolute",
-              right: 110 - diameter / 2,
-              top: 315 - diameter / 2,
+              right: RINGS_CENTRE.right - diameter / 2,
+              top: RINGS_CENTRE.top - diameter / 2,
               width: diameter,
               height: diameter,
               borderRadius: "50%",
@@ -51,26 +57,26 @@ export async function GET() {
             }}
           />
         ))}
-        <div
+        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img>, not next/image */}
+        <img
+          src={BRAND_MARK_DATA_URL}
+          width={MARK_SIZE}
+          height={MARK_SIZE}
+          alt=""
           style={{
             position: "absolute",
-            right: 86,
-            top: 291,
-            width: 48,
-            height: 48,
-            borderRadius: "50%",
-            background: brandColors.saffron,
+            right: RINGS_CENTRE.right - MARK_SIZE / 2,
+            top: RINGS_CENTRE.top - MARK_SIZE / 2,
           }}
         />
 
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", maxWidth: 660 }}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", maxWidth: 700 }}>
           <div style={{ fontSize: 24, letterSpacing: 5, color: brandColors.saffronInk }}>
             YOGA · PILATES · BREATHWORK · SOUND HEALING
           </div>
-          <div style={{ display: "flex", marginTop: 28, fontSize: 112, lineHeight: 1, color: brandColors.ink }}>
-            YogaWith
-            {/* Italic glyphs carry extra left space; pull it in so the wordmark reads as one word. */}
-            <span style={{ marginLeft: -8, fontStyle: "italic", color: brandColors.saffronInk }}>Devotion</span>
+          <div style={{ display: "flex", marginTop: 28, fontSize: 92, lineHeight: 1, color: brandColors.ink }}>
+            Yoga with
+            <span style={{ marginLeft: 24, fontStyle: "italic", color: brandColors.saffronInk }}>Devotion</span>
           </div>
           <div style={{ marginTop: 32, fontSize: 38, lineHeight: 1.25, color: brandColors.muted }}>
             Yoga, movement & holistic wellness — courses, live classes and one-to-one sessions.

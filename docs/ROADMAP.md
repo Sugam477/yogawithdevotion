@@ -80,7 +80,7 @@ student area and payments (Phases 4+) are added later without reworking it.*
 - [ ] **UI polish** (before launch):
   - [x] Booking calendar look — Cal.com embed (`BookingCalendar`) takes its background, border and brand colours from the tokens; checked in light, dark, and dark OS with light chosen
   - [x] Branded emails — one layout for all (`lib/email-template.ts`): wordmark, heading, detail rows, button; receipt and password reset use it
-  - [x] Logo and favicon — lotus-and-sun mark (`app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`)
+  - [x] Logo and favicon — meditating-figure mark in a saffron circle (`lib/brand-mark.ts`, `components/ui/BrandMark.tsx`; favicons in `app/`; source artwork in `assets/brand/`)
   - [ ] Every page checked at 390px and in dark mode in a real browser
   - [x] Default share image (WhatsApp/Instagram preview) — `/share-image.png`, used by every page without its own photo
   - [ ] Course library filters — once there are enough courses to need them
