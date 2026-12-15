@@ -184,7 +184,7 @@ named exports, file name = component name. Before writing markup, check
 
 ## 8. Before you write code
 
-- Check `docs/ROADMAP.md` — is this phase actually current?
+- Check `PROGRESS.md` and `docs/ROADMAP.md` — is this phase actually current?
 - Check `docs/DESIGN_SYSTEM.md` — does a token or component already exist?
 - Check `lib/entitlements.ts` — does the access helper already exist?
 
@@ -216,6 +216,11 @@ named exports, file name = component name. Before writing markup, check
 |---|---|
 | Colours, typography, dark mode | `docs/DESIGN_SYSTEM.md` |
 | Code conventions, data access, errors | `docs/CONVENTIONS.md` |
+| Current status, what's left | `PROGRESS.md` (update when work finishes) |
+| Product requirements | `docs/PRD.md` |
+| System design, flows, decisions | `docs/SYSTEM_DESIGN.md` |
+| Tables, indexes, state machines | `docs/DATABASE_DESIGN.md` (update with every migration) |
+| Webhooks, routes, Server Actions | `docs/API_DESIGN.md` |
 | Phases and progress | `docs/ROADMAP.md` |
 | Next.js concepts (for MERN devs) | `docs/NEXTJS_FOR_MERN.md` |
 | Hosting, services, costs | `ARCHITECTURE_PLAN.md` |

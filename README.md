@@ -3,7 +3,7 @@
 Yoga and sound-healing platform: on-demand video courses, PDF programs and live sessions.
 Next.js (App Router) + TypeScript + Tailwind + Prisma/PostgreSQL + Auth.js.
 
-Read [`CLAUDE.md`](CLAUDE.md) before writing code. Progress lives in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+Read [`CLAUDE.md`](CLAUDE.md) before writing code. **Picking up the project? Start with [`PROGRESS.md`](PROGRESS.md)** — current status and next steps. Design docs: [PRD](docs/PRD.md) · [System design](docs/SYSTEM_DESIGN.md) · [Database](docs/DATABASE_DESIGN.md) · [API](docs/API_DESIGN.md). Phase checklist: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Run it locally
 

@@ -10,8 +10,8 @@ knows where things stand.
 "written". Verified means: `npm run build` passes, it works in the browser,
 checked in light and dark mode, and at 390px width.
 
-**Status:** Phases 1–3 in progress (see Progress table)
-**Last updated:** 2026-10-22
+**Status:** Phases 1–5 built; live checks and launch tasks left (see Progress table and [../PROGRESS.md](../PROGRESS.md))
+**Last updated:** 2026-12-15
 
 ---
 
@@ -199,12 +199,12 @@ At this point the whole app is complete on your machine.
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0 — Decisions | 🟡 In progress | Admin: hand-built. Hosting, domain, refund policy still open |
+| 0 — Decisions | 🟡 In progress | Admin: hand-built. Hosting: Vercel. Domain, refund policy, Stripe timing still open |
 | 1 — Foundation | 🟡 In progress | All done except Google sign-in (needs OAuth keys) |
-| 2 — Public site | 🟡 In progress | Service home page done on DB content; waiting on her photos/video/copy; course pages later |
-| 3 — Admin | 🟡 In progress | Content, courses, lessons, pricing, media uploads done. Bunny video upload (needs account), PDFs, workshops schedule, students list next |
-| 4 — Payments | ⬜ Not started | |
-| 5 — Student area | ⬜ Not started | |
-| 6 — Deploy & launch | ⬜ Not started | First production deploy |
+| 2 — Public site | 🟡 In progress | All pages built; waiting on her photos/video/copy. PDF programs + studio essentials switched off (`lib/features.ts`) |
+| 3 — Admin | 🟡 In progress | Everything built except Bunny video upload |
+| 4 — Payments | 🟡 In progress | Razorpay checkout, webhook, refunds built and tested with signed payloads; needs a real test-mode payment. Stripe not started |
+| 5 — Student area | 🟡 In progress | Built; lesson video waits for Bunny keys, emails for Resend |
+| 6 — Deploy & launch | 🟡 In progress | Test deploy on Vercel (yogawithdevotion.vercel.app); launch tasks not started |
 
 Legend: ⬜ not started · 🟡 in progress · ✅ done (verified locally; Phase 6 = verified in production)
