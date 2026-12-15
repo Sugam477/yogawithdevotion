@@ -22,6 +22,7 @@ const pageNumberSchema = z.coerce.number().int().min(1).catch(1);
 const sessionBookingStatusDisplay: Record<SessionBookingStatus, { label: string; tone: BadgeTone }> = {
   AWAITING_SCHEDULE: { label: "Paid · no time yet", tone: "neutral" },
   SCHEDULED: { label: "Booked", tone: "success" },
+  REFUNDED: { label: "Refunded", tone: "neutral" },
 };
 
 export default async function AdminSessionsPage({ searchParams }: PageProps<"/admin/sessions">) {

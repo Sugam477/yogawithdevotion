@@ -69,6 +69,19 @@ export const razorpayWebhookSchema = z.object({
           amount: z.number().int(),
           currency: z.string(),
           status: z.string(),
+          // Everything refunded on this payment so far, across partial refunds.
+          amount_refunded: z.number().int().nonnegative().optional(),
+        }),
+      })
+      .optional(),
+    // Present on refund.* events.
+    refund: z
+      .object({
+        entity: z.object({
+          id: z.string().startsWith("rfnd_"),
+          payment_id: z.string().startsWith("pay_"),
+          amount: z.number().int().positive(),
+          status: z.string(),
         }),
       })
       .optional(),

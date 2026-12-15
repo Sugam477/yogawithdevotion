@@ -24,12 +24,12 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
 | T2 Access control | 24 | 18 | 23 |
 | T3 Public site & SEO | 20 | 0 | 19 |
 | T4 Admin panel | 26 | 6 | 26 |
-| T5 Payments & webhooks | 20 | 10 | 19 |
+| T5 Payments & webhooks | 23 | 11 | 22 |
 | T6 Student area | 10 | 1 | 10 |
 | T7 Pentest sweep | 22 | 4 | 21 |
 | T8 Non-functional & launch | 11 | 3 | 8 |
 | T9 Blog | 11 | 3 | 11 |
-| **Total** | **172** | **54** | **165** |
+| **Total** | **175** | **55** | **168** |
 
 ## T1 Smoke & Auth
 
@@ -795,6 +795,24 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
   - **Steps:** 1) Send signed payment.failed event
   - **Expected:** 200 {status: ignored}; nothing changed
   - **Result:** Pass — 2026-10-30 (Claude, automated)
+
+- [x] **QA-105** · P0 · QA · Positive — Full refund removes access
+  - **Given:** Student bought a course
+  - **Steps:** 1) Send signed `refund.processed` for the whole amount 2) Send it again 3) Open a paid lesson 4) Send a refund for an unknown payment
+  - **Expected:** Purchase becomes REFUNDED once (`refunded`, then `already-refunded`); lesson is locked again; unknown payment → `unknown-payment`, nothing changed
+  - **Result:** Pass — 2026-12-15 (Claude, automated)
+
+- [x] **QA-106** · P1 · QA · Negative — Partial refund keeps access
+  - **Given:** Student bought a course
+  - **Steps:** 1) Send signed `refund.processed` for part of the amount
+  - **Expected:** `partial-refund`; purchase unchanged; lessons still open (the admin decides)
+  - **Result:** Pass — 2026-12-15 (Claude, automated)
+
+- [x] **QA-107** · P1 · QA · Positive — Refunded session can't be booked
+  - **Given:** Paid, booked 1:1 session
+  - **Steps:** 1) Send signed full `refund.processed` 2) Open the session page 3) Cal.com cancels the booking 4) Try to book it again
+  - **Expected:** Session becomes REFUNDED; page says "This session was refunded" with no calendar; Cal.com booking is cancelled through the API (needs `CAL_API_KEY`); the cancel doesn't free it; a new booking is cancelled as unpaid
+  - **Result:** Pass — 2026-12-15 (Claude, automated). The Cal.com API cancel itself needs a real key, so it is checked by hand.
 
 ### Cal webhook
 

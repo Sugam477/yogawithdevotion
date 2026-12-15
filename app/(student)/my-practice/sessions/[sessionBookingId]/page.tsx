@@ -1,4 +1,4 @@
-import { CalendarCheck2 } from "lucide-react";
+import { CalendarCheck2, ReceiptText } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -34,6 +34,26 @@ async function SessionBookingContent({
   if (!access.isAllowed) notFound();
   const { sessionBooking, user } = access;
   const { sessionType } = sessionBooking;
+
+  if (sessionBooking.status === "REFUNDED") {
+    return (
+      <Container className="py-12 md:py-20">
+        <Card className="mx-auto flex max-w-xl flex-col items-center gap-5 text-center">
+          <span className="grid size-14 place-items-center rounded-full bg-sand text-muted">
+            <ReceiptText size={26} aria-hidden />
+          </span>
+          <h1 className="font-display text-3xl text-ink md:text-4xl">This session was refunded</h1>
+          <p className="text-muted">
+            Your payment for <strong className="text-ink">{sessionType.title}</strong> has been returned to your
+            original payment method, so there is no time to book.
+          </p>
+          <ButtonLink href={STUDENT_HOME_PATH} variant="outline">
+            My practice
+          </ButtonLink>
+        </Card>
+      </Container>
+    );
+  }
 
   if (sessionBooking.status === "SCHEDULED" && sessionBooking.startsAt) {
     return (

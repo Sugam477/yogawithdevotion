@@ -127,6 +127,7 @@ placeholder text hides.*
 - [ ] `/api/webhooks/razorpay` — signature verified, idempotent *(built and tested with signed payloads: forged → 401, wrong amount → no access, replay → no duplicate)*
 - [ ] `/api/webhooks/stripe` — signature verified, idempotent
 - [ ] Purchase written by webhook only *(built: `fulfilCheckoutOrder`, one transaction; courses and PDF programs)*
+- [ ] Refunds via webhook *(built: `refund.processed` → `recordFullRefund`; a full refund marks the purchase REFUNDED (access ends) and a paid session REFUNDED (its Cal.com booking is cancelled); a partial refund changes nothing; idempotent. Subscribe the Razorpay webhook to `refund.processed`. Tested with signed payloads; tick after a real test-mode refund)*
 - [ ] Receipt email via Resend *(built: sent once from the webhook via `after()`; logged instead until `RESEND_API_KEY` is set)*
 - [ ] Order confirmation page *(built: `/my-practice/orders/[id]`, waits for the webhook)*
 - [ ] Currency switch (INR/USD) on pricing

@@ -80,7 +80,11 @@ export default async function MyPracticePage() {
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold text-ink">{sessionBooking.sessionType.title}</span>
                       <span className="block text-sm text-muted">
-                        {scheduledStartsAt ? formatDateTime(scheduledStartsAt) : "Paid — choose your time"}
+                        {sessionBooking.status === "REFUNDED"
+                          ? "Refunded"
+                          : scheduledStartsAt
+                            ? formatDateTime(scheduledStartsAt)
+                            : "Paid — choose your time"}
                       </span>
                     </span>
                     <ArrowRight size={18} className="shrink-0 text-saffron-ink" aria-hidden />

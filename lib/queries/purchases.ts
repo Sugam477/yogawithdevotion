@@ -148,3 +148,50 @@ export async function getRecentCompletedSales(limit: number) {
     },
   });
 }
+
+export type RefundResult =
+  | { outcome: "refunded"; calBookingUidToCancel: string | null }
+  | { outcome: "already-refunded" | "partial-refund" | "unknown-payment" };
+
+/**
+ * Records a full Razorpay refund: the purchase stops granting access (every
+ * check reads status COMPLETED) and a paid session can never be booked again.
+ * A partial refund changes nothing, so the student keeps what they paid for;
+ * the admin decides. Idempotent: a retried webhook finds it already refunded.
+ */
+export async function recordFullRefund(refund: {
+  providerPaymentId: string;
+  totalRefundedInSmallestUnit: number;
+}): Promise<RefundResult> {
+  return db.$transaction(async (transaction) => {
+    const purchase = await transaction.purchase.findUnique({
+      where: { providerPaymentId: refund.providerPaymentId },
+      select: {
+        id: true,
+        amountInSmallestUnit: true,
+        sessionBooking: { select: { id: true, status: true, calBookingUid: true } },
+      },
+    });
+    if (!purchase) return { outcome: "unknown-payment" };
+    if (refund.totalRefundedInSmallestUnit < purchase.amountInSmallestUnit) return { outcome: "partial-refund" };
+
+    const { count } = await transaction.purchase.updateMany({
+      where: { id: purchase.id, status: "COMPLETED" },
+      data: { status: "REFUNDED" },
+    });
+    if (count === 0) return { outcome: "already-refunded" };
+
+    const { sessionBooking } = purchase;
+    if (!sessionBooking) return { outcome: "refunded", calBookingUidToCancel: null };
+
+    await transaction.sessionBooking.update({
+      where: { id: sessionBooking.id },
+      data: { status: "REFUNDED" },
+    });
+    // A booked time is freed in Cal.com too, so the slot opens for someone else.
+    return {
+      outcome: "refunded",
+      calBookingUidToCancel: sessionBooking.status === "SCHEDULED" ? sessionBooking.calBookingUid : null,
+    };
+  });
+}

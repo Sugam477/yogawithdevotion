@@ -1,12 +1,14 @@
 import { NextResponse, after } from "next/server";
+import { cancelCalBooking } from "@/lib/cal";
 import { fulfilCheckoutOrder } from "@/lib/queries/checkout-orders";
+import { recordFullRefund } from "@/lib/queries/purchases";
 import { consumeRateLimit, getClientIpAddress, rateLimitRules } from "@/lib/rate-limit";
 import { isRazorpayWebhookSignatureValid, razorpayWebhookSchema } from "@/lib/razorpay";
 import { sendPurchaseReceipt } from "@/lib/receipts";
 
 /*
- * Razorpay calls this when a payment succeeds. It is the only place a Purchase
- * is created (CLAUDE.md §5). Order: rate-limit → verify signature → parse →
+ * Razorpay calls this when a payment succeeds, and when a refund is paid out.
+ * It is the only place a Purchase is created (CLAUDE.md §5) or refunded. Order: rate-limit → verify signature → parse →
  * fulfil idempotently. A 5xx makes Razorpay retry, so only return one when a
  * retry could succeed.
  */
@@ -14,6 +16,8 @@ import { sendPurchaseReceipt } from "@/lib/receipts";
 const MAXIMUM_BODY_LENGTH = 1_000_000;
 // Events that mean "money captured". Both may arrive for one payment; fulfilment is idempotent.
 const PAYMENT_CAPTURED_EVENTS = new Set(["order.paid", "payment.captured"]);
+// The money has actually gone back to the buyer (refund.created can still fail).
+const REFUND_PROCESSED_EVENT = "refund.processed";
 
 export async function POST(request: Request) {
   const rateLimit = await consumeRateLimit(rateLimitRules.webhookPerIpAddress, getClientIpAddress(request.headers));
@@ -39,6 +43,18 @@ export async function POST(request: Request) {
 
   const { event, payload } = parsedWebhook.data;
   const payment = payload.payment?.entity;
+
+  if (event === REFUND_PROCESSED_EVENT) {
+    const refund = payload.refund?.entity;
+    if (!refund || refund.status !== "processed") return jsonResponse({ status: "ignored" }, 200);
+    // The payment's running total covers earlier partial refunds; without it, this refund alone.
+    const totalRefundedInSmallestUnit =
+      payment?.id === refund.payment_id && payment.amount_refunded !== undefined
+        ? payment.amount_refunded
+        : refund.amount;
+    return handleRefund(refund.payment_id, totalRefundedInSmallestUnit);
+  }
+
   // Events we don't act on are acknowledged, or Razorpay would keep retrying them.
   if (!PAYMENT_CAPTURED_EVENTS.has(event) || !payment?.order_id || payment.status !== "captured") {
     return jsonResponse({ status: "ignored" }, 200);
@@ -64,6 +80,31 @@ export async function POST(request: Request) {
     return jsonResponse({ status: result }, 200);
   } catch (error) {
     console.error("Razorpay webhook fulfilment failed", error);
+    return jsonResponse({ error: "Temporary failure" }, 500);
+  }
+}
+
+async function handleRefund(providerPaymentId: string, totalRefundedInSmallestUnit: number) {
+  try {
+    const result = await recordFullRefund({ providerPaymentId, totalRefundedInSmallestUnit });
+    if (result.outcome === "refunded" && result.calBookingUidToCancel) {
+      const calBookingUid = result.calBookingUidToCancel;
+      after(async () => {
+        try {
+          const isCancelled = await cancelCalBooking(calBookingUid, "This session was refunded.");
+          if (!isCancelled) console.error("Refunded session still booked in Cal.com: CAL_API_KEY is not set", { calBookingUid });
+        } catch (error) {
+          console.error("Refunded session still booked in Cal.com: cancel it there", { calBookingUid, error });
+        }
+      });
+    }
+    if (result.outcome === "unknown-payment" || result.outcome === "partial-refund") {
+      // Nothing to revoke automatically; the admin sees the refund in Razorpay.
+      console.warn(`Razorpay refund not applied (${result.outcome})`, { paymentId: providerPaymentId });
+    }
+    return jsonResponse({ status: result.outcome }, 200);
+  } catch (error) {
+    console.error("Razorpay refund webhook failed", error);
     return jsonResponse({ error: "Temporary failure" }, 500);
   }
 }

@@ -44,9 +44,11 @@ enum PurchaseStatus {
 
 // A paid 1:1 session moves from paid → scheduled once a Cal.com booking claims it.
 // A cancelled Cal.com booking puts it back to AWAITING_SCHEDULE, so the student can pick again.
+// A full Razorpay refund ends it as REFUNDED: it can never be booked again.
 enum SessionBookingStatus {
   AWAITING_SCHEDULE
   SCHEDULED
+  REFUNDED
 }
 
 enum EventKind {

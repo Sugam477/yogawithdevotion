@@ -147,6 +147,16 @@ async function sendRazorpayWebhook(body, signature = signWebhook(RAZORPAY_WEBHOO
   return { status: response.status, body: response.text };
 }
 
+function refundEvent({ paymentId, refundAmount, totalRefunded = refundAmount, paymentAmount }) {
+  return JSON.stringify({
+    event: "refund.processed",
+    payload: {
+      payment: { entity: { id: paymentId, order_id: null, amount: paymentAmount, currency: "INR", status: "refunded", amount_refunded: totalRefunded } },
+      refund: { entity: { id: `rfnd_${paymentId}_${totalRefunded}`, payment_id: paymentId, amount: refundAmount, status: "processed" } },
+    },
+  });
+}
+
 function paymentEvent({ event = "payment.captured", paymentId, orderId, amount, status = "captured" }) {
   return JSON.stringify({
     event,
@@ -506,6 +516,26 @@ check("PT-034", "Forged Cal.com signature is refused", (await sendCalWebhook(cal
 check("PT-035", "Booking without paying is treated as unpaid", (await sendCalWebhook(calBooking("uid_unpaid"))).body.includes("unpaid"));
 check("QA-081", "A paid session can be booked", (await sendCalWebhook(calBooking("uid_paid_1", "cqabookinga0"))).body.includes("claimed"));
 check("PT-036", "One payment can't book twice", (await sendCalWebhook(calBooking("uid_paid_2", "cqabookinga0"))).body.includes("unpaid"));
+
+// Refunds: student B's course B (paid above as pay_qa_audit) and student A's booked session.
+const isCourseBLockedForB = async () => (await request(lessonPath("qa-course-b", "cqalessonb1"), { as: "studentB" })).text.includes(lockedMessage);
+const partialRefund = await sendRazorpayWebhook(refundEvent({ paymentId: "pay_qa_audit", refundAmount: 50000, paymentAmount: 149900 }));
+check("QA-106", "A partial refund keeps access", partialRefund.body.includes("partial-refund") && !(await isCourseBLockedForB()));
+const fullRefundDeliveries = [];
+for (let attempt = 0; attempt < 2; attempt += 1) {
+  fullRefundDeliveries.push((await sendRazorpayWebhook(refundEvent({ paymentId: "pay_qa_audit", refundAmount: 99900, totalRefunded: 149900, paymentAmount: 149900 }))).body);
+}
+const refundedStatus = await queryValue("SELECT status::text AS value FROM purchases WHERE provider_payment_id = 'pay_qa_audit'");
+check("QA-105", "A full refund removes course access, once", fullRefundDeliveries[0].includes('"refunded"') && fullRefundDeliveries[1].includes("already-refunded") && refundedStatus === "REFUNDED" && (await isCourseBLockedForB()));
+check("QA-105", "A refund for a payment we don't know changes nothing", (await sendRazorpayWebhook(refundEvent({ paymentId: "pay_qa_unknown", refundAmount: 100, paymentAmount: 100 }))).body.includes("unknown-payment"));
+check("PT-030", "Forged refund signature is refused", (await sendRazorpayWebhook(refundEvent({ paymentId: "pay_qa_asession", refundAmount: 200000, paymentAmount: 200000 }), "deadbeef")).status === 401);
+const sessionRefund = await sendRazorpayWebhook(refundEvent({ paymentId: "pay_qa_asession", refundAmount: 200000, paymentAmount: 200000 }));
+const refundedSessionStatus = await queryValue("SELECT status::text AS value FROM session_bookings WHERE id = 'cqabookinga0'");
+const refundedSessionPage = await request("/my-practice/sessions/cqabookinga0", { as: "studentA" });
+check("QA-107", "A refunded session is marked refunded and shows no calendar", sessionRefund.body.includes('"refunded"') && refundedSessionStatus === "REFUNDED" && refundedSessionPage.text.includes("This session was refunded"));
+await sendCalWebhook({ triggerEvent: "BOOKING_CANCELLED", payload: { type: "qa-one-to-one", uid: "uid_paid_1", startTime: "2030-01-10T10:00:00Z" } });
+const statusAfterCalCancel = await queryValue("SELECT status::text AS value FROM session_bookings WHERE id = 'cqabookinga0'");
+check("QA-107", "A refunded session can't be booked again", statusAfterCalCancel === "REFUNDED" && (await sendCalWebhook(calBooking("uid_after_refund", "cqabookinga0"))).body.includes("unpaid"));
 
 // ── T6 Student area ─────────────────────────────────────────────────────────
 
