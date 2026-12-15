@@ -1,17 +1,28 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ChangePasswordForm } from "@/components/student/ChangePasswordForm";
 import { ProfileForm } from "@/components/student/ProfileForm";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PageLoading } from "@/components/ui/loading/PageLoading";
 import { requireSignedInUserOrRedirect, STUDENT_HOME_PATH } from "@/lib/entitlements";
 import { getAccountDetails } from "@/lib/queries/users";
 
 export const metadata: Metadata = { title: "Account" };
 
-export default async function AccountPage() {
+/** Reading the account is request-time work: its own boundary keeps navigation here instant. */
+export default function AccountPage() {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <AccountContent />
+    </Suspense>
+  );
+}
+
+async function AccountContent() {
   const user = await requireSignedInUserOrRedirect();
   const account = await getAccountDetails(user.id);
   // The session outlived the account (deleted meanwhile): treat as signed out.

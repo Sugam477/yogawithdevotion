@@ -1,11 +1,13 @@
 import { ArrowRight, CalendarClock, CalendarPlus, Download, FileText, PlayCircle, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { OwnedCourseCard } from "@/components/student/OwnedCourseCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PageLoading } from "@/components/ui/loading/PageLoading";
 import { coursesLink } from "@/lib/content/navigation";
 import { formatDateTime } from "@/lib/dates";
 import {
@@ -23,7 +25,16 @@ export const metadata: Metadata = {
   title: "My practice",
 };
 
-export default async function MyPracticePage() {
+/** The student's home. Reading their purchases is request-time work: its own boundary keeps navigation here instant. */
+export default function MyPracticePage() {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <MyPracticeContent />
+    </Suspense>
+  );
+}
+
+async function MyPracticeContent() {
   // Checked here as well as in the layout: a layout does not re-run on every
   // navigation, so a page never relies on it alone.
   const user = await requireSignedInUserOrRedirect();
