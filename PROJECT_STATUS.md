@@ -7,7 +7,7 @@
 > Detailed checklist per phase: [docs/ROADMAP.md](docs/ROADMAP.md).
 > Rules for writing code: [CLAUDE.md](CLAUDE.md).
 
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-16
 **Live (test mode):** https://yogawithdevotion.vercel.app
 **Repo:** `main` branch, deployed by Vercel on every push
 
@@ -98,6 +98,7 @@ Legend: ✅ done and verified · 🟡 built, waiting on an outside account or li
 
 | Date | Change |
 |---|---|
+| 2026-12-16 | Payments, refunds and dashboards tested end to end (56 checks); fixed Save staying on after saving, "Continue" link after a refund, Cal.com 404 retry loop |
 | 2026-12-15 | Added PRD, system, database and API design docs and this project status file |
 | 2026-12-15 | Full student + admin browser test; fixed missing loading boundaries on My practice, Account and 22 admin pages |
 | 2026-12-15 | Switched off PDF programs and Studio essentials (`lib/features.ts`) |

@@ -606,6 +606,7 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
   - **Steps:** 1) Change a field 2) Click another menu link
   - **Expected:** Browser/app warns about unsaved changes
   - **Result:** FAIL → fixed (BUG-003): clicking a link inside the site dropped unsaved edits without asking. Retest pass on content, course, event and account forms. — 2026-10-30 (Claude, automated)
+  - **Also:** after a successful Save, the Save button turns off and leaving asks nothing. FAIL → fixed (BUG-012). Retest pass on course and session forms — 2026-12-16 (Claude, browser)
 
 - [x] **PT-021** · P0 · Pentest · Negative — Stored XSS in content fields
   - **Given:** Admin
@@ -807,8 +808,8 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
 - [x] **QA-105** · P0 · QA · Positive — Full refund removes access
   - **Given:** Student bought a course
   - **Steps:** 1) Send signed `refund.processed` for the whole amount 2) Send it again 3) Open a paid lesson 4) Send a refund for an unknown payment
-  - **Expected:** Purchase becomes REFUNDED once (`refunded`, then `already-refunded`); lesson is locked again; unknown payment → `unknown-payment`, nothing changed
-  - **Result:** Pass — 2026-12-15 (Claude, automated)
+  - **Expected:** Purchase becomes REFUNDED once (`refunded`, then `already-refunded`); lesson is locked again; My practice no longer lists the course or offers "Continue where you left off" for it; unknown payment → `unknown-payment`, nothing changed
+  - **Result:** FAIL → fixed (BUG-013): My practice still offered "Continue where you left off" for the refunded course. Retest pass — 2026-12-16 (Claude, browser)
 
 - [x] **QA-106** · P1 · QA · Negative — Partial refund keeps access
   - **Given:** Student bought a course
@@ -819,8 +820,8 @@ Tip: search this file for `FAIL` to list every open failure, and `- [ ]` for eve
 - [x] **QA-107** · P1 · QA · Positive — Refunded session can't be booked
   - **Given:** Paid, booked 1:1 session
   - **Steps:** 1) Send signed full `refund.processed` 2) Open the session page 3) Cal.com cancels the booking 4) Try to book it again
-  - **Expected:** Session becomes REFUNDED; page says "This session was refunded" with no calendar; Cal.com booking is cancelled through the API (needs `CAL_API_KEY`); the cancel doesn't free it; a new booking is cancelled as unpaid
-  - **Result:** Pass — 2026-12-15 (Claude, automated). The Cal.com API cancel itself needs a real key, so it is checked by hand.
+  - **Expected:** Session becomes REFUNDED; page says "This session was refunded" with no calendar; Cal.com booking is cancelled through the API (needs `CAL_API_KEY`); the cancel doesn't free it; a new booking is cancelled as unpaid; a booking Cal.com no longer has (404) counts as cancelled, not as a failure to retry
+  - **Result:** FAIL → fixed (BUG-014): a 404 from Cal.com's cancel API made the webhook return 500, so Cal.com would retry forever. Retest pass — 2026-12-16 (Claude, browser). The Cal.com API cancel of a real booking is still checked by hand.
 
 ### Cal webhook
 
@@ -1235,3 +1236,6 @@ Add one row per failure. Link the test ID, fix it, then set the test to Retest.
 | PERF-002 | QA-096 | P2 | Only on slow 3G in a short, wide window (800×600): the hero's decorative rings move as the page arrives in pieces (layout shift 0.55). Phones 0.036; desktop Lighthouse 100 with no shift | Option: anchor the rings to the top of the hero instead of its middle | Open — improvement |
 | PERF-001 | QA-099 | P1 | Public pages rendered on every visit instead of coming from the cache (about 30 pages/s; slowest 2–5 s at 50 users): lists used `?page=`, and the header account menu read the session on every page | Lists page by path (`/courses/page/2`, `lib/list-pages.ts`; old links redirect). The account menu is only in the signed-in area; public pages show a plain “My account” icon to `/my-practice`. Now 670–1,270 req/s, slowest under 130 ms, cached | Fixed, retested |
 | RISK-002 | PT-042 | P2 | The per-IP rate limit trusts `X-Forwarded-For` / `X-Real-IP` | Fine on Vercel. If you self-host (Lightsail), make the proxy overwrite these headers | Accepted — no change (2026-10-30) |
+| BUG-012 | QA-063 | P2 | After a successful save, the Save button stayed on and leaving the page still warned "unsaved changes": the re-render after saving compared the form with the old baseline | `useUnsavedChanges` in `lib/use-unsaved-changes.ts` marks the form clean once the new baseline is taken | Fixed, retested |
+| BUG-013 | QA-105 | P1 | After a full course refund, My practice still offered "Continue where you left off" to a lesson that was now locked | `app/(student)/my-practice/page.tsx` shows it only if `canWatchLesson` allows the lesson | Fixed, retested |
+| BUG-014 | QA-107 | P2 | When Cal.com no longer had a booking (404) the webhook returned 500, so Cal.com would keep retrying | `cancelCalBooking` in `lib/cal.ts` treats 404 as already cancelled (logged) | Fixed, retested |

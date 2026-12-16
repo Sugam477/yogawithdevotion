@@ -68,6 +68,12 @@ export async function cancelCalBooking(bookingUid: string, cancellationReason: s
     body: JSON.stringify({ cancellationReason }),
     signal: AbortSignal.timeout(CAL_REQUEST_TIMEOUT_MILLISECONDS),
   });
+  if (response.status === 404) {
+    // Already deleted in Cal.com: nothing left to cancel. Failing here would
+    // only make Cal.com retry the webhook forever.
+    console.warn("Cal.com booking to cancel was not found", { bookingUid });
+    return true;
+  }
   if (!response.ok) {
     // Cal.com's error body explains the cause and contains no secrets; it is logged, never shown.
     throw new Error(`Cal.com booking cancellation failed (${response.status}): ${await response.text()}`);

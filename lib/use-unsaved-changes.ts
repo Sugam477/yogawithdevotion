@@ -71,6 +71,10 @@ export function useUnsavedChanges(formRef: RefObject<HTMLFormElement | null>, sa
     const isFirstRender = savedValuesRef.current === null;
     if (formRef.current && (isFirstRender || savedVersion !== null)) {
       savedValuesRef.current = readFormValues(formRef.current);
+      // Re-rendering after the save changes input attributes, which can run the
+      // comparison below before this new baseline exists and mark the form dirty
+      // again. Clean is the truth once the baseline is the values on screen.
+      if (!isFirstRender) setHasUnsavedChanges(false);
     }
   }, [formRef, savedVersion]);
 

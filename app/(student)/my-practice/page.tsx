@@ -12,6 +12,7 @@ import { coursesLink } from "@/lib/content/navigation";
 import { formatDateTime } from "@/lib/dates";
 import {
   ADMIN_HOME_PATH,
+  canWatchLesson,
   isAdmin,
   requireSignedInUserOrRedirect,
 } from "@/lib/entitlements";
@@ -44,6 +45,9 @@ async function MyPracticeContent() {
     getLastOpenedLesson(user.id),
     getSessionBookingsForStudent(user.id),
   ]);
+  // A refund takes a course away, so "continue" only offers a lesson they may still open.
+  const resumeLesson =
+    lastOpened && (await canWatchLesson(lastOpened.lesson.id)).isAllowed ? lastOpened.lesson : null;
 
   return (
     <Container className="py-12 md:py-16">
@@ -52,9 +56,9 @@ async function MyPracticeContent() {
         Welcome{user.name ? `, ${user.name}` : ""}
       </h1>
 
-      {lastOpened && (
+      {resumeLesson && (
         <Link
-          href={`/my-practice/courses/${lastOpened.lesson.course.slug}/${lastOpened.lesson.id}`}
+          href={`/my-practice/courses/${resumeLesson.course.slug}/${resumeLesson.id}`}
           className="group mt-10 flex max-w-xl items-center gap-4 rounded-xl border border-line bg-surface p-5 hover-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
         >
           <span className="grid size-12 shrink-0 place-items-center rounded-full bg-saffron-soft text-saffron-ink">
@@ -62,8 +66,8 @@ async function MyPracticeContent() {
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm text-faint">Continue where you left off</span>
-            <span className="block truncate font-semibold text-ink">{lastOpened.lesson.title}</span>
-            <span className="block truncate text-sm text-muted">{lastOpened.lesson.course.title}</span>
+            <span className="block truncate font-semibold text-ink">{resumeLesson.title}</span>
+            <span className="block truncate text-sm text-muted">{resumeLesson.course.title}</span>
           </span>
           <ArrowRight size={18} className="shrink-0 text-saffron-ink transition-transform group-hover:translate-x-1" aria-hidden />
         </Link>
