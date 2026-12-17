@@ -9,7 +9,7 @@
 
 This app has no REST API for its own pages. Next.js gives three server entry points,
 each used for a different job:
-
+ 
 | Entry point | Used for | Why |
 |---|---|---|
 | **Server Components** | Reading data for pages | No API round trip: the page queries the DB on the server and sends HTML |
